@@ -43,7 +43,7 @@ from find_those_polyps.metrics.bootstrap import (
     prediction_statistic,
 )
 from find_those_polyps.metrics.bootstrap import interval as bootstrap_interval
-from find_those_polyps.metrics.detection import match, summarize
+from find_those_polyps.metrics.detection import agnostic, agnostic_matches, match, summarize
 from find_those_polyps.metrics.segmentation import per_image
 from find_those_polyps.models.encoder import Encoder
 from find_those_polyps.pretraining.corpora import load_corpora
@@ -293,9 +293,13 @@ def score_run(
         if isinstance(predictions, np.ndarray):
             raise TypeError("detection expects one table of scored boxes per image")
         boxes = [np.asarray(t, dtype=np.float64).reshape(-1, 5) for t in test.targets]
-        matched = [match(p, t, n_classes) for p, t in zip(predictions, boxes, strict=True)]
+        tables = list(predictions)
+        matched = [match(p, t, n_classes) for p, t in zip(tables, boxes, strict=True)]
         metrics = summarize(matched, n_classes)
-        records = detection_records(matched)
+        merged = agnostic_matches(tables, boxes) if n_classes > 2 else None
+        if merged is not None:
+            metrics |= agnostic(merged)
+        records = detection_records(matched, boxes, merged)
     else:
         if not isinstance(predictions, np.ndarray):
             raise TypeError(f"{spec.kind} expects a probability matrix")

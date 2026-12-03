@@ -307,6 +307,8 @@ def test_detection_tasks_report_box_metrics_and_records(tmp_path: Path) -> None:
     assert row.score_ci_low is not None
     records = pd.read_csv(tmp_path / "per_image" / "det__square" / "mean-colour.csv")
     assert {"targets", "detections", "matched_50", "path"} <= set(records.columns)
+    assert {"det_boxes", "target_boxes"} <= set(records.columns)
+    assert "agn_hits" not in records.columns
     assert (records["targets"] == 1).all()
 
 

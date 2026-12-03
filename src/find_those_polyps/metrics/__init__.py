@@ -12,7 +12,7 @@ from numpy.typing import NDArray
 from pydantic import BaseModel, ConfigDict
 
 from find_those_polyps.metrics.classification import TOP_K, multilabel, single_label
-from find_those_polyps.metrics.detection import DETECTION, detection
+from find_those_polyps.metrics.detection import AGNOSTIC, DETECTION, detection
 from find_those_polyps.metrics.segmentation import OVERLAP, SALIENCY, segmentation
 from find_those_polyps.tasks.schema import Target, TaskKind
 
@@ -109,6 +109,7 @@ METRIC_INFO: dict[str, MetricInfo] = {
         _info("box_ap50", "COCO box average precision at overlap 0.5, PASCAL VOC criterion"),
         _info("box_ap75", "COCO box average precision at overlap 0.75"),
         _info("box_ar100", "COCO box recall with 100 detections per class and image"),
+        _info("box_ap50_agnostic", "COCO box average precision at overlap 0.5, classes merged"),
     )
 }
 """Description of every metric the benchmark reports, keyed by metric name."""
@@ -159,9 +160,10 @@ MASKED = frozenset({TaskKind.SEGMENTATION, TaskKind.MULTILABEL_SEGMENTATION})
 def metric_names(kind: TaskKind, n_classes: int) -> tuple[str, ...]:
     """Metrics reported for a task of the given kind and number of classes.
 
-    Binary segmentation adds the salient object measures, single label tasks add the top k
-    accuracies for every k below the number of classes, binary tasks add the operating point
-    metrics of the positive class and ordinal tasks add the ordinal agreement metrics.
+    Binary segmentation adds the salient object measures, detection with several object classes
+    adds the class agnostic average precision, single label tasks add the top k accuracies for
+    every k below the number of classes, binary tasks add the operating point metrics of the
+    positive class and ordinal tasks add the ordinal agreement metrics.
 
     Args:
         kind: Kind of the task.
@@ -175,7 +177,7 @@ def metric_names(kind: TaskKind, n_classes: int) -> tuple[str, ...]:
     if kind is TaskKind.MULTILABEL_SEGMENTATION:
         return OVERLAP
     if kind is TaskKind.DETECTION:
-        return DETECTION
+        return DETECTION + (AGNOSTIC if n_classes > 2 else ())
     if kind is TaskKind.MULTILABEL:
         return _MULTILABEL
     names = _SINGLE + tuple(f"top{k}_accuracy" for k in TOP_K if n_classes > k)
