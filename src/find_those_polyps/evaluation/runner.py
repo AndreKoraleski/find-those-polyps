@@ -43,9 +43,10 @@ from find_those_polyps.metrics.bootstrap import (
     prediction_statistic,
 )
 from find_those_polyps.metrics.bootstrap import interval as bootstrap_interval
-from find_those_polyps.metrics.detection import match, summarize
+from find_those_polyps.metrics.detection import agnostic, agnostic_matches, match, summarize
 from find_those_polyps.metrics.segmentation import per_image
 from find_those_polyps.models.encoder import Encoder
+from find_those_polyps.pretraining.corpora import load_corpora
 from find_those_polyps.registry.schema import Registry
 from find_those_polyps.registry.store import build_task, load_registry
 from find_those_polyps.tasks.budgets import budget_indices
@@ -109,6 +110,8 @@ class EvaluationConfig(BaseModel):
         stream: Whether datasets missing under `data_root` are streamed from their official
             host, true by default.
         cache: Whether streamed files are kept under `data_root`, true by default.
+        download: Whether datasets missing under `data_root` are downloaded whole, one request
+            per published file, before they are read, instead of streamed. False by default.
         feature_cache: Whether the features of every image are kept in a `.features` folder
             under `data_root`, keyed by the fingerprint of the encoder, so that later runs of
             the same encoder do not encode the images again. True by default.
@@ -148,6 +151,7 @@ class EvaluationConfig(BaseModel):
     per_image_dir: Path | None = Path("results/per_image")
     stream: bool = True
     cache: bool = True
+    download: bool = False
     feature_cache: bool = True
     resume: bool = False
     bootstrap: int = Field(default=1000, ge=0)
@@ -205,7 +209,7 @@ def select_tasks(registry: Registry, config: EvaluationConfig) -> list[TaskSpec]
     unknown = set(config.exclude_datasets) - known
     if unknown:
         raise _unknown("dataset keys", unknown, known)
-    corpora = registry.corpora()
+    corpora = registry.corpora() | {card.key for card in load_corpora()}
     for key in sorted(set(config.pretrained_on) - corpora):
         close = get_close_matches(key, sorted(corpora), n=3, cutoff=0.6)
         log.warning("pretraining dataset overlaps no task", dataset=key, closest=close)
@@ -289,9 +293,13 @@ def score_run(
         if isinstance(predictions, np.ndarray):
             raise TypeError("detection expects one table of scored boxes per image")
         boxes = [np.asarray(t, dtype=np.float64).reshape(-1, 5) for t in test.targets]
-        matched = [match(p, t, n_classes) for p, t in zip(predictions, boxes, strict=True)]
+        tables = list(predictions)
+        matched = [match(p, t, n_classes) for p, t in zip(tables, boxes, strict=True)]
         metrics = summarize(matched, n_classes)
-        records = detection_records(matched)
+        merged = agnostic_matches(tables, boxes) if n_classes > 2 else None
+        if merged is not None:
+            metrics |= agnostic(merged)
+        records = detection_records(matched, boxes, merged)
     else:
         if not isinstance(predictions, np.ndarray):
             raise TypeError(f"{spec.kind} expects a probability matrix")
@@ -878,7 +886,12 @@ def _prepare(spec: TaskSpec, registry: Registry, config: EvaluationConfig) -> Ta
         log.warning("split file not built", task=spec.id)
         return None
     task = build_task(
-        spec, config.data_root, registry=registry, stream=config.stream, cache=config.cache
+        spec,
+        config.data_root,
+        registry=registry,
+        stream=config.stream,
+        cache=config.cache,
+        download=config.download,
     )
     if not task.loader.available():
         error = getattr(getattr(task.loader, "files", None), "stream_error", None)

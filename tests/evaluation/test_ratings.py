@@ -29,6 +29,7 @@ from find_those_polyps.evaluation.ratings import (
     sign_flip,
 )
 from find_those_polyps.evaluation.records import (
+    agnostic_from_records,
     classification_records,
     detection_records,
     matches_from_records,
@@ -41,7 +42,12 @@ from find_those_polyps.metrics.bootstrap import (
     matched_statistic,
     mean_statistic,
 )
-from find_those_polyps.metrics.detection import IOU_THRESHOLDS, match
+from find_those_polyps.metrics.detection import (
+    IOU_THRESHOLDS,
+    agnostic,
+    agnostic_matches,
+    match,
+)
 from find_those_polyps.tasks.schema import TaskKind, TaskSpec
 
 RNG = np.random.default_rng(0)
@@ -80,6 +86,31 @@ def test_detection_records_rebuild_the_matches(tmp_path: Path) -> None:
         direct = detection_statistic(metric, predictions, targets, 3)
         stored = matched_statistic(metric, rebuilt, 3)
         assert interval(direct, 12) == interval(stored, 12)
+
+
+def test_detection_records_keep_boxes_and_class_agnostic_matches(tmp_path: Path) -> None:
+    predictions, targets = _boxes()
+    matched = [match(p, t, 3) for p, t in zip(predictions, targets, strict=True)]
+    merged = agnostic_matches(predictions, targets)
+    path = tmp_path / "records.csv"
+    detection_records(matched, targets, merged).to_csv(path, index=False)
+    frame = pd.read_csv(path)
+    rebuilt = agnostic_from_records(frame, len(IOU_THRESHOLDS))
+    for original, copy in zip(merged, rebuilt, strict=True):
+        assert np.array_equal(original.classes, copy.classes)
+        assert np.array_equal(original.scores, copy.scores)
+        assert np.array_equal(original.hits, copy.hits)
+        assert np.array_equal(original.targets, copy.targets)
+    everything = np.arange(len(merged))
+    stored = matched_statistic("box_ap50", rebuilt, 2)(everything)
+    assert stored == pytest.approx(agnostic(merged)["box_ap50_agnostic"])
+    boxes = np.array(frame["det_boxes"][1].split(), dtype=float).reshape(-1, 4)
+    assert np.allclose(boxes, predictions[1][:, 2:])
+    assert np.allclose(np.array(frame["target_boxes"][1].split(), dtype=float), targets[1].ravel())
+    single = detection_records(matched)
+    assert "agn_hits" not in single.columns and "target_boxes" not in single.columns
+    with pytest.raises(ValueError, match="agn_scores"):
+        agnostic_from_records(single, len(IOU_THRESHOLDS))
 
 
 def test_old_detection_records_are_refused() -> None:

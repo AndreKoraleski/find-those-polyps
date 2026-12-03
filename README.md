@@ -17,7 +17,7 @@ uv sync
 ```
 
 This installs the command `find-those-polyps` together with the shortcuts `polyps-evaluate`,
-`polyps-data`, `polyps-split` and `polyps-registry`.
+`polyps-data`, `polyps-split`, `polyps-registry` and `polyps-cost`.
 
 ## Quick start
 
@@ -30,12 +30,14 @@ uv run polyps-evaluate find_those_polyps.baselines:ImageNetResNet50 --tasks "cls
 
 `--dry-run` lists the selected tasks and how their data will be read, and `--limit 16` runs a smoke
 test on sixteen images per partition in a few minutes, written to `results/smoke/` so that it never
-mixes with real results. Five reference encoders are provided, an untrained ResNet-50 as the
+mixes with real results. Six reference encoders are provided, an untrained ResNet-50 as the
 lower bound, a supervised ImageNet ResNet-50 as the customary transfer learning reference, the self
 supervised DINOv2 vision transformer, `find_those_polyps.baselines:DINOv2`, as a strong general
 reference, `find_those_polyps.baselines:ImageNetViT`, the supervised ImageNet-1k DeiT III ViT-B/16
 of Touvron et al. (2022), which shares the architecture of DINOv2 and the data of the supervised
-ResNet-50 and so separates the training method from the architecture, and
+ResNet-50 and so separates the training method from the architecture,
+`find_those_polyps.baselines:BiomedCLIP`, the image encoder of the BiomedCLIP of Zhang et al.
+(2025), trained on PMC-15M figures of biomedical articles as a general biomedical reference, and
 `find_those_polyps.baselines:ColourTexture`, handcrafted colour statistics with gradient orientation
 and local binary pattern histograms. The last learns nothing, so a task it solves well rewards low
 level image statistics rather than semantic content.
@@ -64,8 +66,12 @@ runs. On a machine whose disk persists, setting `FIND_THOSE_POLYPS_DATA` once to
 it makes every dataset download once and every encoder encode each image once, since encoded features
 are stored under `.features/` in the same root, keyed by the fingerprint of the encoder. A later run
 then goes straight to the probes. `uv run polyps-data fetch` without dataset keys downloads every
-open dataset ahead of the first run. On machines whose disk is wiped, such as hosted notebooks, the
-data root can be copied to persistent storage after a run and back before the next.
+open dataset ahead of the first run. Streaming reads each archive through many range requests,
+which some hosts throttle or refuse after a while. `polyps-data fetch --whole` and
+`polyps-evaluate --download` download each published file whole in one request instead, verify it
+against its pin and read it locally, at the cost of storing members that no task reads. On
+machines whose disk is wiped, such as hosted notebooks, the data root can be copied to persistent
+storage after a run and back before the next.
 
 ## Tasks and data
 
@@ -179,6 +185,12 @@ Beyond that, three safeguards make contamination visible.
 uv run polyps-data check /path/to/pretraining/corpus --output matches.csv
 ```
 
+For the team's own pretraining, [docs/pretraining.md](docs/pretraining.md) lists the curated
+corpora, which share no patient with any test image, the pools that were left out and why, and how
+`find_those_polyps.pretraining` reads a corpus from its host while training, streamed, downloaded
+whole or from a local cache. The same page describes the recipes of `polyps-pretrain`, which train
+a ViT-B/14 on those corpora with DINO, MAE or MoCo v3.
+
 ## Protocols and metrics
 
 | Protocol | Setting | Tasks | Reference |
@@ -218,7 +230,7 @@ Every metric reported in the literature for a task kind is computed, with its re
 - **Binary tasks additionally:** sensitivity, specificity, predictive values and F1.
 - **Ordinal tasks additionally:** quadratic and linear weighted kappa, mean absolute error, accuracy within one grade and Spearman correlation.
 - **Segmentation:** Dice, IoU, precision, recall, specificity, F2, the normalized surface Dice of Nikolov et al. 2021 at tolerances of 2% and 1% of the image diagonal, and the 95th percentile Hausdorff and average symmetric surface distances divided by the diagonal, plus the PraNet measures MAE, S-measure, E-measure and weighted F-measure for binary masks. Overlapping masks are scored class by class. The per image results also keep both distances in pixels.
-- **Detection:** the COCO measures of Lin et al. 2014, box average precision at an overlap of 0.5, the primary score as in the polyp and instrument detection literature, over overlaps from 0.5 to 0.95 and at 0.75, and recall with a hundred detections, checked against pycocotools.
+- **Detection:** the COCO measures of Lin et al. 2014, box average precision at an overlap of 0.5, the primary score as in the polyp and instrument detection literature, over overlaps from 0.5 to 0.95 and at 0.75, and recall with a hundred detections. Tasks with several kinds of finding add the average precision at 0.5 with every kind merged into one, which scores where the findings are regardless of what they are called. All are checked against pycocotools, the last without categories.
 - **Retrieval:** MAP@R, R-precision, mean average precision and precision at one and five. Retrieval scores depend on the class balance of the gallery, so they compare models within one budget, whose galleries are identical across models, but not budgets with each other.
 - **Clustering:** AMI, NMI, ARI and Hungarian matched accuracy. Resampling duplicates images, which always agree with their own cluster, so the bootstrap inflates every clustering score, and the interval of AMI is the bootstrap spread centred on the estimate.
 
@@ -228,14 +240,20 @@ Every evaluation writes four outputs.
 
 - [`results/leaderboard.csv`](results/leaderboard.csv) holds one row per model, task, protocol and budget, with one column per metric mean and one per standard deviation over seeds, which is empty for single runs. The score also carries a 95% percentile bootstrap interval over test images, recomputing the mean over seeds on every resample, which expresses the uncertainty due to the finite test set. `input_size` is the side in pixels of the images given to the encoder, zero for rows recorded before it was kept, and `feature_grid` the height and width of the dense feature maps under the dense protocols, for instance `14x14`, empty under global ones. Scores depend on resolution, so the reference encoders carry their input size in their name when it is not 224, for instance `imagenet-resnet50-448`.
 - `results/leaderboard.xlsx` gives every configuration its own ranked sheet, named like `limuc-mayo.linear.5shot`, with an index sheet linking to all of them and a comparison sheet holding the primary score of every model in every configuration.
-- `results/leaderboard.md` summarizes the full budget scores with their intervals, lists the pretraining data and input size of every model, and is readable on GitHub.
-- `results/per_image/` holds one CSV per task and model with the prediction for every test image and its canonical path, for error analysis.
+- `results/leaderboard.md` summarizes the full budget scores with their intervals, lists the pretraining data and input size of every model with its parameters and multiply accumulate operations per image when they were counted, and is readable on GitHub.
+- `results/per_image/` holds one CSV per task and model with the prediction for every test image and its canonical path, for error analysis. Detection records also keep the target boxes and the corners of the twenty highest scoring detections of each image.
 
 `uv run find-those-polyps results` rewrites the workbook and the summary from the CSV, for instance
-after merging leaderboards. Rankings are computed by the primary metric among results obtained
-under identical task and protocol definitions, which are tracked by content hashes. Results obtained
-before a definition changed are kept in the CSV, marked as not `current`, and left out of the
-workbook. Overlapping intervals mean that two models are not distinguishable on that test set.
+after merging leaderboards. `uv run polyps-cost` followed by encoders named as for `polyps-evaluate`
+counts the parameters of each and the multiply accumulate operations of one forward pass at its
+input size, with the FLOP counter of PyTorch, and records them in `results/costs.csv`, which the
+summary reads. Costs are counted rather than timed, since timings depend on the machine.
+[docs/costs.md](docs/costs.md) sets these costs next to what the pretraining of every encoder
+consumed, with the source of each number.
+Rankings are computed by the primary metric among results obtained under identical task and
+protocol definitions, which are tracked by content hashes. Results obtained before a definition
+changed are kept in the CSV, marked as not `current`, and left out of the workbook. Overlapping
+intervals mean that two models are not distinguishable on that test set.
 
 ## Limitations
 
