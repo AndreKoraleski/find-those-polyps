@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict
 from find_those_polyps.evaluation.report import write_report
 from find_those_polyps.evaluation.workbook import configuration_name, write_workbook
 from find_those_polyps.metrics import METRIC_INFO
+from find_those_polyps.models.cost import COSTS_FILE, read_costs
 
 SETTING = ["task", "task_hash", "protocol", "protocol_hash", "budget"]
 KEY = ["model", "task", "protocol", "budget"]
@@ -275,4 +276,4 @@ class Leaderboard:
         ranked.to_csv(temporary, index=False, lineterminator="\n")
         temporary.replace(self.path)
         write_workbook(ranked, self.workbook)
-        write_report(ranked, self.report)
+        write_report(ranked, self.report, read_costs(self.path.with_name(COSTS_FILE)))

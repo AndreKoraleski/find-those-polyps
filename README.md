@@ -17,7 +17,7 @@ uv sync
 ```
 
 This installs the command `find-those-polyps` together with the shortcuts `polyps-evaluate`,
-`polyps-data`, `polyps-split` and `polyps-registry`.
+`polyps-data`, `polyps-split`, `polyps-registry` and `polyps-cost`.
 
 ## Quick start
 
@@ -240,14 +240,18 @@ Every evaluation writes four outputs.
 
 - [`results/leaderboard.csv`](results/leaderboard.csv) holds one row per model, task, protocol and budget, with one column per metric mean and one per standard deviation over seeds, which is empty for single runs. The score also carries a 95% percentile bootstrap interval over test images, recomputing the mean over seeds on every resample, which expresses the uncertainty due to the finite test set. `input_size` is the side in pixels of the images given to the encoder, zero for rows recorded before it was kept, and `feature_grid` the height and width of the dense feature maps under the dense protocols, for instance `14x14`, empty under global ones. Scores depend on resolution, so the reference encoders carry their input size in their name when it is not 224, for instance `imagenet-resnet50-448`.
 - `results/leaderboard.xlsx` gives every configuration its own ranked sheet, named like `limuc-mayo.linear.5shot`, with an index sheet linking to all of them and a comparison sheet holding the primary score of every model in every configuration.
-- `results/leaderboard.md` summarizes the full budget scores with their intervals, lists the pretraining data and input size of every model, and is readable on GitHub.
+- `results/leaderboard.md` summarizes the full budget scores with their intervals, lists the pretraining data and input size of every model with its parameters and multiply accumulate operations per image when they were counted, and is readable on GitHub.
 - `results/per_image/` holds one CSV per task and model with the prediction for every test image and its canonical path, for error analysis.
 
 `uv run find-those-polyps results` rewrites the workbook and the summary from the CSV, for instance
-after merging leaderboards. Rankings are computed by the primary metric among results obtained
-under identical task and protocol definitions, which are tracked by content hashes. Results obtained
-before a definition changed are kept in the CSV, marked as not `current`, and left out of the
-workbook. Overlapping intervals mean that two models are not distinguishable on that test set.
+after merging leaderboards. `uv run polyps-cost` followed by encoders named as for `polyps-evaluate`
+counts the parameters of each and the multiply accumulate operations of one forward pass at its
+input size, with the FLOP counter of PyTorch, and records them in `results/costs.csv`, which the
+summary reads. Costs are counted rather than timed, since timings depend on the machine.
+Rankings are computed by the primary metric among results obtained under identical task and
+protocol definitions, which are tracked by content hashes. Results obtained before a definition
+changed are kept in the CSV, marked as not `current`, and left out of the workbook. Overlapping
+intervals mean that two models are not distinguishable on that test set.
 
 ## Limitations
 
