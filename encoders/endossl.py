@@ -1,7 +1,7 @@
 """Endossl colonoscopy vision transformers of Hirsch et al. (2023), converted from their release.
 
-The ViT-S/16 and ViT-B/16 were pretrained with Masked Siamese Networks on a private corpus of
-colonoscopy videos and released at https://github.com/RoyHirsch/endossl under the BSD 3-Clause
+The ViT-S/16, ViT-B/16 and ViT-L/16 were pretrained with Masked Siamese Networks on a private corpus
+of colonoscopy videos and released at https://github.com/RoyHirsch/endossl under the BSD 3-Clause
 licence, as Scenic Flax checkpoints beside TensorFlow SavedModels. The target encoder of MSN, saved
 as `teacher_weights`, is the network the SavedModels export, and it is the one converted here.
 
@@ -12,16 +12,16 @@ GELU used by Flax. Run it once per network, which needs `msgpack` only for readi
 ```bash
 uv run --with msgpack python encoders/endossl.py vits16/jax_checkpoint/checkpoint_0 \
     data/weights/endossl-colon-vits16.safetensors
-uv run polyps-evaluate encoders/endossl.py:vits encoders/endossl.py:vitb
+uv run polyps-evaluate encoders/endossl.py:vits encoders/endossl.py:vitb encoders/endossl.py:vitl
 uv run polyps-evaluate encoders/endossl.py:vits_448 encoders/endossl.py:vitb_448 \
-    --tasks "seg/*" "det/*"
+    encoders/endossl.py:vitl_448 --tasks "seg/*" "det/*"
 ```
 
-On two random images, the class tokens of the converted ViT-S and ViT-B match the representation
-of the official SavedModels to relative errors of 5e-7 and 1e-5. The released inference and
-evaluation code feed pixels in [0, 255] without standardization, which the SavedModels confirm,
-so the encoders do the same. The global feature is the class token and the dense feature the
-patch tokens, both after the final normalization. The colonoscopy corpus is private and overlaps
+On two random images, the class tokens of the converted ViT-S, ViT-B and ViT-L match the
+representation of the official SavedModels to relative errors of 5e-7, 1e-5 and 2e-6. The released
+inference and evaluation code feed pixels in [0, 255] without standardization, which the SavedModels
+confirm, so the encoders do the same. The global feature is the class token and the dense feature
+the patch tokens, both after the final normalization. The colonoscopy corpus is private and overlaps
 no registered dataset by record.
 """
 
@@ -43,7 +43,7 @@ from find_those_polyps.data.paths import default_data_root
 from find_those_polyps.models.encoder import patch_grid
 from find_those_polyps.models.transforms import resize
 
-Size = Literal["small", "base"]
+Size = Literal["small", "base", "large"]
 
 PATCH = 16
 """Side in pixels of the patches."""
@@ -51,8 +51,12 @@ PATCH = 16
 TRAINED_SIZE = 224
 """Input side of the released position embeddings, a 14 by 14 grid."""
 
-WIDTHS: dict[str, tuple[int, int]] = {"small": (384, 6), "base": (768, 12)}
-"""Embedding width and attention heads of each network, all twelve blocks deep."""
+SHAPES: dict[str, tuple[int, int, int]] = {
+    "small": (384, 12, 6),
+    "base": (768, 12, 12),
+    "large": (1024, 24, 16),
+}
+"""Embedding width, depth in blocks and attention heads of each network."""
 
 TOWER = "teacher_weights"
 """Entry of the Flax checkpoint holding the MSN target encoder."""
@@ -152,12 +156,12 @@ def network(size: Size, image_size: int = TRAINED_SIZE) -> VisionTransformer:
     Returns:
         The network without a classifier.
     """
-    width, heads = WIDTHS[size]
+    width, depth, heads = SHAPES[size]
     return VisionTransformer(
         img_size=image_size,
         patch_size=PATCH,
         embed_dim=width,
-        depth=12,
+        depth=depth,
         num_heads=heads,
         num_classes=0,
         no_embed_class=True,
@@ -172,7 +176,7 @@ def default_weights(size: Size) -> Path:
         size: Width of the network.
 
     Returns:
-        `weights/endossl-colon-vit<s|b>16.safetensors` under the data root.
+        `weights/endossl-colon-vit<s|b|l>16.safetensors` under the data root.
     """
     return (
         default_data_root() / "weights" / f"endossl-colon-vit{EndoSSL.letters[size]}16.safetensors"
@@ -182,14 +186,14 @@ def default_weights(size: Size) -> Path:
 class EndoSSL(TokenEncoder):
     """Endossl colonoscopy ViT, read from weights converted by `convert`.
 
-    The name is `endossl-colon-vit<s|b>16`, followed by the input size when it is not 224 pixels.
+    The name is `endossl-colon-vit<s|b|l>16`, followed by the input size when it is not 224 pixels.
 
     Attributes:
         pretrained_on: The private colonoscopy corpus of the release.
     """
 
     pretrained_on = ("endossl-colonoscopy",)
-    letters: ClassVar[dict[str, str]] = {"small": "s", "base": "b"}
+    letters: ClassVar[dict[str, str]] = {"small": "s", "base": "b", "large": "l"}
 
     def __init__(
         self, size: Size, image_size: int = TRAINED_SIZE, weights: str | Path | None = None
@@ -300,6 +304,24 @@ def main(argv: list[str]) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     save_file(convert(read_checkpoint(source)), target)
     print(f"converted {source} to {target}")
+
+
+def vitl() -> EndoSSL:
+    """Endossl colonoscopy ViT-L/16, named `endossl-colon-vitl16`.
+
+    Returns:
+        The encoder, ready to evaluate.
+    """
+    return EndoSSL("large")
+
+
+def vitl_448() -> EndoSSL:
+    """Endossl colonoscopy ViT-L/16 at 448 pixels, named `endossl-colon-vitl16-448`.
+
+    Returns:
+        The encoder, ready to evaluate.
+    """
+    return EndoSSL("large", image_size=448)
 
 
 if __name__ == "__main__":

@@ -109,7 +109,8 @@ def _scenic(weights: dict[str, Any], images: np.ndarray) -> np.ndarray:
 def small(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
     """The encoder module with a small width standing for ViT-S."""
     module = _endossl()
-    monkeypatch.setattr(module, "WIDTHS", {"small": (WIDTH, HEADS), "base": (WIDTH, HEADS)})
+    shape = (WIDTH, DEPTH, HEADS)
+    monkeypatch.setattr(module, "SHAPES", {"small": shape, "base": shape, "large": shape})
     return module
 
 
@@ -180,4 +181,13 @@ def test_missing_weights_and_bad_sizes_are_refused(small: ModuleType, tmp_path: 
     with pytest.raises(ValueError, match="multiple of 16"):
         small.EndoSSL("small", image_size=230, weights=tmp_path / "absent.safetensors")
     with pytest.raises(ValueError, match="unknown"):
-        small.EndoSSL("large", weights=tmp_path / "absent.safetensors")
+        small.EndoSSL("huge", weights=tmp_path / "absent.safetensors")
+
+
+def test_the_large_network_is_named_and_shaped_as_the_release(
+    small: ModuleType, tmp_path: Path
+) -> None:
+    path = tmp_path / "endossl.safetensors"
+    save_file(small.convert(_tree()), path)
+    assert small.EndoSSL("large", image_size=32, weights=path).name == "endossl-colon-vitl16-32"
+    assert _endossl().SHAPES["large"] == (1024, 24, 16)
