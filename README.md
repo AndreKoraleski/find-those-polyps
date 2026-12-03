@@ -42,6 +42,13 @@ ResNet-50 and so separates the training method from the architecture,
 and local binary pattern histograms. The last learns nothing, so a task it solves well rewards low
 level image statistics rather than semantic content.
 
+Two more ViT-B/16 learnt from the ImageNet-1k images of the supervised DeiT III, but without their
+labels, so that the three differ only in their supervision.
+`find_those_polyps.baselines:DINOViT` is the DINO of Caron et al. (2021), trained by self
+distillation, and `find_those_polyps.baselines:MAEViT` the masked autoencoder of He et al. (2022).
+Both come from timm, the first under the Apache License 2.0 and the second under CC BY-NC 4.0, which
+allows research results.
+
 Two encoders pretrained on the GastroNet-5M endoscopy images isolate the effect of in domain
 pretraining. `find_those_polyps.baselines:GastroNetDINOv2` is the DINOv2 network, and
 `find_those_polyps.baselines:GastroNetResNet50` is the ResNet-50 that Boers et al. (2024) pretrained
