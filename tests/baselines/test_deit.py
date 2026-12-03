@@ -13,10 +13,19 @@ def requested(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, bool, int]]:
     """Replace the timm factory by a small random transformer, recording what was requested."""
     calls: list[tuple[str, bool, int]] = []
 
-    def fake(name: str, pretrained: bool = False, img_size: int = 224) -> VisionTransformer:
+    def fake(
+        name: str, pretrained: bool = False, num_classes: int = 1000, img_size: int = 224
+    ) -> VisionTransformer:
         calls.append((name, pretrained, img_size))
+        assert num_classes == 0
         return VisionTransformer(
-            img_size=img_size, patch_size=16, embed_dim=8, depth=1, num_heads=2, init_values=1e-6
+            img_size=img_size,
+            patch_size=16,
+            embed_dim=8,
+            depth=1,
+            num_heads=2,
+            init_values=1e-6,
+            num_classes=num_classes,
         )
 
     monkeypatch.setattr(timm, "create_model", fake)

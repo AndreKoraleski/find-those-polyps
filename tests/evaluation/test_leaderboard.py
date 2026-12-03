@@ -170,3 +170,21 @@ def test_old_files_without_the_new_columns_are_backfilled(tmp_path: Path) -> Non
         "a": (0, ""),
         "b": (0, ""),
     }
+
+
+def test_report_lists_the_running_costs_recorded_beside_the_leaderboard(tmp_path: Path) -> None:
+    pd.DataFrame(
+        {"model": ["a"], "input_size": [224], "parameters": [86_600_000], "macs": [17_600_000_000]}
+    ).to_csv(tmp_path / "costs.csv", index=False)
+    board = Leaderboard(tmp_path / "board.csv")
+    board.upsert([_row("a", 0.9, input_size=224), _row("b", 0.5, input_size=224)])
+    text = board.report.read_text(encoding="utf-8")
+    assert "| Model | Pretrained on | Input size | Parameters | MACs per image |" in text
+    assert "| a | undeclared | 224 | 86.6 M | 17.6 G |" in text
+    assert "| b | undeclared | 224 |  |  |" in text
+
+
+def test_report_has_no_cost_columns_without_a_cost_file(tmp_path: Path) -> None:
+    board = Leaderboard(tmp_path / "board.csv")
+    board.upsert([_row("a", 0.9)])
+    assert "| Model | Pretrained on | Input size |\n" in board.report.read_text(encoding="utf-8")

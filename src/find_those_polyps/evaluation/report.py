@@ -4,7 +4,8 @@ For every task and protocol the primary score of each model on the full label bu
 its bootstrap interval, and the best model of each row is set in bold. Only results obtained under
 the current task and protocol definitions are shown. Models that did not declare their pretraining
 data are marked, since their scores may stem from having seen the test images. The input size of
-every model is listed beside its pretraining data, since scores depend on the image resolution.
+every model is listed beside its pretraining data, since scores depend on the image resolution,
+with its parameters and multiply accumulate operations per image when they were counted.
 """
 
 from pathlib import Path
@@ -38,15 +39,27 @@ def _sizes(values: pd.Series) -> str:
     return ", ".join(str(size) for size in known) or "unknown"
 
 
-def render(frame: pd.DataFrame) -> str:
+def _cost(costs: pd.DataFrame, model: str) -> str:
+    """Parameters in millions and operations per image in billions of a model, blank if unknown."""
+    found = costs[costs["model"] == model]
+    if found.empty:
+        return " | "
+    row = found.iloc[-1]
+    return f"{row['parameters'] / 1e6:.1f} M | {row['macs'] / 1e9:.1f} G"
+
+
+def render(frame: pd.DataFrame, costs: pd.DataFrame | None = None) -> str:
     """Markdown tables of full budget primary scores, one row per task and protocol.
 
-    A first table lists the pretraining data and input sizes of every model, and a second one the
-    scores with one column per model. The best score of a row is set in bold when at least two
-    models were evaluated on it, following the direction of its metric.
+    A first table lists the pretraining data and input sizes of every model, with their running
+    costs when known, and a second one the scores with one column per model. The best score of a
+    row is set in bold when at least two models were evaluated on it, following the direction of
+    its metric.
 
     Args:
         frame: Ranked leaderboard table, filtered to current rows when it has a `current` column.
+        costs: Table of `model`, `parameters` and `macs`, whose columns are added to the first
+            table when it has any row.
 
     Returns:
         The Markdown text ending with a newline.
@@ -60,6 +73,13 @@ def render(frame: pd.DataFrame) -> str:
     size = sizes.agg(_sizes)
     undeclared = {model for model, values in declared.items() if "undeclared" in values}
     heads = [f"{model} (undeclared)" if model in undeclared else model for model in models]
+    counted = costs is not None and not costs.empty
+    model_rows = [f"| {model} | {', '.join(declared[model])} | {size[model]} |" for model in models]
+    if counted and costs is not None:
+        model_rows = [
+            f"{line} {_cost(costs, model)} |"
+            for line, model in zip(model_rows, models, strict=True)
+        ]
     lines = [
         "# Leaderboard summary",
         "",
@@ -67,12 +87,21 @@ def render(frame: pd.DataFrame) -> str:
         "The best model of each row is in bold. Every budget and metric is in `leaderboard.csv`",
         "and `leaderboard.xlsx`.",
         "",
-        "| Model | Pretrained on | Input size |",
-        "|---|---|---|",
-        *(f"| {model} | {', '.join(declared[model])} | {size[model]} |" for model in models),
+        "| Model | Pretrained on | Input size |"
+        + (" Parameters | MACs per image |" if counted else ""),
+        "|---|---|---|" + ("---|---|" if counted else ""),
+        *model_rows,
         "",
         "Models marked undeclared did not state their pretraining data, so they may have seen the",
         "test images. The probes never do.",
+        *(
+            [
+                "Parameters and multiply accumulate operations of one forward pass are counted",
+                "from the network at its input size, with `polyps-cost`.",
+            ]
+            if counted
+            else []
+        ),
         "",
         "| Task | Protocol | Metric | " + " | ".join(heads) + " |",
         "|---|---|---|" + "---|" * len(models),
@@ -88,12 +117,13 @@ def render(frame: pd.DataFrame) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_report(frame: pd.DataFrame, path: Path) -> None:
+def write_report(frame: pd.DataFrame, path: Path, costs: pd.DataFrame | None = None) -> None:
     """Write the Markdown summary of a leaderboard table.
 
     Args:
         frame: Ranked leaderboard table.
         path: Destination file, whose parent directories are created.
+        costs: Running costs of the models, listed beside their pretraining when given.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render(frame), encoding="utf-8", newline="\n")
+    path.write_text(render(frame, costs), encoding="utf-8", newline="\n")
