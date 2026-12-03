@@ -8,6 +8,11 @@ detections of each class are matched greedily in order of score to the unmatched
 class with the highest overlap. Average precision interpolates the precision recall curve of each
 class at 101 recall levels over the whole test set, and classes without any target are left out of
 every mean. Detections of such classes are ignored.
+
+The class agnostic average precision merges every object class into one before matching, as
+pycocotools does without categories, so that it scores where findings are regardless of what they
+are called. It is reported only for tasks with more than one object class, where it differs from
+the class aware score.
 """
 
 from collections.abc import Iterable, Sequence
@@ -24,6 +29,8 @@ RECALL_LEVELS = np.linspace(0, 1, 101)
 """Recall levels at which the precision envelope is sampled."""
 DETECTION = ("box_map", "box_ap50", "box_ap75", "box_ar100")
 """Detection metrics reported for every task."""
+AGNOSTIC = ("box_ap50_agnostic",)
+"""Detection metrics with every object class merged, reported for tasks with several classes."""
 
 
 def box_iou(first: NDArray[np.float64], second: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -57,12 +64,15 @@ class Matches(NamedTuple):
             shape `(D, T)`.
         targets: Number of targets of every class of the image, of shape `(C,)`, with the
             background first.
+        boxes: Corners x0, y0, x1, y1 of every kept detection, of shape `(D, 4)`, or `None` when
+            the matches were rebuilt from records that keep only some of them.
     """
 
     classes: NDArray[np.int64]
     scores: NDArray[np.float64]
     hits: NDArray[np.bool_]
     targets: NDArray[np.int64]
+    boxes: NDArray[np.float64] | None = None
 
 
 def match(prediction: NDArray[np.float64], target: NDArray[np.float64], n_classes: int) -> Matches:
@@ -107,7 +117,40 @@ def match(prediction: NDArray[np.float64], target: NDArray[np.float64], n_classe
             taken[thresholds[found], best[found]] = True
             hits[row] = found
     counts = np.bincount(target_classes, minlength=n_classes)[:n_classes]
-    return Matches(classes, prediction[:, 1], hits, counts)
+    return Matches(classes, prediction[:, 1], hits, counts, prediction[:, 2:])
+
+
+def merged(table: NDArray[np.float64], width: int) -> NDArray[np.float64]:
+    """Copy of a box table with every object class replaced by class one.
+
+    Args:
+        table: Rows whose first column is the class, reshaped to `(N, width)`.
+        width: Number of columns, six for predictions and five for targets.
+
+    Returns:
+        The rows with their first column set to one.
+    """
+    copy = np.asarray(table, dtype=np.float64).reshape(-1, width).copy()
+    copy[:, 0] = 1
+    return copy
+
+
+def agnostic_matches(
+    predictions: Iterable[NDArray[np.float64]], targets: Sequence[NDArray[np.float64]]
+) -> list[Matches]:
+    """Matches of every image with all object classes merged into one.
+
+    The hundred highest scoring detections of the image, whatever their class, are matched to all
+    its targets, so a box on a finding counts even when it names another finding.
+
+    Args:
+        predictions: One table of rows class, score, x0, y0, x1, y1 per image.
+        targets: One table of rows class, x0, y0, x1, y1 per image.
+
+    Returns:
+        The matches of every image, with a single object class.
+    """
+    return [match(merged(p, 6), merged(t, 5), 2) for p, t in zip(predictions, targets, strict=True)]
 
 
 def curve(
@@ -190,15 +233,33 @@ def detection(
 ) -> dict[str, float]:
     """Requested detection metrics of per image predictions against their targets.
 
+    The class agnostic metrics are computed only when the task has more than one object class.
+
     Args:
         predictions: One table of rows class, score, x0, y0, x1, y1 per image.
         targets: One table of rows class, x0, y0, x1, y1 per image.
         n_classes: Number of classes, including the background.
-        names: Metrics to return, all of `DETECTION` when None.
+        names: Metrics to return, all of `DETECTION` and, with more than one object class, of
+            `AGNOSTIC` when None.
 
     Returns:
         Value of every requested metric, as `summarize` gives it.
     """
-    matched = [match(p, t, n_classes) for p, t in zip(predictions, targets, strict=True)]
+    tables = list(predictions)
+    matched = [match(p, t, n_classes) for p, t in zip(tables, targets, strict=True)]
     metrics = summarize(matched, n_classes)
+    if n_classes > 2:
+        metrics |= agnostic(agnostic_matches(tables, targets))
     return metrics if names is None else {name: metrics[name] for name in names}
+
+
+def agnostic(matched: Sequence[Matches]) -> dict[str, float]:
+    """Class agnostic metrics from matches with a single object class.
+
+    Args:
+        matched: Matches of every image, as `agnostic_matches` gives them.
+
+    Returns:
+        Every metric of `AGNOSTIC`, NaN when there are no images or no targets.
+    """
+    return {"box_ap50_agnostic": summarize(matched, 2)["box_ap50"]}
