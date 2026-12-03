@@ -58,7 +58,7 @@ class ImageNetViT(TokenEncoder):
         if image_size % PATCH:
             raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
         weights = f"deit3_{size}_patch16_224.fb_in1k"
-        backbone = timm.create_model(weights, pretrained=True, img_size=image_size)
+        backbone = timm.create_model(weights, pretrained=True, num_classes=0, img_size=image_size)
         if not isinstance(backbone, VisionTransformer):
             raise TypeError(f"{weights} is not a vision transformer")
         super().__init__(

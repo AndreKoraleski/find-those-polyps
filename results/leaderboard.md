@@ -4,24 +4,26 @@ Primary score on the full label budget with its 95% bootstrap interval over test
 The best model of each row is in bold. Every budget and metric is in `leaderboard.csv`
 and `leaderboard.xlsx`.
 
-| Model | Pretrained on | Input size |
-|---|---|---|
-| biomedclip-vitb16 | pmc-15m | 224 |
-| biomedclip-vitb16-448 | pmc-15m | 448 |
-| colour-texture | none | 224 |
-| dinov2-vitb14 | lvd-142m | 224 |
-| dinov2-vitb14-448 | lvd-142m | 448 |
-| gastronet-resnet50 | gastronet-5m | 224 |
-| gastronet-resnet50-448 | gastronet-5m | 448 |
-| imagenet-deit3-vitb16 | imagenet-1k | 224 |
-| imagenet-deit3-vitb16-448 | imagenet-1k | 448 |
-| imagenet-resnet50 | imagenet-1k | 224 |
-| imagenet-resnet50-448 | imagenet-1k | 448 |
-| random-resnet50 | none | 224 |
-| random-resnet50-448 | none | 448 |
+| Model | Pretrained on | Input size | Parameters | MACs per image |
+|---|---|---|---|---|
+| biomedclip-vitb16 | pmc-15m | 224 | 85.8 M | 17.6 G |
+| biomedclip-vitb16-448 | pmc-15m | 448 | 86.3 M | 78.5 G |
+| colour-texture | none | 224 | 0.0 M | 0.0 G |
+| dinov2-vitb14 | lvd-142m | 224 | 85.7 M | 23.2 G |
+| dinov2-vitb14-448 | lvd-142m | 448 | 86.3 M | 106.9 G |
+| gastronet-resnet50 | gastronet-5m | 224 | 23.5 M | 4.1 G |
+| gastronet-resnet50-448 | gastronet-5m | 448 | 23.5 M | 16.3 G |
+| imagenet-deit3-vitb16 | imagenet-1k | 224 | 85.8 M | 17.6 G |
+| imagenet-deit3-vitb16-448 | imagenet-1k | 448 | 86.3 M | 78.5 G |
+| imagenet-resnet50 | imagenet-1k | 224 | 23.5 M | 4.1 G |
+| imagenet-resnet50-448 | imagenet-1k | 448 | 23.5 M | 16.3 G |
+| random-resnet50 | none | 224 | 23.5 M | 4.1 G |
+| random-resnet50-448 | none | 448 | 23.5 M | 16.3 G |
 
 Models marked undeclared did not state their pretraining data, so they may have seen the
 test images. The probes never do.
+Parameters and multiply accumulate operations of one forward pass are counted
+from the network at its input size, with `polyps-cost`.
 
 | Task | Protocol | Metric | biomedclip-vitb16 | biomedclip-vitb16-448 | colour-texture | dinov2-vitb14 | dinov2-vitb14-448 | gastronet-resnet50 | gastronet-resnet50-448 | imagenet-deit3-vitb16 | imagenet-deit3-vitb16-448 | imagenet-resnet50 | imagenet-resnet50-448 | random-resnet50 | random-resnet50-448 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -69,8 +71,8 @@ test images. The probes never do.
 | `cls/wcebleedgen` | knn | auroc | 0.998 [0.997, 1.000] |  | 0.997 [0.995, 0.999] | 0.993 [0.985, 0.998] |  | 0.999 [0.998, 1.000] |  | 0.998 [0.997, 0.999] |  | **0.999 [0.999, 1.000]** |  | 0.968 [0.951, 0.981] |  |
 | `cls/wcebleedgen` | linear | auroc | 1.000 [0.999, 1.000] |  | 0.994 [0.990, 0.998] | 0.999 [0.999, 1.000] |  | **1.000 [1.000, 1.000]** |  | 0.999 [0.998, 1.000] |  | 1.000 [0.999, 1.000] |  | 0.983 [0.974, 0.991] |  |
 | `cls/wcebleedgen` | retrieval | map_at_r | **0.468 [0.454, 0.481]** |  | 0.391 [0.381, 0.400] | 0.377 [0.368, 0.385] |  | 0.433 [0.421, 0.443] |  | 0.405 [0.394, 0.416] |  | 0.408 [0.398, 0.418] |  | 0.344 [0.334, 0.354] |  |
-| `det/ead2020-boxes` | linear_det | box_ap50 | 0.077 [0.071, 0.090] | 0.074 [0.068, 0.085] | 0.027 [0.024, 0.034] | 0.066 [0.060, 0.078] | 0.069 [0.063, 0.081] | 0.083 [0.076, 0.095] | 0.066 [0.061, 0.077] | 0.072 [0.067, 0.084] | 0.060 [0.055, 0.069] | **0.085 [0.078, 0.097]** | 0.076 [0.071, 0.089] | 0.063 [0.056, 0.074] | 0.047 [0.043, 0.057] |
-| `det/kvasir-capsule-boxes` | linear_det | box_ap50 | **0.061 [0.054, 0.071]** | 0.039 [0.034, 0.049] | 0.006 [0.005, 0.008] | 0.025 [0.022, 0.030] | 0.033 [0.029, 0.040] | 0.041 [0.036, 0.051] | 0.036 [0.031, 0.045] | 0.054 [0.048, 0.064] | 0.028 [0.024, 0.035] | 0.035 [0.030, 0.045] | 0.033 [0.030, 0.040] | 0.029 [0.022, 0.037] | 0.025 [0.020, 0.034] |
+| `det/ead2020-boxes` | linear_det | box_ap50 | 0.078 [0.071, 0.091] | 0.074 [0.068, 0.085] | 0.027 [0.024, 0.034] | 0.067 [0.060, 0.078] | 0.070 [0.064, 0.082] | 0.083 [0.076, 0.095] | 0.066 [0.061, 0.077] | 0.071 [0.066, 0.083] | 0.060 [0.055, 0.069] | **0.085 [0.078, 0.097]** | 0.076 [0.070, 0.089] | 0.063 [0.056, 0.074] | 0.047 [0.043, 0.056] |
+| `det/kvasir-capsule-boxes` | linear_det | box_ap50 | **0.063 [0.056, 0.074]** | 0.038 [0.033, 0.047] | 0.006 [0.005, 0.008] | 0.025 [0.022, 0.031] | 0.033 [0.029, 0.040] | 0.041 [0.036, 0.051] | 0.036 [0.031, 0.045] | 0.051 [0.046, 0.062] | 0.028 [0.025, 0.035] | 0.035 [0.030, 0.045] | 0.033 [0.030, 0.040] | 0.029 [0.022, 0.037] | 0.021 [0.016, 0.027] |
 | `det/kvasir-instrument-boxes` | linear_det | box_ap50 | 0.587 [0.528, 0.657] | 0.561 [0.510, 0.626] | 0.174 [0.133, 0.243] | 0.604 [0.533, 0.686] | 0.567 [0.499, 0.644] | **0.776 [0.714, 0.847]** | 0.533 [0.490, 0.603] | 0.509 [0.457, 0.585] | 0.472 [0.431, 0.531] | 0.613 [0.559, 0.697] | 0.482 [0.442, 0.545] | 0.418 [0.347, 0.518] | 0.285 [0.240, 0.345] |
 | `det/kvasir-seg-boxes` | linear_det | box_ap50 | 0.420 [0.374, 0.479] | 0.324 [0.290, 0.379] | 0.073 [0.055, 0.103] | 0.499 [0.454, 0.557] | 0.525 [0.482, 0.581] | **0.651 [0.601, 0.703]** | 0.392 [0.352, 0.453] | 0.387 [0.356, 0.439] | 0.343 [0.313, 0.390] | 0.482 [0.438, 0.542] | 0.358 [0.324, 0.407] | 0.164 [0.125, 0.220] | 0.102 [0.079, 0.144] |
 | `det/polypdb-bli-boxes` | linear_det | box_ap50 | 0.095 [0.030, 0.305] | 0.147 [0.086, 0.343] | 0.006 [0.000, 0.057] | 0.090 [0.005, 0.458] | 0.093 [0.047, 0.361] | 0.174 [0.080, 0.370] | 0.085 [0.027, 0.291] | 0.102 [0.013, 0.310] | **0.295 [0.083, 0.676]** | 0.137 [0.040, 0.380] | 0.082 [0.018, 0.251] | 0.001 [0.000, 0.006] | 0.003 [0.000, 0.019] |
