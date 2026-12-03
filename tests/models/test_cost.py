@@ -36,6 +36,16 @@ class Tiny(Encoder):
         return output
 
 
+class Attending(Tiny):
+    """Tiny network whose pixels attend to each other without weights."""
+
+    def forward(self, images: torch.Tensor) -> torch.Tensor:
+        tokens = self.conv(images).flatten(2).transpose(1, 2).unsqueeze(1).contiguous()
+        mixed = nn.functional.scaled_dot_product_attention(tokens, tokens, tokens)
+        features: torch.Tensor = self.head(mixed.mean(dim=(1, 2)))
+        return features
+
+
 def build() -> Tiny:
     return Tiny(16)
 
@@ -46,6 +56,11 @@ def test_counts_follow_the_layers_and_the_input_size() -> None:
     assert count_macs(small) == 8 * 8 * 3 * 4 + 4 * 2
     assert count_macs(large) == 16 * 16 * 3 * 4 + 4 * 2
     assert measure(large) == Cost(model="tiny-16", input_size=16, parameters=22, macs=3080)
+
+
+def test_attention_is_counted_in_full() -> None:
+    tokens = 8 * 8
+    assert count_macs(Attending(8)) == tokens * 3 * 4 + 2 * tokens * tokens * 4 + 4 * 2
 
 
 def test_shared_parameters_are_counted_once() -> None:

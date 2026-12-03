@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 import torch
 from pydantic import BaseModel, ConfigDict, NonNegativeInt, PositiveInt
+from torch.nn.attention import SDPBackend, sdpa_kernel
 from torch.utils.flop_counter import FlopCounterMode
 
 from find_those_polyps.models.encoder import Encoder
@@ -61,7 +62,9 @@ def count_macs(encoder: Encoder) -> int:
     """Multiply accumulate operations of one forward pass on one image.
 
     The input is a black image of the encoder input size, preprocessed as any image would be, so
-    that the count follows the input size and the preprocessing of the encoder.
+    that the count follows the input size and the preprocessing of the encoder. Attention runs in
+    its plain form of matrix products, since the counter does not see inside the fused kernels
+    of the CPU.
 
     Args:
         encoder: Encoder whose forward pass is counted, on the CPU.
@@ -72,7 +75,7 @@ def count_macs(encoder: Encoder) -> int:
     image = np.zeros((encoder.image_size, encoder.image_size, 3), dtype=np.uint8)
     batch = encoder.preprocess(image).unsqueeze(0).to("cpu")
     counter = FlopCounterMode(display=False)
-    with torch.inference_mode(), counter:
+    with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH), counter:
         encoder(batch)
     return int(counter.get_total_flops()) // 2
 
