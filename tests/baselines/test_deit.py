@@ -58,10 +58,12 @@ def test_imagenet_vit_names_follow_size_and_resolution(
 ) -> None:
     assert ImageNetViT().name == "imagenet-deit3-vitb16"
     assert ImageNetViT("large").name == "imagenet-deit3-vitl16"
+    assert ImageNetViT("medium").name == "imagenet-deit3-vitm16"
     assert ImageNetViT(image_size=256).name == "imagenet-deit3-vitb16-256"
     assert [name for name, _, _ in requested] == [
         "deit3_base_patch16_224.fb_in1k",
         "deit3_large_patch16_224.fb_in1k",
+        "deit3_medium_patch16_224.fb_in1k",
         "deit3_base_patch16_224.fb_in1k",
     ]
 
