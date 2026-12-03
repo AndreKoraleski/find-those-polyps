@@ -9,6 +9,7 @@ from safetensors.torch import save_file
 
 from find_those_polyps.evaluation.__main__ import _module
 from find_those_polyps.models import run
+from find_those_polyps.models.transforms import IMAGENET_MEAN, IMAGENET_STD
 
 ENDOSSL = Path(__file__).parents[2] / "encoders" / "endossl.py"
 WIDTH, HEADS, DEPTH, GRID = 8, 2, 12, 2
@@ -156,14 +157,15 @@ def test_the_msgpack_reader_restores_flax_arrays(tmp_path: Path) -> None:
     assert tree["global_step"] == 7
 
 
-def test_the_encoder_feeds_raw_pixels_and_resamples_positions(
+def test_the_encoder_standardizes_pixels_and_resamples_positions(
     small: ModuleType, tmp_path: Path
 ) -> None:
     path = tmp_path / "endossl.safetensors"
     save_file(small.convert(_tree()), path)
     encoder = small.EndoSSL("small", image_size=64, weights=path)
     image = np.full((20, 30, 3), 200, dtype=np.uint8)
-    assert torch.allclose(encoder.preprocess(image), torch.full((3, 64, 64), 200.0))
+    expected = (200 / 255 - torch.tensor(IMAGENET_MEAN)) / torch.tensor(IMAGENET_STD)
+    assert torch.allclose(encoder.preprocess(image), expected.view(3, 1, 1).expand(3, 64, 64))
     images = [np.random.default_rng(0).integers(0, 255, (30, 40, 3), dtype=np.uint8)] * 2
     with torch.inference_mode():
         global_features = run(encoder, images, torch.device("cpu"))

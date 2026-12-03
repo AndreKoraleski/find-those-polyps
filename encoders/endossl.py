@@ -18,11 +18,15 @@ uv run polyps-evaluate encoders/endossl.py:vits_448 encoders/endossl.py:vitb_448
 ```
 
 On two random images, the class tokens of the converted ViT-S, ViT-B and ViT-L match the
-representation of the official SavedModels to relative errors of 5e-7, 1e-5 and 2e-6. The released
-inference and evaluation code feed pixels in [0, 255] without standardization, which the SavedModels
-confirm, so the encoders do the same. The global feature is the class token and the dense feature
-the patch tokens, both after the final normalization. The colonoscopy corpus is private and overlaps
-no registered dataset by record.
+representation of the official SavedModels to relative errors of 5e-7, 1e-5 and 2e-6. The
+SavedModels hold no preprocessing, and neither the paper nor the release states the input range of
+the pretraining, which ran on Scenic. Images are standardized with the ImageNet statistics, as the
+ImageNet pipeline of Scenic does. Raw pixels in [0, 255], as the released inference script feeds
+them before fine tuning, give near random frozen features. On 240 test images of Kvasir v2, k
+nearest neighbour accuracy is 0.58 for the ViT-S and 0.50 for the ViT-B with raw pixels, against
+0.83 and 0.82 with standardized ones, which pixels in [0, 1] or [-1, 1] match within noise. The
+global feature is the class token and the dense feature the patch tokens, both after the final
+normalization. The colonoscopy corpus is private and overlaps no registered dataset by record.
 """
 
 import sys
@@ -33,7 +37,6 @@ from typing import Any, ClassVar, Literal
 
 import numpy as np
 import torch
-from numpy.typing import NDArray
 from safetensors.torch import load_file, save_file
 from timm.layers.pos_embed import resample_abs_pos_embed
 from timm.models.vision_transformer import VisionTransformer
@@ -41,7 +44,6 @@ from timm.models.vision_transformer import VisionTransformer
 from find_those_polyps.baselines import TokenEncoder
 from find_those_polyps.data.paths import default_data_root
 from find_those_polyps.models.encoder import patch_grid
-from find_those_polyps.models.transforms import resize
 
 Size = Literal["small", "base", "large"]
 
@@ -234,17 +236,6 @@ class EndoSSL(TokenEncoder):
             description=f"Endossl MSN ViT-{letter.upper()}/16 on private colonoscopy video.",
             image_size=image_size,
         )
-
-    def preprocess(self, image: NDArray[np.uint8]) -> torch.Tensor:
-        """Resize an RGB image, keeping pixel values in [0, 255] as the release does.
-
-        Args:
-            image: Image of shape (H, W, 3) with values in [0, 255].
-
-        Returns:
-            A float tensor of shape (3, `image_size`, `image_size`).
-        """
-        return resize(image, self.image_size, device=self.preprocess_device) * 255
 
     def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
         """Dense feature map of a batch.
