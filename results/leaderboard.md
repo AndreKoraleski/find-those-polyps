@@ -4,24 +4,26 @@ Primary score on the full label budget with its 95% bootstrap interval over test
 The best model of each row is in bold. Every budget and metric is in `leaderboard.csv`
 and `leaderboard.xlsx`.
 
-| Model | Pretrained on | Input size |
-|---|---|---|
-| biomedclip-vitb16 | pmc-15m | 224 |
-| biomedclip-vitb16-448 | pmc-15m | 448 |
-| colour-texture | none | 224 |
-| dinov2-vitb14 | lvd-142m | 224 |
-| dinov2-vitb14-448 | lvd-142m | 448 |
-| gastronet-resnet50 | gastronet-5m | 224 |
-| gastronet-resnet50-448 | gastronet-5m | 448 |
-| imagenet-deit3-vitb16 | imagenet-1k | 224 |
-| imagenet-deit3-vitb16-448 | imagenet-1k | 448 |
-| imagenet-resnet50 | imagenet-1k | 224 |
-| imagenet-resnet50-448 | imagenet-1k | 448 |
-| random-resnet50 | none | 224 |
-| random-resnet50-448 | none | 448 |
+| Model | Pretrained on | Input size | Parameters | MACs per image |
+|---|---|---|---|---|
+| biomedclip-vitb16 | pmc-15m | 224 | 85.8 M | 17.6 G |
+| biomedclip-vitb16-448 | pmc-15m | 448 | 86.3 M | 78.5 G |
+| colour-texture | none | 224 | 0.0 M | 0.0 G |
+| dinov2-vitb14 | lvd-142m | 224 | 85.7 M | 23.2 G |
+| dinov2-vitb14-448 | lvd-142m | 448 | 86.3 M | 106.9 G |
+| gastronet-resnet50 | gastronet-5m | 224 | 23.5 M | 4.1 G |
+| gastronet-resnet50-448 | gastronet-5m | 448 | 23.5 M | 16.3 G |
+| imagenet-deit3-vitb16 | imagenet-1k | 224 | 85.8 M | 17.6 G |
+| imagenet-deit3-vitb16-448 | imagenet-1k | 448 | 86.3 M | 78.5 G |
+| imagenet-resnet50 | imagenet-1k | 224 | 23.5 M | 4.1 G |
+| imagenet-resnet50-448 | imagenet-1k | 448 | 23.5 M | 16.3 G |
+| random-resnet50 | none | 224 | 23.5 M | 4.1 G |
+| random-resnet50-448 | none | 448 | 23.5 M | 16.3 G |
 
 Models marked undeclared did not state their pretraining data, so they may have seen the
 test images. The probes never do.
+Parameters and multiply accumulate operations of one forward pass are counted
+from the network at its input size, with `polyps-cost`.
 
 | Task | Protocol | Metric | biomedclip-vitb16 | biomedclip-vitb16-448 | colour-texture | dinov2-vitb14 | dinov2-vitb14-448 | gastronet-resnet50 | gastronet-resnet50-448 | imagenet-deit3-vitb16 | imagenet-deit3-vitb16-448 | imagenet-resnet50 | imagenet-resnet50-448 | random-resnet50 | random-resnet50-448 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

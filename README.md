@@ -248,6 +248,8 @@ after merging leaderboards. `uv run polyps-cost` followed by encoders named as f
 counts the parameters of each and the multiply accumulate operations of one forward pass at its
 input size, with the FLOP counter of PyTorch, and records them in `results/costs.csv`, which the
 summary reads. Costs are counted rather than timed, since timings depend on the machine.
+[docs/costs.md](docs/costs.md) sets these costs next to what the pretraining of every encoder
+consumed, with the source of each number.
 Rankings are computed by the primary metric among results obtained under identical task and
 protocol definitions, which are tracked by content hashes. Results obtained before a definition
 changed are kept in the CSV, marked as not `current`, and left out of the workbook. Overlapping
