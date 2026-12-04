@@ -39,7 +39,13 @@ from find_those_polyps.metrics.classification import (
     ranked_examples,
     varying_labels,
 )
-from find_those_polyps.metrics.detection import IOU_THRESHOLDS, Matches, curve, match
+from find_those_polyps.metrics.detection import (
+    IOU_THRESHOLDS,
+    RECALL_LEVELS,
+    Matches,
+    curve,
+    match,
+)
 from find_those_polyps.tasks.schema import Target, TaskKind
 
 RESAMPLES = 1000
@@ -179,6 +185,9 @@ def detection_statistic(
 def matched_statistic(metric: str, matched: Sequence[Matches], n_classes: int) -> Statistic:
     """Resampled detection `metric` from the matches of every image, as `detection_statistic`.
 
+    Its `batch` reads every resample at the true positives alone, whose weighted counts of
+    detections are matrix products, and gives the same values as the statistic.
+
     Args:
         metric: Detection metric, one of `DETECTION`.
         matched: Matching outcome of every image.
@@ -218,7 +227,89 @@ def matched_statistic(metric: str, matched: Sequence[Matches], n_classes: int) -
                 values[row, column] = curve(outcomes[kept, column], totals[cls], weights[kept])
         return float(values[..., 1 if metric == "box_ar100" else 0].mean())
 
+    hits_at: dict[tuple[int, int], tuple[NDArray[np.intp], NDArray[np.float64]]] = {}
+
+    def batch(index: NDArray[np.intp]) -> NDArray[np.float64]:
+        if not hits_at:
+            for cls, (images, outcomes) in ranked.items():
+                for column in range(len(columns)):
+                    hits_at[cls, column] = _hit_counts(images, outcomes[:, column], len(matched))
+        rows = len(index)
+        offsets = index + len(matched) * np.arange(rows)[:, None]
+        flat = np.bincount(offsets.ravel(), minlength=rows * len(matched)).astype(np.float64)
+        drawn = flat.reshape(rows, len(matched))
+        totals = drawn @ counts
+        curves = {
+            key: (np.cumsum(drawn[:, images], axis=1), drawn @ before.T)
+            for key, (images, before) in hits_at.items()
+        }
+        result = np.full(rows, np.nan)
+        for row in range(rows):
+            present = [cls for cls in range(1, n_classes) if totals[row, cls] > 0]
+            if not present:
+                continue
+            values = np.zeros((len(present), len(columns), 2))
+            for place, cls in enumerate(present):
+                for column in range(len(columns)):
+                    true, seen = curves[cls, column]
+                    values[place, column] = _hit_curve(true[row], seen[row], totals[row, cls])
+            result[row] = float(values[..., 1 if metric == "box_ar100" else 0].mean())
+        return result
+
+    vars(statistic)["batch"] = batch
     return statistic
+
+
+def _hit_counts(
+    images: NDArray[np.intp], hits: NDArray[np.bool_], n_images: int
+) -> tuple[NDArray[np.intp], NDArray[np.float64]]:
+    """Image of every true positive and the detections of each image ranked up to it.
+
+    Args:
+        images: Image of every ranked detection of one class.
+        hits: Whether each ranked detection is a true positive at one overlap threshold.
+        n_images: Number of images.
+
+    Returns:
+        The image of each true positive in rank order, of shape `(H,)`, and the number of
+        detections of every image ranked at or above each true positive, of shape
+        `(H, n_images)`.
+    """
+    positions = np.flatnonzero(hits)
+    segment = np.searchsorted(positions, np.arange(len(images)), side="left")
+    inside = segment < len(positions)
+    before = np.zeros((len(positions), n_images))
+    np.add.at(before, (segment[inside], images[inside]), 1.0)
+    return images[positions], np.cumsum(before, axis=0)
+
+
+def _hit_curve(
+    true: NDArray[np.float64], seen: NDArray[np.float64], n_targets: float
+) -> NDArray[np.float64]:
+    """Values of `curve` on a resample, from the weighted counts at the true positives alone.
+
+    Precision rises and recall grows only at true positives, so the precision envelope sampled
+    at the recall levels and the maximal recall are read there. The weights are counts of draws,
+    so the cumulative counts are whole numbers, exact in any order of summation, and every value
+    equals that of `curve` on all the detections of the resample.
+
+    Args:
+        true: Weighted number of true positives up to each true positive, of shape `(H,)`.
+        seen: Weighted number of detections up to each true positive, of shape `(H,)`.
+        n_targets: Weighted number of targets of the class, positive.
+
+    Returns:
+        Average precision and maximal recall, both zero without a drawn detection.
+    """
+    if not len(true) or seen[-1] == 0:
+        return np.zeros(2)
+    with np.errstate(invalid="ignore"):
+        precision = np.where(seen > 0, true / np.where(seen > 0, seen, 1), 0.0)
+    recall = true / n_targets
+    envelope = np.maximum.accumulate(precision[::-1])[::-1]
+    index = np.searchsorted(recall, RECALL_LEVELS, side="left")
+    sampled = np.where(index < len(envelope), envelope[np.minimum(index, len(envelope) - 1)], 0)
+    return np.array([sampled.mean(), recall[-1]])
 
 
 def averaged(statistics: Sequence[Statistic]) -> Statistic:

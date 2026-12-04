@@ -162,6 +162,20 @@ def test_weighted_detection_resamples_match_pooled_images(metric: str) -> None:
     )
 
 
+@pytest.mark.parametrize("metric", ["box_ap50", "box_ap75", "box_map", "box_ar100"])
+def test_batched_detection_statistic_equals_each_resample(metric: str) -> None:
+    predictions, targets = _detections(2, 80, 4)
+    predictions[3], targets[3] = np.zeros((0, 6)), np.zeros((0, 5))
+    statistic = detection_statistic(metric, predictions, targets, 4)
+    index = np.random.default_rng(3).integers(0, 80, size=(200, 80))
+    index[0] = 3
+    index[1, :40] = np.arange(40)
+    batched = vars(statistic)["batch"](index)
+    expected = np.array([statistic(row) for row in index])
+    assert np.array_equal(batched, expected, equal_nan=True)
+    assert np.isnan(batched[0])
+
+
 @pytest.mark.parametrize(
     ("kind", "metric", "n_classes", "exact"),
     [
