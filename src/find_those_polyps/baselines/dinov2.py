@@ -16,7 +16,7 @@ from numpy.typing import NDArray
 from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, sized
-from find_those_polyps.models.encoder import Encoder, patch_grid
+from find_those_polyps.models.encoder import Encoder, patch_grid, sized_preprocessing
 from find_those_polyps.models.transforms import normalize, resize
 
 PATCH = 14
@@ -113,6 +113,9 @@ class TokenEncoder(Encoder):
             The patch tokens as a map of shape (B, D, S/14, S/14).
         """
         return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
+
+
+sized_preprocessing(TokenEncoder)
 
 
 class DINOv2(TokenEncoder):

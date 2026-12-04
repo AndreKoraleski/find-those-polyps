@@ -14,7 +14,7 @@ from numpy.typing import NDArray
 from torch import nn
 from torchvision.models import ResNet, ResNet50_Weights, resnet50
 
-from find_those_polyps.models.encoder import Encoder
+from find_those_polyps.models.encoder import Encoder, sized_preprocessing
 from find_those_polyps.models.transforms import normalize, resize
 
 DEFAULT_SIZE = 224
@@ -113,6 +113,9 @@ class ResNet50Encoder(Encoder):
             The third stage features of shape (B, 1024, h, w).
         """
         return output["dense"]
+
+
+sized_preprocessing(ResNet50Encoder)
 
 
 class RandomResNet50(ResNet50Encoder):

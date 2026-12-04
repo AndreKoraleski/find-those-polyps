@@ -187,6 +187,22 @@ class Encoder(nn.Module, ABC):
         """
         raise NotImplementedError(f"{self.name} does not provide dense features")
 
+    def preprocess_key(self) -> tuple[Any, ...] | None:
+        """Key equal for encoders whose `preprocess` maps every image to the same tensor.
+
+        Encoders with equal keys share one preprocessing of each image during extraction.
+
+        Returns:
+            The `preprocess` method with the input size and the preprocessing device when the
+            method is declared through `sized_preprocessing`, and `None` otherwise, since other
+            preprocessing may depend on further state.
+        """
+        method = type(self).preprocess
+        if method not in _SIZED:
+            return None
+        device = None if self.preprocess_device is None else torch.device(self.preprocess_device)
+        return (method, self.image_size, device)
+
     @property
     def has_dense(self) -> bool:
         """Whether the encoder provides dense features through `postprocess_dense`."""
@@ -235,6 +251,35 @@ class Encoder(nn.Module, ABC):
             description=getattr(self, "description", ""),
             pretrained_on=self.pretrained_on,
         )
+
+
+_SIZED: set[Callable[..., torch.Tensor]] = set()
+
+
+def sized_preprocessing[T: type[Encoder]](cls: T) -> T:
+    """Declare that the `preprocess` of a class depends only on the image and two attributes.
+
+    Those attributes are `image_size` and `preprocess_device`, so encoders whose classes share
+    the method and agree on both share the preprocessing of each image. The declaration follows
+    the class instead of decorating it, because the fingerprint covers the source of the class
+    and the features cached under it stay valid.
+
+    Args:
+        cls: Class whose own `preprocess` is declared.
+
+    Returns:
+        The class unchanged.
+
+    Raises:
+        ValueError: If the class inherits its `preprocess` instead of defining it.
+    """
+    if "preprocess" not in vars(cls):
+        raise ValueError(f"{cls.__name__} does not define preprocess")
+    _SIZED.add(vars(cls)["preprocess"])
+    return cls
+
+
+sized_preprocessing(Encoder)
 
 
 class TorchEncoder(Encoder):
