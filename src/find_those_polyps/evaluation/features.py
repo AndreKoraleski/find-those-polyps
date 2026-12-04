@@ -156,7 +156,9 @@ def extract_many(
     With positive `workers`, a pool of that many threads runs `preprocess` on the images of up to
     `prefetch` batches beyond the one being encoded, so that the host prepares later batches while
     the device computes. Batches hold the same images in the same order either way, so the
-    features are identical, and only the overlap between host and device changes.
+    features are identical, and only the overlap between host and device changes. Encoders with
+    equal `preprocess_key` preprocess each image once between them, which gives them the same
+    tensor they would compute apart.
 
     Args:
         encoders: Frozen encoders applied to the images.
@@ -196,6 +198,7 @@ def extract_many(
     paths: list[str] = []
     pool = ThreadPoolExecutor(workers) if workers > 0 else None
     ahead = prefetch if pool is not None else 0
+    keys = [encoder.preprocess_key() for encoder in encoders]
 
     def prepare(index: int, image: NDArray[np.uint8]) -> Future[torch.Tensor] | torch.Tensor:
         """Preprocessed image for one encoder, or its pending preprocessing in the pool."""
@@ -226,11 +229,18 @@ def extract_many(
             targets.append(sample.target)
             ids.append(sample.id)
             paths.append(sample.path)
+            prepared: dict[tuple[object, ...], Future[torch.Tensor] | torch.Tensor] = {}
             for index, store in enumerate(stores):
                 cached = store.get(sample.path, dense) if store is not None else None
                 rows[index].append(cached)
                 if cached is None:
-                    inputs[index].append(prepare(index, sample.image))
+                    key = keys[index]
+                    item = prepared.get(key) if key is not None else None
+                    if item is None:
+                        item = prepare(index, sample.image)
+                        if key is not None:
+                            prepared[key] = item
+                    inputs[index].append(item)
                     waiting[index].append(len(ids) - 1)
                     if len(inputs[index]) == batch_size:
                         close(index)

@@ -17,10 +17,12 @@ def read_rgb(data: bytes) -> NDArray[np.uint8]:
         data: Encoded image in any format Pillow reads.
 
     Returns:
-        Array of shape `(H, W, 3)` and dtype uint8.
+        Array of shape `(H, W, 3)` and dtype uint8. An image already in RGB is copied once
+        instead of being converted, which gives the same array faster.
     """
     with Image.open(io.BytesIO(data)) as image:
-        return np.array(image.convert("RGB"), dtype=np.uint8)
+        rgb = image if image.mode == "RGB" else image.convert("RGB")
+        return np.array(rgb, dtype=np.uint8)
 
 
 def read_mask(data: bytes, threshold: int = 128) -> NDArray[np.uint8]:
