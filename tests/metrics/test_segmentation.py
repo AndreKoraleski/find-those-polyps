@@ -1,17 +1,22 @@
 import numpy as np
 import pytest
+from scipy import ndimage
 
 from find_those_polyps.metrics.segmentation import (
+    EPS,
+    KERNEL,
     _surface_distances,
     boundary,
     e_measure,
     hd95,
     overlap,
     per_image,
+    per_image_runs,
     s_measure,
     saliency,
     segmentation,
     weighted_f_measure,
+    weighting,
 )
 
 
@@ -193,3 +198,69 @@ def test_per_image_metrics_in_processes_match_the_serial_ones() -> None:
         assert all(
             alone[k] == together[k] or (np.isnan(alone[k]) and np.isnan(together[k])) for k in alone
         )
+
+
+def _full_image_weighted_f(prediction: np.ndarray, target: np.ndarray) -> float:
+    """Weighted F measure smoothed over the whole image, as it was before the window."""
+    distance, indices = ndimage.distance_transform_edt(~target, return_indices=True)
+    error = np.abs(prediction - target)
+    spread = error.copy()
+    outside = ~target
+    spread[outside] = error[indices[0][outside], indices[1][outside]]
+    smoothed = ndimage.convolve(spread, KERNEL, mode="constant", cval=0)
+    minimum = np.where(target & (smoothed < error), smoothed, error)
+    importance = np.where(outside, 2 - np.exp(np.log(0.5) / 5 * distance), 1.0)
+    weighted = minimum * importance
+    tp = target.sum() - weighted[target].sum()
+    fp = weighted[outside].sum()
+    recall = 1 - weighted[target].mean()
+    precision = tp / (tp + fp + EPS)
+    return float(2 * recall * precision / (recall + precision + EPS))
+
+
+def _random_targets(rng: np.random.Generator) -> list[np.ndarray]:
+    shape = (37, 53)
+    targets = [np.ones(shape, dtype=bool)]
+    pixel = np.zeros(shape, dtype=bool)
+    pixel[0, 52] = True
+    targets.append(pixel)
+    corner = np.zeros(shape, dtype=bool)
+    corner[:4, :6] = True
+    targets.append(corner)
+    for _ in range(40):
+        target = np.zeros(shape, dtype=bool)
+        for _ in range(rng.integers(1, 4)):
+            y, x = rng.integers(0, shape[0]), rng.integers(0, shape[1])
+            h, w = rng.integers(1, 20, 2)
+            target[y : y + h, x : x + w] = True
+        targets.append(target)
+    return targets
+
+
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+def test_windowed_weighted_f_equals_the_full_image_one_bit_for_bit(dtype: type) -> None:
+    rng = np.random.default_rng(11)
+    for target in _random_targets(rng):
+        prediction: np.ndarray = rng.uniform(0, 1, target.shape).astype(dtype)
+        expected = _full_image_weighted_f(prediction, target)
+        assert weighted_f_measure(prediction, target) == expected
+        assert weighted_f_measure(prediction, target, weighting(target)) == expected
+
+
+@pytest.mark.parametrize("workers", [0, 2])
+def test_runs_scored_together_match_each_run_alone(workers: int) -> None:
+    rng = np.random.default_rng(5)
+    targets = [t.astype(np.uint8) for t in _random_targets(rng)[:8]]
+    targets.append(np.zeros_like(targets[0]))
+    runs = []
+    for _ in range(3):
+        fore = [rng.uniform(0, 1, t.shape).astype(np.float32) for t in targets]
+        runs.append([np.stack([1 - f, f]) for f in fore])
+    together = per_image_runs([iter(run) for run in runs], targets, 2, workers=workers)
+    assert len(together) == len(runs)
+    for run, records in zip(runs, together, strict=True):
+        alone = per_image(run, targets, 2)
+        assert len(records) == len(alone)
+        for a, b in zip(alone, records, strict=True):
+            assert a.keys() == b.keys()
+            assert all(a[k] == b[k] or (np.isnan(a[k]) and np.isnan(b[k])) for k in a)

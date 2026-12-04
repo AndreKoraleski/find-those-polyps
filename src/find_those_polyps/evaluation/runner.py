@@ -44,7 +44,7 @@ from find_those_polyps.metrics.bootstrap import (
 )
 from find_those_polyps.metrics.bootstrap import interval as bootstrap_interval
 from find_those_polyps.metrics.detection import agnostic, agnostic_matches, match, summarize
-from find_those_polyps.metrics.segmentation import per_image
+from find_those_polyps.metrics.segmentation import per_image, per_image_runs
 from find_those_polyps.models.encoder import Encoder
 from find_those_polyps.pretraining.corpora import load_corpora
 from find_those_polyps.registry.schema import Registry
@@ -310,6 +310,44 @@ def score_run(
     return metrics, records
 
 
+def score_masked_runs(
+    spec: TaskSpec, runs: Sequence[Predictions], test: Features, workers: int = 0
+) -> list[tuple[dict[str, float], pd.DataFrame]]:
+    """Scores of several segmentation runs on the same test images, each as `score_run` gives it.
+
+    The maps of all runs are scored together, one image at a time, so that the work on each
+    target is shared by the runs.
+
+    Args:
+        spec: Segmentation task the predictions were made for.
+        runs: Iterable of (C, H, W) probability maps of every run, one per test image each.
+        test: Test features whose targets, identifiers and paths are used.
+        workers: Processes computing the per image metrics, none by default.
+
+    Returns:
+        The value of every metric and one record per test image of every run, in the order of
+        `runs`.
+
+    Raises:
+        TypeError: If a run is a probability matrix instead of maps.
+    """
+    if any(isinstance(run, np.ndarray) for run in runs):
+        raise TypeError("segmentation expects an iterable of probability maps")
+    n_classes = len(spec.classes)
+    masks = [np.asarray(t) for t in test.targets]
+    multilabel = spec.kind is TaskKind.MULTILABEL_SEGMENTATION
+    maps = [cast(Iterable[NDArray[np.float32]], run) for run in runs]
+    names = metric_names(spec.kind, n_classes)
+    scored = []
+    for records in per_image_runs(maps, masks, n_classes, multilabel=multilabel, workers=workers):
+        frame = pd.DataFrame(records)
+        metrics = {name: float(frame[name].mean()) for name in names if name in frame}
+        frame.insert(0, "sample_id", list(test.ids) or range(len(frame)))
+        frame.insert(1, "path", list(test.paths) or "")
+        scored.append((metrics, frame))
+    return scored
+
+
 def budget_validation(val: Features, budget: Budget, spec: TaskSpec, seed: int) -> Features:
     """Validation subset matching a reduced label budget, so that selection uses no more labels.
 
@@ -365,7 +403,8 @@ def _repeats(
     """Metrics, per image records and primary statistic of every repeat of a protocol, lazily.
 
     Direct protocols measure each repeat in turn. Other protocols fit their repeats through
-    `predict_runs`, which may fit all of them before the first is scored.
+    `predict_runs`, which may fit all of them before the first is scored, and the repeats of a
+    segmentation task are scored together, sharing the work on each target.
 
     Args:
         protocol: Protocol to run.
@@ -393,6 +432,12 @@ def _repeats(
             yield draw.seed, metrics, records, statistic
         return
     predictions = protocol.predict_runs(train, val, test, spec, draws, device=device)
+    if spec.kind in MASKED:
+        runs = list(predictions)
+        scored = score_masked_runs(spec, runs, test, workers=workers)
+        for draw, run, (metrics, records) in zip(draws, runs, scored, strict=True):
+            yield draw.seed, metrics, records, primary_statistic(spec, run, records, test)
+        return
     for draw, prediction in zip(draws, predictions, strict=True):
         metrics, records = score_run(spec, prediction, test, workers=workers)
         yield draw.seed, metrics, records, primary_statistic(spec, prediction, records, test)

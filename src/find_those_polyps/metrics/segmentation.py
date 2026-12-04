@@ -12,6 +12,7 @@ import multiprocessing
 from collections import deque
 from collections.abc import Iterable, Sequence
 from concurrent.futures import Future, ProcessPoolExecutor
+from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import NDArray
@@ -342,40 +343,115 @@ def _gaussian_kernel(size: int = 7, sigma: float = 5.0) -> NDArray[np.float64]:
     return np.asarray(kernel / kernel.sum(), dtype=np.float64)
 
 
-def weighted_f_measure(prediction: NDArray[np.float64], target: NDArray[np.bool_]) -> float:
+KERNEL = _gaussian_kernel()
+"""Gaussian kernel that smooths the errors of the weighted F measure."""
+
+
+@dataclass(frozen=True, slots=True)
+class Weighting:
+    """Parts of the weighted F measure that depend on the target alone.
+
+    The smoothing of the errors is read only inside the target, and the kernel reaches three
+    pixels, so it is computed on `window`, the bounding box of the target grown by the radius of
+    the kernel and clipped to the image. Every pixel the smoothing reads at a target pixel lies in
+    the window or beyond the edge of the image, so the values inside the target are those of the
+    smoothing of the whole image. Positions refer to the whole image.
+
+    Attributes:
+        target: Target mask of shape `(H, W)`, not empty.
+        window: Rows and columns of the window.
+        inside: Target pixels of the window.
+        outside: Pixels of the window outside the target.
+        nearest: Rows and columns of the nearest target pixel of each pixel of `outside`, in the
+            order of the pixels of the window.
+        importance: Importance of the error of each pixel outside the target, in the order of the
+            pixels of the image.
+    """
+
+    target: NDArray[np.bool_]
+    window: tuple[slice, slice]
+    inside: NDArray[np.bool_]
+    outside: NDArray[np.bool_]
+    nearest: tuple[NDArray[np.intp], NDArray[np.intp]]
+    importance: NDArray[np.float64]
+
+
+def weighting(target: NDArray[np.bool_]) -> Weighting:
+    """Distance transform and importance of the errors of the weighted F measure for one target.
+
+    They are shared by every prediction of the same target, such as the repeats of a probe.
+
+    Args:
+        target: Target mask of shape `(H, W)`, not empty.
+
+    Returns:
+        The weighting of the errors against `target`.
+    """
+    distance, indices = ndimage.distance_transform_edt(~target, return_indices=True)
+    outside = ~target
+    importance = np.where(outside, 2 - np.exp(np.log(0.5) / 5 * distance), 1.0)
+    radius = KERNEL.shape[0] // 2
+    rows = np.flatnonzero(target.any(axis=1))
+    columns = np.flatnonzero(target.any(axis=0))
+    window = (
+        slice(max(rows[0] - radius, 0), rows[-1] + radius + 1),
+        slice(max(columns[0] - radius, 0), columns[-1] + radius + 1),
+    )
+    away = outside[window]
+    return Weighting(
+        target=target,
+        window=window,
+        inside=target[window],
+        outside=away,
+        nearest=(indices[0][window][away], indices[1][window][away]),
+        importance=importance[outside],
+    )
+
+
+def weighted_f_measure(
+    prediction: NDArray[np.float64],
+    target: NDArray[np.bool_],
+    weights: Weighting | None = None,
+) -> float:
     """Weighted F measure with beta squared equal to one (Margolin et al. 2014).
 
     Inside the target, an error is replaced by its Gaussian smoothing when that is smaller, where
     the smoothing sees at every pixel outside the target the error of the nearest target pixel.
     Errors outside the target grow in importance with their distance to it. This follows the
-    toolbox of the authors.
+    toolbox of the authors, and `Weighting` explains why the smoothing on a window gives the same
+    values as on the whole image.
 
     Args:
         prediction: Foreground probabilities of shape `(H, W)` in `[0, 1]`.
         target: Target mask of shape `(H, W)`.
+        weights: Weighting of `target` from `weighting`, computed here when `None`.
 
     Returns:
         Weighted F measure in `[0, 1]`, zero for an empty target.
     """
     if not target.any():
         return 0.0
-    distance, indices = ndimage.distance_transform_edt(~target, return_indices=True)
+    w = weighting(target) if weights is None else weights
     error = np.abs(prediction - target)
-    spread = error.copy()
-    outside = ~target
-    spread[outside] = error[indices[0][outside], indices[1][outside]]
-    smoothed = ndimage.convolve(spread, _gaussian_kernel(), mode="constant", cval=0)
-    minimum = np.where(target & (smoothed < error), smoothed, error)
-    importance = np.where(outside, 2 - np.exp(np.log(0.5) / 5 * distance), 1.0)
-    weighted = minimum * importance
-    tp = target.sum() - weighted[target].sum()
-    fp = weighted[outside].sum()
-    recall = 1 - weighted[target].mean()
+    local = error[w.window]
+    spread = local.copy()
+    spread[w.outside] = error[w.nearest]
+    smoothed = ndimage.convolve(spread, KERNEL, mode="constant", cval=0)[w.inside]
+    raw = local[w.inside]
+    # In double precision, as the importance of one made it before, so sums keep every bit.
+    inside = np.where(smoothed < raw, smoothed, raw).astype(np.float64)
+    tp = target.sum() - inside.sum()
+    fp = (error[~target] * w.importance).sum()
+    recall = 1 - inside.mean()
     precision = tp / (tp + fp + EPS)
     return float(2 * recall * precision / (recall + precision + EPS))
 
 
-def saliency(probability: NDArray[np.float64], target: NDArray[np.bool_]) -> dict[str, float]:
+def saliency(
+    probability: NDArray[np.float64],
+    target: NDArray[np.bool_],
+    weights: Weighting | None = None,
+) -> dict[str, float]:
     """Salient object measures of a foreground probability map.
 
     The map is min max normalized first unless it is constant.
@@ -383,6 +459,7 @@ def saliency(probability: NDArray[np.float64], target: NDArray[np.bool_]) -> dic
     Args:
         probability: Foreground probabilities of shape `(H, W)`.
         target: Target mask of shape `(H, W)`.
+        weights: Weighting of `target` for the weighted F measure, computed when `None`.
 
     Returns:
         Mean absolute error, structure measure, mean and maximal enhanced alignment and weighted
@@ -397,7 +474,7 @@ def saliency(probability: NDArray[np.float64], target: NDArray[np.bool_]) -> dic
         "s_measure": s_measure(normalized, target),
         "mean_e_measure": float(curve.mean()),
         "max_e_measure": float(curve.max()),
-        "weighted_f_measure": weighted_f_measure(normalized, target),
+        "weighted_f_measure": weighted_f_measure(normalized, target, weights),
     }
 
 
@@ -429,6 +506,7 @@ def _record(
     n_classes: int,
     wanted: frozenset[str],
     multilabel: bool,
+    weights: Weighting | None = None,
 ) -> dict[str, float]:
     """Requested metrics of one image, as described by `per_image`.
 
@@ -438,6 +516,8 @@ def _record(
         n_classes: Number of classes `C`.
         wanted: Names of the metrics to compute.
         multilabel: Whether classes may overlap.
+        weights: Weighting of the foreground of a binary target for the weighted F measure,
+            computed when needed and `None`.
 
     Returns:
         The metrics of the image that apply to the task.
@@ -457,8 +537,85 @@ def _record(
         scores = [overlap(p, g, boundaries=distances) for p, g in chosen]
         values |= {k: float(np.mean([s[k] for s in scores])) for k in scores[0]}
     if n_classes == 2 and not multilabel and wanted & set(SALIENCY):
-        values |= saliency(probability[1].astype(np.float64), target == 1)
+        values |= saliency(probability[1].astype(np.float64), target == 1, weights)
     return {k: v for k, v in values.items() if k in wanted}
+
+
+def _records(
+    probabilities: Sequence[NDArray[np.float32]],
+    target: NDArray[np.integer],
+    n_classes: int,
+    wanted: frozenset[str],
+    multilabel: bool,
+) -> list[dict[str, float]]:
+    """Requested metrics of several predictions of one image, sharing the work on its target.
+
+    Args:
+        probabilities: Probability maps of shape `(C, H, W)`, one per run.
+        target: Class mask of shape `(H, W)`, or stack of class masks of shape `(C, H, W)`.
+        n_classes: Number of classes `C`.
+        wanted: Names of the metrics to compute.
+        multilabel: Whether classes may overlap.
+
+    Returns:
+        The record of every prediction, in the order of `probabilities`.
+    """
+    weights = None
+    if n_classes == 2 and not multilabel and "weighted_f_measure" in wanted:
+        foreground = target == 1
+        weights = weighting(foreground) if foreground.any() else None
+    return [_record(p, target, n_classes, wanted, multilabel, weights) for p in probabilities]
+
+
+def per_image_runs(
+    runs: Sequence[Iterable[NDArray[np.float32]]],
+    targets: Sequence[NDArray[np.integer]],
+    n_classes: int,
+    names: Sequence[str] | None = None,
+    *,
+    multilabel: bool = False,
+    workers: int = 0,
+) -> list[list[dict[str, float]]]:
+    """Records of several runs on the same images, such as the repeats of a probe.
+
+    The maps of all runs are read together, one image at a time, and each image is scored once
+    for all of them, so that the work that depends on the target alone, such as the distance
+    transform of the weighted F measure, is done once per image instead of once per run. Each
+    record equals the one `per_image` gives for the run alone.
+
+    With positive `workers` the images are scored by that many processes, with at most two
+    more images in flight than workers, which bounds the maps held in memory to that many images
+    of every run.
+
+    Args:
+        runs: Probability maps of shape `(C, H, W)` of every run, one per image each.
+        targets: Class masks of shape `(H, W)`, or stacks of class masks of shape `(C, H, W)`
+            with `multilabel`.
+        n_classes: Number of classes `C`, which for single label tasks includes the background.
+        names: Metrics to compute, by default every overlap, saliency and pixel metric.
+        multilabel: Whether classes may overlap.
+        workers: Processes scoring images in parallel, zero to score them in this process.
+
+    Returns:
+        The records of every run in the order of `runs`, one per image each.
+    """
+    wanted = frozenset(names) if names is not None else frozenset(OVERLAP + SALIENCY + PIXEL)
+    images = zip(zip(*runs, strict=True), targets, strict=True) if runs else iter(())
+    scored: list[list[dict[str, float]]] = []
+    if workers <= 0:
+        scored = [
+            _records(maps, np.asarray(g), n_classes, wanted, multilabel) for maps, g in images
+        ]
+    else:
+        pool = _pool(workers)
+        pending: deque[Future[list[dict[str, float]]]] = deque()
+        for maps, target in images:
+            arguments = (maps, np.asarray(target), n_classes, wanted, multilabel)
+            pending.append(pool.submit(_records, *arguments))
+            if len(pending) >= workers + 2:
+                scored.append(pending.popleft().result())
+        scored.extend(future.result() for future in pending)
+    return [[image[run] for image in scored] for run in range(len(runs))]
 
 
 def per_image(
@@ -481,8 +638,8 @@ def per_image(
 
     The boundary distances and the saliency measures take a large share of an evaluation at
     native resolution, so with positive `workers` the images are scored by that many processes,
-    at most two per worker in flight, which bounds the maps held in memory. Every image runs the
-    same computation, so the records are identical and in the same order.
+    as `per_image_runs` does. Every image runs the same computation, so the records are
+    identical and in the same order.
 
     Args:
         probabilities: Probability maps of shape `(C, H, W)`, one per image.
@@ -496,19 +653,9 @@ def per_image(
     Returns:
         One record per image with the requested metrics that apply to the task.
     """
-    wanted = frozenset(names) if names is not None else frozenset(OVERLAP + SALIENCY + PIXEL)
-    pairs = zip(probabilities, targets, strict=True)
-    if workers <= 0:
-        return [_record(p, np.asarray(g), n_classes, wanted, multilabel) for p, g in pairs]
-    pool = _pool(workers)
-    records: list[dict[str, float]] = []
-    pending: deque[Future[dict[str, float]]] = deque()
-    for probability, target in pairs:
-        arguments = (probability, np.asarray(target), n_classes, wanted, multilabel)
-        pending.append(pool.submit(_record, *arguments))
-        if len(pending) >= 2 * workers:
-            records.append(pending.popleft().result())
-    records.extend(future.result() for future in pending)
+    (records,) = per_image_runs(
+        [probabilities], targets, n_classes, names, multilabel=multilabel, workers=workers
+    )
     return records
 
 
