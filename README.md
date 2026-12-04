@@ -71,6 +71,18 @@ uv run polyps-evaluate find_those_polyps.baselines:GastroNetResNet50 --tasks "cl
 Results obtained with either must cite Jong et al. (2025), and those of the ResNet-50 also Boers et
 al. (2024).
 
+Three published endoscopy encoders show what earlier in domain pretraining gives.
+`encoders/endovit.py` is the EndoViT of Batic et al. (2024), the ImageNet MAE ViT-B/16 continued on
+744 K frames of laparoscopic and robotic surgery video, none of them gastrointestinal.
+`encoders/endofm.py` is the Endo-FM of Wang et al. (2023), a video transformer trained by self
+distillation on 5 M frames of endoscopy video and run here on single frames, and
+`encoders/endovlm.py` is the vision encoder of the EndoVLM of Yi et al. (2026), a DINOv3 ViT-B/16
+trained with the reports of 18.6 M images of private gastroscopy and colonoscopy examinations. Each
+script converts the released weights once, as its docstring shows. Tasks whose dataset is part of
+the pretraining data of an encoder are skipped for it. The private data of EndoVLM cannot be
+checked, so its scores may include tasks whose images it has seen. Results of EndoVLM must
+acknowledge the use of DINO Materials, as the DINOv3 License asks.
+
 No dataset has to be downloaded beforehand. Images of open datasets are streamed from their
 official hosts while the encoder runs, and the fetched files are kept under the data root for later
 runs. On a machine whose disk persists, setting `FIND_THOSE_POLYPS_DATA` once to a folder on
