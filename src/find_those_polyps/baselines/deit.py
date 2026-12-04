@@ -26,13 +26,13 @@ from find_those_polyps.models.encoder import patch_grid
 PATCH = 16
 """Side in pixels of the patches of every DeiT III network served here."""
 
-Size = Literal["small", "base", "large"]
+Size = Literal["small", "medium", "base", "large"]
 
 
 class ImageNetViT(TokenEncoder):
     """DeiT III vision transformer trained with labels on ImageNet-1k, with weights from timm.
 
-    The name is `imagenet-deit3-vit<s|b|l>16`, followed by the input size when it is not 224
+    The name is `imagenet-deit3-vit<s|m|b|l>16`, followed by the input size when it is not 224
     pixels.
 
     Attributes:
@@ -40,7 +40,7 @@ class ImageNetViT(TokenEncoder):
     """
 
     pretrained_on = ("imagenet-1k",)
-    letters: ClassVar[dict[str, str]] = {"small": "s", "base": "b", "large": "l"}
+    letters: ClassVar[dict[str, str]] = {"small": "s", "medium": "m", "base": "b", "large": "l"}
 
     def __init__(self, size: Size = "base", image_size: int = DEFAULT_SIZE) -> None:
         """Load the DeiT III weights from timm, downloading them on first use.
