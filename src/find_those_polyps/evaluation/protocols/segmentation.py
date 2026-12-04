@@ -145,6 +145,68 @@ def _probability_maps(
             yield interleaved.transpose(2, 0, 1).astype(np.float32, copy=False)
 
 
+def _dice_counts(
+    logits: torch.Tensor, target: torch.Tensor, *, n_classes: int, multilabel: bool
+) -> torch.Tensor:
+    """Counts behind the Dice of one image under each of several heads.
+
+    Logits are upsampled to the resolution of the target and turned into probabilities as in
+    `_probability_maps`, and the classes follow `per_image`.
+
+    Args:
+        logits: Logits of `R` heads for the image, of shape `(R, C, h, w)`.
+        target: Class mask of shape `(H, W)`, or stack of class masks of shape `(C, H, W)` with
+            `multilabel`, on the device of the logits.
+        n_classes: Number of classes `C`.
+        multilabel: Whether classes may overlap.
+
+    Returns:
+        Counts of shape `(R, 4, K)` over the `K` scored classes: true positives, false
+        positives, false negatives, and whether the class appears in the prediction or the target.
+    """
+    upsampled = F.interpolate(
+        logits, size=tuple(target.shape[-2:]), mode="bilinear", align_corners=False
+    )
+    probability = upsampled.sigmoid() if multilabel else upsampled.softmax(dim=1)
+    if multilabel:
+        predicted, truth = probability > 0.5, target > 0
+    elif n_classes == 2:
+        predicted = (probability[:, 1] > probability[:, 0])[:, None]
+        truth = (target == 1)[None]
+    else:
+        classes = torch.arange(1, n_classes, device=logits.device)[:, None, None]
+        predicted = probability.argmax(dim=1)[:, None] == classes
+        truth = target[None] == classes
+    return torch.stack(
+        [
+            (predicted & truth).sum(dim=(2, 3)),
+            (predicted & ~truth).sum(dim=(2, 3)),
+            (~predicted & truth).sum(dim=(2, 3)),
+            (predicted.flatten(2).any(2) | truth.flatten(1).any(1)).long(),
+        ],
+        dim=1,
+    )
+
+
+def _mean_dice(counts: torch.Tensor) -> float:
+    """Mean over images of the Dice of each image, from its counts, as `per_image` averages them.
+
+    Args:
+        counts: Counts of shape `(N, 4, K)` of `N` images, as `_dice_counts` gives them.
+
+    Returns:
+        The mean Dice, NaN without images.
+    """
+    if not len(counts):
+        return float("nan")
+    scores = []
+    for tp, fp, fn, present in counts.cpu().tolist():
+        dice = [_safe(2.0 * a, 2.0 * a + b + c) for a, b, c in zip(tp, fp, fn, strict=True)]
+        chosen = [d for d, keep in zip(dice, present, strict=True) if keep]
+        scores.append(float(np.mean(chosen if len(dice) > 1 and chosen else dice)))
+    return float(np.mean(scores))
+
+
 def _device_dice(
     head: nn.Module,
     values: torch.Tensor,
@@ -179,38 +241,53 @@ def _device_dice(
         for start in range(0, len(masks), _EVAL_BATCH):
             logits = head(values[start : start + _EVAL_BATCH].to(device).float())
             for logit, mask in zip(logits, masks[start : start + _EVAL_BATCH], strict=True):
-                target = mask.to(device)
-                upsampled = F.interpolate(
-                    logit[None], size=tuple(target.shape[-2:]), mode="bilinear", align_corners=False
-                )[0]
-                probability = upsampled.sigmoid() if multilabel else upsampled.softmax(dim=0)
-                if multilabel:
-                    predicted, truth = probability > 0.5, target > 0
-                elif n_classes == 2:
-                    predicted = (probability[1] > probability[0])[None]
-                    truth = (target == 1)[None]
-                else:
-                    classes = torch.arange(1, n_classes, device=device)[:, None, None]
-                    predicted = probability.argmax(dim=0)[None] == classes
-                    truth = target[None] == classes
+                found = _dice_counts(
+                    logit[None], mask.to(device), n_classes=n_classes, multilabel=multilabel
+                )
+                counts.append(found[0])
+    return _mean_dice(torch.stack(counts)) if counts else float("nan")
+
+
+def _stacked_dice(
+    stacked: StackedHeads,
+    values: torch.Tensor,
+    masks: Sequence[torch.Tensor],
+    device: torch.device,
+    *,
+    n_classes: int,
+    multilabel: bool = False,
+) -> list[float]:
+    """Mean Dice of every stacked head on the same images, as `_device_dice` gives it for each.
+
+    Every image is read once for all heads, whose logits are upsampled and counted together, which
+    spares a pass over the images per head. The heads compute their logits in the kernels of the
+    stacked head, so the Dice of each equals that of its member up to the rounding of the logits.
+
+    Args:
+        stacked: Stacked heads, switched to evaluation mode.
+        values: Dense features of shape `(N, D, h, w)` on any device.
+        masks: Target of every image at native resolution, as for `_device_dice`.
+        device: Device on which the heads run.
+        n_classes: Number of classes `C`.
+        multilabel: Whether classes may overlap.
+
+    Returns:
+        The mean Dice of every head in the order of the stack, NaN without images.
+    """
+    stacked.eval()
+    counts = []
+    with torch.inference_mode():
+        for start in range(0, len(masks), _EVAL_BATCH):
+            chunk = values[start : start + _EVAL_BATCH].to(device).float()
+            logits = stacked(chunk[:, None].expand(-1, stacked.repeats, *chunk.shape[1:]))
+            for logit, mask in zip(logits, masks[start : start + _EVAL_BATCH], strict=True):
                 counts.append(
-                    torch.stack(
-                        [
-                            (predicted & truth).sum(dim=(1, 2)),
-                            (predicted & ~truth).sum(dim=(1, 2)),
-                            (~predicted & truth).sum(dim=(1, 2)),
-                            (predicted.flatten(1).any(1) | truth.flatten(1).any(1)).long(),
-                        ]
-                    )
+                    _dice_counts(logit, mask.to(device), n_classes=n_classes, multilabel=multilabel)
                 )
     if not counts:
-        return float("nan")
-    scores = []
-    for tp, fp, fn, present in torch.stack(counts).cpu().tolist():
-        dice = [_safe(2.0 * a, 2.0 * a + b + c) for a, b, c in zip(tp, fp, fn, strict=True)]
-        chosen = [d for d, keep in zip(dice, present, strict=True) if keep]
-        scores.append(float(np.mean(chosen if len(dice) > 1 and chosen else dice)))
-    return float(np.mean(scores))
+        return [float("nan")] * stacked.repeats
+    every = torch.stack(counts).cpu()
+    return [_mean_dice(every[:, index]) for index in range(stacked.repeats)]
 
 
 def _safe(numerator: float, denominator: float) -> float:
@@ -368,12 +445,26 @@ class LinearSegmentation(Protocol):
             schedule.step()
             if step % self.eval_every and step != self.steps:
                 continue
+            # Repeats validated on the whole partition are scored together in one pass.
+            shared = None
+            if primary == "dice" and all(draw.val is None for draw in draws):
+                _, val_values, val_masks = validation[0]
+                shared = _stacked_dice(
+                    stacked,
+                    val_values,
+                    val_masks,
+                    device,
+                    n_classes=n_classes,
+                    multilabel=multilabel,
+                )
             for index, draw in enumerate(draws):
                 if not active[index]:
                     continue
                 head = stacked.member(index)
                 held_out, val_values, val_masks = validation[index]
-                if primary == "dice":
+                if shared is not None:
+                    current = {primary: shared[index]}
+                elif primary == "dice":
                     dice = _device_dice(
                         head,
                         val_values,

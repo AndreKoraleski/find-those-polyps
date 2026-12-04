@@ -10,6 +10,7 @@ from support import blobs, spec_for
 from find_those_polyps.evaluation import KNN, PROTOCOLS, Features, LinearProbe
 from find_those_polyps.evaluation.protocols import detection, segmentation
 from find_those_polyps.evaluation.protocols.base import Protocol, better
+from find_those_polyps.evaluation.protocols.heads import StackedHeads
 from find_those_polyps.evaluation.protocols.zero_shot import KMeansClustering
 from find_those_polyps.metrics import Predictions, score
 from find_those_polyps.tasks import TaskKind, TaskSpec
@@ -102,10 +103,21 @@ def test_dense_probes_stop_once_validation_stalls(
         evaluated.append(len(masks))
         return 0.5
 
+    def stacked_dice(
+        stacked: StackedHeads,
+        values: torch.Tensor,
+        masks: Sequence[torch.Tensor],
+        device: torch.device,
+        **options: object,
+    ) -> list[float]:
+        evaluated.append(len(masks))
+        return [0.5] * stacked.repeats
+
     if detect:
         monkeypatch.setattr(detection, "score", constant)
     else:
         monkeypatch.setattr(segmentation, "_device_dice", device_dice)
+        monkeypatch.setattr(segmentation, "_stacked_dice", stacked_dice)
     spec = TaskSpec(
         id="dense/squares",
         description="Squares.",
@@ -158,3 +170,38 @@ def test_validation_dice_on_the_device_equals_the_host_score(
         head, values, masks, CPU, n_classes=n_classes, multilabel=multilabel
     )
     assert dice == expected
+
+
+@pytest.mark.parametrize(
+    ("kind", "n_classes"),
+    [
+        (TaskKind.SEGMENTATION, 2),
+        (TaskKind.SEGMENTATION, 4),
+        (TaskKind.MULTILABEL_SEGMENTATION, 3),
+    ],
+)
+def test_stacked_validation_dice_equals_that_of_each_member(kind: TaskKind, n_classes: int) -> None:
+    torch.manual_seed(0)
+    rng = np.random.default_rng(1)
+    multilabel = kind is TaskKind.MULTILABEL_SEGMENTATION
+    heads = [
+        torch.nn.Sequential(torch.nn.BatchNorm2d(6), torch.nn.Conv2d(6, n_classes, 1))
+        for _ in range(3)
+    ]
+    stacked = StackedHeads(heads)
+    stacked.train()
+    stacked(torch.randn(8, 3, 6, 4, 5))
+    values = torch.randn(35, 6, 4, 5)
+    masks = []
+    for index in range(35):
+        shape = (n_classes, 23 + index % 3, 31) if multilabel else (23 + index % 3, 31)
+        mask = rng.integers(0, 2 if multilabel else n_classes, shape).astype(np.uint8)
+        masks.append(torch.from_numpy(mask))
+    together = segmentation._stacked_dice(
+        stacked, values, masks, CPU, n_classes=n_classes, multilabel=multilabel
+    )
+    for index, dice in enumerate(together):
+        alone = segmentation._device_dice(
+            stacked.member(index), values, masks, CPU, n_classes=n_classes, multilabel=multilabel
+        )
+        assert dice == pytest.approx(alone, abs=1e-9)
