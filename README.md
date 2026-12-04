@@ -86,7 +86,7 @@ acknowledge the use of DINO Materials, as the DINOv3 License asks.
 `encoders/endossl.py` holds the colonoscopy ViT-S/16, ViT-B/16 and ViT-L/16 of Hirsch et al.
 (2023), pretrained with Masked Siamese Networks on a private corpus of colonoscopy videos and
 released under the BSD 3-Clause licence. The script converts the released Flax checkpoints once,
-as its docstring shows, and the leaderboard holds the ViT-S and ViT-B. The corpus cannot be checked
+as its docstring shows, and the leaderboard holds all three. The corpus cannot be checked
 either, so their scores may also include tasks whose images they have seen.
 
 No dataset has to be downloaded beforehand. Images of open datasets are streamed from their
