@@ -76,3 +76,29 @@ def test_imagenet_vit_rejects_sizes_it_cannot_serve(
     with pytest.raises(ValueError, match="unknown"):
         ImageNetViT("tiny")  # type: ignore[arg-type]
     assert requested == []
+
+
+def test_imagenet_vit_huge_has_patches_of_fourteen(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    requested: list[str] = []
+
+    def fake(
+        name: str, pretrained: bool = False, num_classes: int = 1000, img_size: int = 224
+    ) -> VisionTransformer:
+        requested.append(name)
+        return VisionTransformer(
+            img_size=img_size, patch_size=14, embed_dim=8, depth=1, num_heads=2, num_classes=0
+        )
+
+    monkeypatch.setattr(timm, "create_model", fake)
+    encoder = ImageNetViT("huge", image_size=28)
+    images = [np.random.default_rng(0).integers(0, 255, (40, 30, 3), dtype=np.uint8)] * 2
+    with torch.inference_mode():
+        dense = run(encoder, images, torch.device("cpu"), dense=True)
+    assert dense.shape == (2, 8, 2, 2)
+    assert encoder.name == "imagenet-deit3-vith14-28"
+    assert ImageNetViT("huge").name == "imagenet-deit3-vith14"
+    assert requested == ["deit3_huge_patch14_224.fb_in1k"] * 2
+    with pytest.raises(ValueError, match="multiple of 14"):
+        ImageNetViT("huge", image_size=32)
