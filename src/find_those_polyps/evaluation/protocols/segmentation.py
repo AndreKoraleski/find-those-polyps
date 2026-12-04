@@ -66,6 +66,27 @@ def _resize_masks(features: Features, size: int) -> torch.Tensor:
     return torch.stack(masks)
 
 
+def bilinear_matrix(length: int, size: int, device: torch.device) -> torch.Tensor:
+    """Bilinear resampling along one axis as a matrix, as `F.interpolate` resamples.
+
+    The rows hold the weights that bilinear interpolation without aligned corners gives to the
+    source samples, so resampling a map by the matrix of each axis equals `F.interpolate` up to
+    rounding. Two small products run much faster than its kernel on accelerators, above all for
+    the gradient, which that kernel accumulates with atomic additions.
+
+    Args:
+        length: Number of source samples along the axis.
+        size: Number of resampled samples along the axis.
+        device: Device of the matrix.
+
+    Returns:
+        Matrix of shape `(size, length)` in float32.
+    """
+    identity = torch.eye(length, device=device)[:, None]
+    weights = F.interpolate(identity, size=size, mode="linear", align_corners=False)
+    return weights[:, 0].T.contiguous()
+
+
 def resident(values: torch.Tensor, device: torch.device) -> torch.Tensor:
     """Values moved to `device` when they take at most a quarter of its free memory.
 
@@ -316,7 +337,9 @@ class LinearSegmentation(Protocol):
             optimizer, lambda step: 0.5 * (1 + math.cos(math.pi * step / self.steps))
         )
         primary = spec.primary_metric
-        size = (self.label_size, self.label_size)
+        vertical, horizontal = (
+            bilinear_matrix(length, self.label_size, device) for length in train.values.shape[-2:]
+        )
 
         repeats = len(draws)
         best_states = [stacked.member(index).state_dict() for index in range(repeats)]
@@ -329,13 +352,8 @@ class LinearSegmentation(Protocol):
             stacked.train()
             logits = stacked(values[value_batches[step - 1]].to(device).float())
             # Repeats that stopped keep their checkpoint, so only those still training pay for
-            # the loss at label resolution.
-            logits = F.interpolate(
-                logits[:, training.to(device)].flatten(1, 2),
-                size=size,
-                mode="bilinear",
-                align_corners=False,
-            ).view(-1, len(training), n_classes, *size)
+            # the loss at label resolution, to which the logits are resampled bilinearly.
+            logits = vertical @ logits[:, training.to(device)] @ horizontal.T
             rows = label_batches[step - 1][:, training.to(label_batches.device)]
             target = labels[rows].to(device)
             # Every repeat averages over the same number of pixels, so the sum of their means is

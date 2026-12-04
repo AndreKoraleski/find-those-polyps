@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 import torch
+import torch.nn.functional as F  # noqa: N812
 from numpy.typing import NDArray
 from torch import nn
 
@@ -8,7 +9,10 @@ from find_those_polyps.evaluation import Features
 from find_those_polyps.evaluation.protocols.base import Draw, Protocol
 from find_those_polyps.evaluation.protocols.detection import LinearDetection
 from find_those_polyps.evaluation.protocols.heads import StackedHeads
-from find_those_polyps.evaluation.protocols.segmentation import LinearSegmentation
+from find_those_polyps.evaluation.protocols.segmentation import (
+    LinearSegmentation,
+    bilinear_matrix,
+)
 from find_those_polyps.tasks import TaskKind, TaskSpec
 
 CPU = torch.device("cpu")
@@ -95,3 +99,59 @@ def test_repeats_trained_together_match_repeats_trained_apart(detect: bool) -> N
             assert isinstance(got, np.ndarray) and isinstance(expected, np.ndarray)
             assert got.shape == expected.shape
             assert np.allclose(got, expected, atol=2e-3 if detect else 1e-4)
+
+
+def _unfolded(stacked: StackedHeads, values: torch.Tensor) -> torch.Tensor:
+    """Logits through batch normalization, as the stacked head computes them outside training."""
+    normalized = stacked.norm(values.flatten(1, 2))
+    batch, _, _, height, width = values.shape
+    weight = stacked.conv.weight.view(stacked.repeats, stacked.out, stacked.dim)
+    logits = torch.matmul(weight, normalized.view(batch, stacked.repeats, stacked.dim, -1))
+    if stacked.conv.bias is not None:
+        logits = logits + stacked.conv.bias.view(1, stacked.repeats, stacked.out, 1)
+    return logits.view(batch, stacked.repeats, stacked.out, height, width)
+
+
+@pytest.mark.parametrize(
+    ("momentum", "bias", "offset"), [(0.1, True, 0.0), (None, False, 0.0), (0.1, True, 300.0)]
+)
+def test_folded_training_matches_batch_normalization(
+    momentum: float | None, bias: bool, offset: float
+) -> None:
+    torch.manual_seed(0)
+    heads = [
+        nn.Sequential(nn.BatchNorm2d(6, momentum=momentum), nn.Conv2d(6, 3, 1, bias=bias))
+        for _ in range(3)
+    ]
+    for head in heads:
+        norm = head[0]
+        assert isinstance(norm, nn.BatchNorm2d)
+        nn.init.normal_(norm.weight, 1.0, 0.2)
+        nn.init.normal_(norm.bias, 0.0, 0.2)
+    folded, plain = StackedHeads(heads), StackedHeads(heads)
+    folded.train()
+    plain.train()
+    for _ in range(3):
+        values = torch.randn(5, 3, 6, 4, 7) * torch.linspace(0.5, 3, 6)[:, None, None]
+        values = values + offset * torch.linspace(-1, 1, 6)[:, None, None]
+        got, expected = folded(values), _unfolded(plain, values)
+        # Folding the mean into the bias cancels terms as large as the mean over the deviation.
+        variance, mean = torch.var_mean(values.flatten(3), dim=(0, 3), correction=0)
+        tolerance = 1e-6 * (1 + float((mean.abs() / variance.sqrt()).max()))
+        assert torch.allclose(got, expected, atol=tolerance * float(expected.abs().max()), rtol=0)
+        weights = torch.randn_like(got)
+        grads = torch.autograd.grad((got * weights).sum(), list(folded.parameters()))
+        wanted = torch.autograd.grad((expected * weights).sum(), list(plain.parameters()))
+        for name, a, b in zip(dict(folded.named_parameters()), grads, wanted, strict=True):
+            assert torch.allclose(a, b, atol=tolerance * float(b.abs().max()), rtol=0), name
+    for name, a in folded.state_dict().items():
+        assert torch.allclose(a.float(), plain.state_dict()[name].float(), atol=1e-5), name
+
+
+@pytest.mark.parametrize(("length", "size"), [(7, 16), (16, 7), (28, 224), (5, 5)])
+def test_bilinear_matrix_resamples_as_interpolate(length: int, size: int) -> None:
+    maps = torch.randn(2, 3, length, length + 2)
+    rows = bilinear_matrix(length, size, CPU)
+    columns = bilinear_matrix(length + 2, size + 1, CPU)
+    expected = F.interpolate(maps, size=(size, size + 1), mode="bilinear", align_corners=False)
+    assert torch.allclose(rows @ maps @ columns.T, expected, atol=1e-6)

@@ -6,6 +6,11 @@ channels, with one convolution group per repeat, and run in the kernels of a sin
 repeats stay independent, since batch normalization treats every channel apart and a grouped
 convolution connects no two groups. Each repeat follows the arithmetic it would follow alone, up
 to the rounding of the larger kernels.
+
+While training a pointwise head on frozen features, the batch normalization is folded into the
+convolution. The statistics of a batch depend on the features alone, so they are constants for the
+optimizer, and the folded head gives the same logits and gradients up to rounding without writing
+the normalized batch or propagating gradients back into the features.
 """
 
 from collections.abc import Sequence
@@ -69,7 +74,9 @@ class StackedHeads(nn.Module):
 
         A pointwise convolution is computed as a matrix product broadcast over the images and
         repeats, which reads the features in place and runs far faster than a grouped
-        convolution on accelerators. Wider kernels go through the grouped convolution.
+        convolution on accelerators. Wider kernels go through the grouped convolution. A
+        pointwise head in training on features that need no gradient folds its normalization
+        into the product, see `_folded`.
 
         Args:
             values: Features of shape `(B, S, D, h, w)`, the batch of repeat `s` at position `s`.
@@ -77,8 +84,11 @@ class StackedHeads(nn.Module):
         Returns:
             Logits of shape `(B, S, C, h, w)`.
         """
+        pointwise = self.kernel == (1, 1)
+        if pointwise and self.training and not values.requires_grad:
+            return self._folded(values)
         normalized = self.norm(values.flatten(1, 2))
-        if self.kernel != (1, 1):
+        if not pointwise:
             logits: torch.Tensor = self.conv(normalized)
             return logits.view(len(logits), self.repeats, self.out, *logits.shape[2:])
         batch, _, _, height, width = values.shape
@@ -87,6 +97,54 @@ class StackedHeads(nn.Module):
         if self.conv.bias is not None:
             logits = logits + self.conv.bias.view(1, self.repeats, self.out, 1)
         return logits.view(batch, self.repeats, self.out, height, width)
+
+    def _folded(self, values: torch.Tensor) -> torch.Tensor:
+        """Logits in training of a pointwise head, with the normalization folded into the weights.
+
+        The batch mean and variance of every channel are computed once and update the running
+        statistics as batch normalization does. The scale of the normalization multiplies the
+        weights and its shift moves into the bias, so the features are read by a single product
+        and their normalized copy is never written. Gradients reach the scale, shift, weights and
+        bias of every repeat as they would through batch normalization, since the statistics
+        carry none.
+
+        Args:
+            values: Features of shape `(B, S, D, h, w)` that need no gradient.
+
+        Returns:
+            Logits of shape `(B, S, C, h, w)`.
+        """
+        batch, _, _, height, width = values.shape
+        flat = values.flatten(3)
+        with torch.no_grad():
+            variance, mean = torch.var_mean(flat, dim=(0, 3), correction=0)
+            self._track(mean.flatten(), variance.flatten(), batch * height * width)
+            inverse = torch.rsqrt(variance + self.norm.eps)
+        scale = self.norm.weight.view(self.repeats, self.dim) * inverse
+        shift = self.norm.bias.view(self.repeats, self.dim) - mean * scale
+        weight = self.conv.weight.view(self.repeats, self.out, self.dim)
+        bias = (weight * shift[:, None]).sum(dim=2)
+        if self.conv.bias is not None:
+            bias = bias + self.conv.bias.view(self.repeats, self.out)
+        logits = torch.matmul(weight * scale[:, None], flat) + bias[None, :, :, None]
+        return logits.view(batch, self.repeats, self.out, height, width)
+
+    def _track(self, mean: torch.Tensor, variance: torch.Tensor, count: int) -> None:
+        """Running statistics updated with those of a batch, as batch normalization updates them.
+
+        Args:
+            mean: Batch mean of every stacked channel.
+            variance: Biased batch variance of every stacked channel.
+            count: Number of values per channel in the batch.
+        """
+        norm = self.norm
+        if not norm.track_running_stats or norm.running_mean is None or norm.running_var is None:
+            return
+        assert norm.num_batches_tracked is not None
+        norm.num_batches_tracked.add_(1)
+        momentum = 1.0 / float(norm.num_batches_tracked) if norm.momentum is None else norm.momentum
+        norm.running_mean.mul_(1 - momentum).add_(mean, alpha=momentum)
+        norm.running_var.mul_(1 - momentum).add_(variance * count / (count - 1), alpha=momentum)
 
     def member(self, index: int) -> nn.Sequential:
         """Copy of the head of one repeat, as it would stand after training alone.
