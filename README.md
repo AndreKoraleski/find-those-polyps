@@ -187,7 +187,10 @@ notebook [notebooks/evaluate.ipynb](notebooks/evaluate.ipynb) walks through a fu
 
 `--workers N` sets the host threads that preprocess images ahead of the device and the processes
 that compute the per image segmentation metrics, by default the number of processors up to eight,
-and `--prefetch` the batches prepared ahead, two by default. Neither changes any result.
+and `--prefetch` the batches prepared ahead, two by default. When several encoders are evaluated
+together, each task reads its images once and keeps the features of every encoder in memory until
+all are scored. `--models-together N` caps how many encoders share them at once, which bounds that
+memory at the cost of reading the images once per group. None of these changes any result.
 `--preprocess-on-device` resizes images on the accelerator, which helps with large images on fast
 devices but changes the features slightly, so they are cached apart from those resized on the host.
 

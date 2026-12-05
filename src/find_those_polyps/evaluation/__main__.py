@@ -167,6 +167,12 @@ def parser() -> argparse.ArgumentParser:
         "--prefetch", type=int, default=None, help="batches prepared ahead of the device, default 2"
     )
     add(
+        "--models-together",
+        type=int,
+        default=None,
+        help="encoders sharing the features of a task at once, default all, fewer use less memory",
+    )
+    add(
         "--preprocess-on-device",
         action="store_true",
         help="resize images on the device, faster for large images, features cached apart",
@@ -217,6 +223,7 @@ def main(argv: list[str] | None = None) -> int:
         "limit": args.limit,
         "workers": args.workers,
         "prefetch": args.prefetch,
+        "models_together": args.models_together,
         "preprocess_on_device": True if args.preprocess_on_device else None,
     }
     try:
