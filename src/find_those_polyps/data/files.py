@@ -333,6 +333,9 @@ class RemoteFiles(DatasetFiles):
     dataset becomes a local copy as it is used. Archive indexes and the listings of expanded
     tarballs are kept under `cache / ".index"`. Without a cache, the files of expanded tarballs
     are held in memory and plain files are downloaded to a temporary directory, read and deleted.
+    When the host stops honouring range requests partway through, as Mendeley does at times, every
+    published file is downloaded whole into the cache, which must then be the dataset directory,
+    and the remaining files are read from there.
 
     Args:
         card: Open dataset whose published files are read.
@@ -349,6 +352,7 @@ class RemoteFiles(DatasetFiles):
         index_dir: Folder of the cached archive indexes, `None` without a cache.
         memory: Files of expanded tarballs held in memory by name, used without a cache.
         expanded: Names of the files of every expanded tarball, by tarball name.
+        whole: Whether the published files were downloaded whole after a refused range request.
     """
 
     def __init__(self, card: DatasetCard, cache: Path | None, *, window_bytes: int = 64 << 20):
@@ -359,6 +363,7 @@ class RemoteFiles(DatasetFiles):
         self.index_dir = cache / INDEX_DIR if cache is not None else None
         self.memory: dict[str, bytes] = {}
         self.expanded: dict[str, list[str]] = {}
+        self.whole = False
 
     def available(self) -> bool:
         """Whether the dataset is open and publishes at least one file.
@@ -513,9 +518,31 @@ class RemoteFiles(DatasetFiles):
             log.warning("cached file is corrupt, fetching it again", file=name)
         if member is None:
             return self._plain(name)
-        content = fetch_members(url, [member])[name]
+        try:
+            content = fetch_members(url, [member])[name]
+        except RangeUnsupportedError as error:
+            self._download_whole(error)
+            return self.read(name)
         self._store(name, content)
         return content
+
+    def _download_whole(self, error: RangeUnsupportedError) -> None:
+        """Download every published file whole into the cache after the host refused a range.
+
+        Args:
+            error: Refusal of the host, raised again when nothing can be done about it.
+
+        Raises:
+            RangeUnsupportedError: If there is no cache, the cache is not the dataset directory,
+                or the files were already downloaded whole.
+        """
+        if self.whole or self.cache is None or self.cache.name != self.key:
+            raise error
+        from find_those_polyps.data.download import fetch
+
+        log.warning("host refuses range requests, downloading whole files", dataset=self.key)
+        fetch(self.card, self.cache.parent, whole=True)
+        self.whole = True
 
     def expand(self, tarball: str) -> list[str]:
         """Stream a nested tarball once and make its files readable.
@@ -595,9 +622,17 @@ class RemoteFiles(DatasetFiles):
             The content of every name of each group by name, one mapping per group.
         """
         missing = [[p for n in g if (p := self._pending(n)) is not None] for g in groups]
-        fetched = stream(missing, window_bytes=self.window_bytes)
+        fetched: Iterator[Mapping[str, bytes]] | None = stream(
+            missing, window_bytes=self.window_bytes
+        )
         for group in groups:
-            contents = next(fetched)
+            contents: Mapping[str, bytes] = {}
+            if fetched is not None:
+                try:
+                    contents = next(fetched)
+                except RangeUnsupportedError as error:
+                    self._download_whole(error)
+                    fetched = None
             for name, content in contents.items():
                 self._store(name, content)
             yield {name: contents[name] if name in contents else self.read(name) for name in group}
