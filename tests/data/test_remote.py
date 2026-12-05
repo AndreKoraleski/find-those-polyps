@@ -290,6 +290,34 @@ def test_whole_downloads_give_up_after_every_retry(
     assert delays == [2, 4, 8, 16]
 
 
+def test_whole_downloads_of_the_wrong_size_are_repeated(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    content = bytes(range(256)) * 40
+    bodies = [b"<html>error</html>", content]
+
+    def serve(url: str, partial: Path, label: str) -> None:
+        partial.write_bytes(bodies.pop(0))
+
+    delays: list[float] = []
+    monkeypatch.setattr(remote, "_download", serve)
+    monkeypatch.setattr("time.sleep", delays.append)
+    item = _plain("https://example.org", content).model_copy(update={"size": len(content)})
+    path = fetch_file(item, tmp_path)
+    assert path.read_bytes() == content
+    assert delays == [2]
+
+
+def test_whole_downloads_of_the_wrong_size_give_up_after_every_retry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(remote, "_download", lambda url, partial, label: partial.write_bytes(b"x"))
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    item = _plain("https://example.org", b"xy").model_copy(update={"size": 2})
+    with pytest.raises(remote.SizeMismatchError, match="1 bytes instead of 2"):
+        fetch_file(item, tmp_path)
+
+
 def test_requests_trust_the_bundled_intermediates() -> None:
     subjects = [str(cert.get("subject")) for cert in remote.tls().get_ca_certs()]
     assert any("Sectigo Public Server Authentication CA DV R36" in s for s in subjects)

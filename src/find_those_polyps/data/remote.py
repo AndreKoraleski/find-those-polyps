@@ -91,6 +91,14 @@ class RangeUnsupportedError(RuntimeError):
     """Raised when a server answers a range request without partial content."""
 
 
+class SizeMismatchError(OSError):
+    """Raised when a whole download ends with another size than the one pinned by its card.
+
+    Hosts can answer with an error page in place of the file, so the download is repeated like
+    one cut by the network.
+    """
+
+
 def throttle_wait(error: urllib.error.HTTPError, attempt: int) -> float:
     """Seconds to wait before asking a throttling host again.
 
@@ -188,9 +196,11 @@ def checksum(path: Path, algorithm: str) -> str:
 
 
 def _verified(path: Path, item: Download) -> bool:
-    """Whether a local file exists and matches the checksum pin, when the card gives one."""
+    """Whether a local file exists and matches the size and checksum pins the card gives."""
+    if not path.exists() or (item.size is not None and path.stat().st_size != item.size):
+        return False
     algorithm, _, expected = item.checksum.partition(":")
-    return path.exists() and (not expected or checksum(path, algorithm) == expected)
+    return not expected or checksum(path, algorithm) == expected
 
 
 def _download(url: str, partial: Path, label: str) -> None:
@@ -215,8 +225,9 @@ def fetch_file(item: Download, directory: Path) -> Path:
 
     The download is written to a `.part` file beside the target and renamed once complete. An
     attempt that fails transiently is repeated from the start, rewriting the `.part` file, after
-    waits of 2, 4, 8 and 16 seconds, for at most `RETRIES` attempts. A file whose card gives no
-    checksum is accepted as soon as it exists.
+    waits of 2, 4, 8 and 16 seconds, for at most `RETRIES` attempts. So is an attempt whose file
+    differs in size from the size pin of the card, as when the host serves an error page. A file
+    whose card gives no checksum is accepted as soon as it exists with the pinned size.
 
     Args:
         item: Published file of a dataset card.
@@ -228,7 +239,8 @@ def fetch_file(item: Download, directory: Path) -> Path:
     Raises:
         ValueError: If the downloaded file does not match its checksum, in which case it is
             deleted.
-        OSError: If the last attempt fails with an operating system or URL error.
+        OSError: If the last attempt fails with an operating system or URL error, or ends with a
+            file of another size than the pinned one.
         http.client.HTTPException: If the last attempt fails with a malformed HTTP exchange.
     """
     path = directory / item.filename
@@ -239,6 +251,10 @@ def fetch_file(item: Download, directory: Path) -> Path:
     for attempt in range(1, RETRIES + 1):
         try:
             _download(item.url, partial, item.filename)
+            if item.size is not None and partial.stat().st_size != item.size:
+                raise SizeMismatchError(
+                    f"{item.filename} has {partial.stat().st_size} bytes instead of {item.size}"
+                )
             break
         except TRANSIENT:
             if attempt == RETRIES:
