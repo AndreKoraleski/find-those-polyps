@@ -13,7 +13,12 @@ from find_those_polyps.baselines.imagenet_ssl import (
     MoCoV3ViT,
     SelfSupervisedViT,
 )
-from find_those_polyps.baselines.resnet import ImageNetResNet50, RandomResNet50, ResNet50Encoder
+from find_those_polyps.baselines.resnet import (
+    ImageNetResNet,
+    ImageNetResNet50,
+    RandomResNet50,
+    ResNet50Encoder,
+)
 
 __all__ = [
     "BiomedCLIP",
@@ -23,6 +28,7 @@ __all__ = [
     "DINOv2",
     "GastroNetDINOv2",
     "GastroNetResNet50",
+    "ImageNetResNet",
     "ImageNetResNet50",
     "ImageNetViT",
     "MAEViT",

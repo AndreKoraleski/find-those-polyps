@@ -6,13 +6,17 @@ randomly initialized network is the customary lower reference of self supervised
 and the supervised ImageNet network the customary transfer learning reference. Names carry the
 input size when it differs from the customary 224 pixels, for instance `imagenet-resnet50-448`, so
 that results at different resolutions are kept apart on the leaderboard.
+
+The supervised ImageNet networks of the other torchvision depths share the wrapper for the sweep
+over network size. The bottleneck blocks of depths 101 and 152 give the channels of the ResNet-50,
+and the basic blocks of depths 18 and 34 give 512 global and 256 dense channels.
 """
 
 import numpy as np
 import torch
 from numpy.typing import NDArray
 from torch import nn
-from torchvision.models import ResNet, ResNet50_Weights, resnet50
+from torchvision.models import ResNet, ResNet50_Weights, get_model, resnet50
 
 from find_those_polyps.models.encoder import Encoder, sized_preprocessing
 from find_those_polyps.models.transforms import normalize, resize
@@ -39,7 +43,8 @@ class ResNet50Encoder(Encoder):
 
     Images are resized to a square of `image_size` pixels and standardized with the ImageNet
     statistics, on `preprocess_device` when it is set. The classification head is replaced by the
-    identity.
+    identity. The channel counts given below are those of bottleneck blocks, and networks of basic
+    blocks give 512 global and 256 dense channels.
 
     Attributes:
         name: Identifier keying the leaderboard.
@@ -168,5 +173,42 @@ class ImageNetResNet50(ResNet50Encoder):
             resnet50(weights=ResNet50_Weights.IMAGENET1K_V2),
             name=sized("imagenet-resnet50", image_size),
             description="Supervised ImageNet-1k ResNet-50, torchvision IMAGENET1K_V2 weights.",
+            image_size=image_size,
+        )
+
+
+WEIGHTS = {18: "IMAGENET1K_V1", 34: "IMAGENET1K_V1", 101: "IMAGENET1K_V2", 152: "IMAGENET1K_V2"}
+"""Torchvision weights of each depth, the second version where one was released."""
+
+
+class ImageNetResNet(ResNet50Encoder):
+    """ResNet of another depth trained with labels on ImageNet-1k, with torchvision weights.
+
+    The name is `imagenet-resnet<depth>`, followed by the input size when it is not 224 pixels.
+    The ResNet-50 keeps its own class, `ImageNetResNet50`.
+
+    Attributes:
+        pretrained_on: The ImageNet-1k corpus, so that overlapping tasks are skipped.
+    """
+
+    pretrained_on = ("imagenet-1k",)
+
+    def __init__(self, depth: int, image_size: int = DEFAULT_SIZE) -> None:
+        """Load the torchvision weights of a depth, downloading them on first use.
+
+        Args:
+            depth: Number of layers, 18, 34, 101 or 152.
+            image_size: Side in pixels of the square input, 224 by default.
+
+        Raises:
+            ValueError: If no weights are served for the depth.
+        """
+        if depth not in WEIGHTS:
+            raise ValueError(f"no ImageNet ResNet of depth {depth}, choose from {sorted(WEIGHTS)}")
+        weights = WEIGHTS[depth]
+        super().__init__(
+            get_model(f"resnet{depth}", weights=weights),
+            name=sized(f"imagenet-resnet{depth}", image_size),
+            description=f"Supervised ImageNet-1k ResNet-{depth}, torchvision {weights} weights.",
             image_size=image_size,
         )
