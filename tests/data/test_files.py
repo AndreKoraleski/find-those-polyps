@@ -14,6 +14,7 @@ from PIL import Image
 from find_those_polyps.data import LocalFiles, RemoteFiles, fetch, open_files, read_index
 from find_those_polyps.data.__main__ import main, state
 from find_those_polyps.data.files import COMPLETE, INDEX_DIR
+from find_those_polyps.data.remote import RangeUnsupportedError
 from find_those_polyps.evaluation.features import extract
 from find_those_polyps.registry import DatasetCard, Download, load_registry
 from find_those_polyps.tasks import Split, SplitFile, Task
@@ -258,3 +259,42 @@ def test_a_failed_download_is_reported_like_a_failed_stream(
     assert files.stream_error
     assert not files.available()
     assert not (tmp_path / "data" / "kvasir-seg").exists()
+
+
+def test_refused_ranges_fall_back_to_a_whole_download_while_streaming(
+    card: DatasetCard, range_server: Server, tmp_path: Path
+) -> None:
+    _, _, server = range_server
+    cache = tmp_path / "data" / "kvasir-seg"
+    files = RemoteFiles(card, cache, window_bytes=1)
+    names = [f"Kvasir-SEG/images/k{i}.jpg" for i in range(9)]
+    groups = files.stream([[n] for n in names])
+    assert next(groups) == {names[0]: _png(0)}
+    server.ignore_ranges = True  # type: ignore[attr-defined]
+    assert [g[n] for g, n in zip(groups, names[1:], strict=True)] == [
+        _png(20 * i) for i in range(1, 9)
+    ]
+    assert files.whole
+    assert (cache / COMPLETE).exists()
+
+
+def test_refused_ranges_fall_back_to_a_whole_download_when_reading(
+    card: DatasetCard, range_server: Server, tmp_path: Path
+) -> None:
+    _, _, server = range_server
+    files = RemoteFiles(card, tmp_path / "data" / "kvasir-seg")
+    files.names()
+    server.ignore_ranges = True  # type: ignore[attr-defined]
+    assert files.read("Kvasir-SEG/images/k2.jpg") == _png(40)
+    assert files.whole
+
+
+def test_refused_ranges_without_a_dataset_cache_still_fail(
+    card: DatasetCard, range_server: Server
+) -> None:
+    _, _, server = range_server
+    files = RemoteFiles(card, None)
+    files.names()
+    server.ignore_ranges = True  # type: ignore[attr-defined]
+    with pytest.raises(RangeUnsupportedError):
+        files.read("Kvasir-SEG/images/k2.jpg")
