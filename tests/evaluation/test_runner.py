@@ -421,6 +421,34 @@ def test_encoders_evaluated_together_read_each_image_once(tmp_path: Path) -> Non
     assert "model" in summary(rows).splitlines()[0]
 
 
+def test_encoders_evaluated_one_at_a_time_read_images_once_each(tmp_path: Path) -> None:
+    loader = CountingLoader(LocalFiles("synthetic", tmp_path))
+    spec = make_spec(
+        id="seg/square",
+        dataset="square",
+        kind=TaskKind.SEGMENTATION,
+        classes=("background", "square"),
+        primary_metric="dice",
+    )
+    task = make_task(loader, spec)
+    registry = Registry(version=0, sha256="")
+    scores = []
+    for together in (None, 1):
+        config = _config(
+            tmp_path / str(together),
+            protocols=("knn", "linear_seg"),
+            seeds=1,
+            bootstrap=0,
+            feature_cache=False,
+            models_together=together,
+        )
+        loader.loads = 0
+        rows = evaluate([CountingColour(), OtherColour()], config, tasks=[task], registry=registry)
+        scores.append({(r.model, r.protocol, r.budget): r.score for r in rows})
+    assert loader.loads == 2 * len(loader.ids())
+    assert scores[0] == scores[1]
+
+
 def test_encoders_keep_their_own_task_selection(colour_task: Task, tmp_path: Path) -> None:
     config = _config(tmp_path, protocols=("knn",), seeds=1)
     first, second = CountingColour(), OtherColour()

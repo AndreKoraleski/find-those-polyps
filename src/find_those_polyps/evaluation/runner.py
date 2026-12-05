@@ -12,6 +12,7 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from datetime import UTC, datetime
 from difflib import get_close_matches
 from fnmatch import fnmatch
+from itertools import batched
 from math import nan
 from pathlib import Path
 from typing import Any, cast
@@ -128,6 +129,10 @@ class EvaluationConfig(BaseModel):
             thread. Results do not depend on it.
         prefetch: Batches of each encoder prepared ahead of the one being encoded when `workers`
             is positive, 2 by default.
+        models_together: Largest number of encoders that share the features of a task, which are
+            extracted together and held in memory until each encoder has been scored, all of them
+            by default. Smaller groups read the images of a task once per group but bound the
+            memory taken by dense features, which grows with the number of encoders.
         preprocess_on_device: Whether encoders resize their images on `device` instead of the
             host, false by default. It applies to encoders whose `preprocess` honours
             `Encoder.preprocess_device`, the reference encoders and the default one among them.
@@ -158,6 +163,7 @@ class EvaluationConfig(BaseModel):
     limit: PositiveInt | None = None
     workers: NonNegativeInt = Field(default_factory=default_workers)
     prefetch: PositiveInt = 2
+    models_together: PositiveInt | None = None
     preprocess_on_device: bool = False
 
 
@@ -658,8 +664,8 @@ class TaskFeatures:
     A request for the features of one partition and kind encodes them for every encoder that
     needs that kind, reading each image once. Single label tasks whose samples are files read the
     global features held by the stores without decoding their images, and encode only the images
-    some store lacks. Features stay in memory until the object is released, so that every
-    protocol of every encoder reuses them.
+    some store lacks. Features stay in memory until `release` is called for their encoder or the
+    object is released, so that every protocol of every encoder reuses them.
 
     Args:
         task: Task bound to its data.
@@ -718,6 +724,16 @@ class TaskFeatures:
             A function of the partition and kind returning the features of that encoder.
         """
         return lambda split, dense: self.get(index, split, dense)
+
+    def release(self, index: int) -> None:
+        """Forget the features of one encoder and stop extracting them for the others.
+
+        Args:
+            index: Position of the encoder in `encoders`.
+        """
+        self.needs[index] = frozenset()
+        for key in [key for key in self.cache if key[0] == index]:
+            del self.cache[key]
 
     def _encode(
         self, members: Sequence[int], samples: Sequence[Sample], split: Split, dense: bool
@@ -1069,15 +1085,17 @@ def evaluate(
     Settings come from `config` updated by keyword `overrides`, for instance
     `evaluate(encoder, exclude_datasets=("etis",))`. The pretraining datasets declared by each
     encoder are added to those of the configuration, so every encoder may skip different tasks.
-    Explicit `tasks` bypass the registry selection. Tasks whose split is not built or whose data
-    are neither local nor streamable are skipped with a warning.
+    Explicit `tasks` bypass the registry selection. Tasks whose split is not built, or whose
+    dataset is obtained on request and absent, are skipped with a warning, while an openly
+    downloadable dataset that cannot be read makes its tasks fail.
 
     Tasks run one after the other, grouped by dataset, and every encoder that keeps a task is
-    evaluated on it before the next task starts. The images of each partition are read once and
-    handed to every encoder, so a streamed dataset is downloaded once whatever the number of
-    encoders, and all encoders must fit on the device together. The rows of each task are written
-    to the leaderboard as soon as an encoder finishes it, and pending features are flushed to the
-    feature cache after every task.
+    evaluated on it before the next task starts. The images of each partition are read once per
+    group of at most `models_together` encoders and handed to every encoder of the group, so a
+    streamed dataset is downloaded once per group, and the encoders of a group must fit on the
+    device together. The features of an encoder are released once it is scored. The rows of each
+    task are written to the leaderboard as soon as an encoder finishes it, and pending features are
+    flushed to the feature cache after every task.
 
     Args:
         encoders: Encoder, or encoders with distinct names, to evaluate.
@@ -1153,31 +1171,33 @@ def evaluate(
             continue
         if config.limit is not None:
             task = shrink(task, config.limit)
-        needs = [feature_kinds(task.spec, protocols, models[i], done[i]) for i in indices]
-        shared = TaskFeatures(
-            task, [models[i] for i in indices], [stores[i] for i in indices], needs, config
-        )
         lost = len(failed)
-        for position, index in enumerate(indices):
-            try:
-                task_rows = evaluate_task(
-                    models[index],
-                    task,
-                    protocols,
-                    configs[index],
-                    registry.version,
-                    store=stores[index],
-                    done=done[index],
-                    features=shared.view(position),
-                )
-            except Exception:
-                log.exception("task failed", task=name, model=names[index])
-                failed.append(f"{name} ({names[index]})" if len(models) > 1 else name)
-                continue
-            finally:
-                stores[index].flush()
-            leaderboard.upsert(task_rows)
-            rows.extend(task_rows)
+        for group in batched(indices, config.models_together or max(len(indices), 1), strict=False):
+            needs = [feature_kinds(task.spec, protocols, models[i], done[i]) for i in group]
+            shared = TaskFeatures(
+                task, [models[i] for i in group], [stores[i] for i in group], needs, config
+            )
+            for position, index in enumerate(group):
+                try:
+                    task_rows = evaluate_task(
+                        models[index],
+                        task,
+                        protocols,
+                        configs[index],
+                        registry.version,
+                        store=stores[index],
+                        done=done[index],
+                        features=shared.view(position),
+                    )
+                except Exception:
+                    log.exception("task failed", task=name, model=names[index])
+                    failed.append(f"{name} ({names[index]})" if len(models) > 1 else name)
+                    continue
+                finally:
+                    stores[index].flush()
+                    shared.release(position)
+                leaderboard.upsert(task_rows)
+                rows.extend(task_rows)
         seconds = round(time.monotonic() - started)
         log.info(
             "task finished",
