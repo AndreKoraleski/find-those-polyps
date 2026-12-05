@@ -47,7 +47,7 @@ from find_those_polyps.metrics.detection import agnostic, agnostic_matches, matc
 from find_those_polyps.metrics.segmentation import per_image, per_image_runs
 from find_those_polyps.models.encoder import Encoder
 from find_those_polyps.pretraining.corpora import load_corpora
-from find_those_polyps.registry.schema import Registry
+from find_those_polyps.registry.schema import Access, Registry
 from find_those_polyps.registry.store import build_task, load_registry
 from find_those_polyps.tasks.budgets import budget_indices
 from find_those_polyps.tasks.loaders.base import FileLoader
@@ -914,7 +914,10 @@ def _prepare(spec: TaskSpec, registry: Registry, config: EvaluationConfig) -> Ta
     """Task bound to its data, or `None` with a warning when its split or data are missing.
 
     A dataset that should have been streamed but whose host failed is an error rather than a
-    missing dataset, so that the task counts as failed instead of being skipped quietly.
+    missing dataset, so that the task counts as failed instead of being skipped quietly. So is an
+    openly downloadable dataset found neither under the data root nor on its host, since its rows
+    would otherwise be missing from a run that succeeds. Only datasets obtained on request are
+    skipped when absent.
 
     Args:
         spec: Specification of the task.
@@ -925,7 +928,8 @@ def _prepare(spec: TaskSpec, registry: Registry, config: EvaluationConfig) -> Ta
         The task ready to load its samples, or `None` when it cannot be evaluated.
 
     Raises:
-        EvaluationError: If the dataset could not be streamed and has no local copy.
+        EvaluationError: If the dataset could not be streamed and has no local copy, or is openly
+            downloadable and still unavailable.
     """
     if not spec.splits_sha256:
         log.warning("split file not built", task=spec.id)
@@ -942,9 +946,22 @@ def _prepare(spec: TaskSpec, registry: Registry, config: EvaluationConfig) -> Ta
         error = getattr(getattr(task.loader, "files", None), "stream_error", None)
         if error is not None:
             raise EvaluationError(f"dataset {spec.dataset} could not be streamed, {error}")
+        if _open(registry, spec.dataset):
+            raise EvaluationError(
+                f"dataset {spec.dataset} is openly downloadable but unavailable under "
+                f"{config.data_root}"
+            )
         log.warning("dataset not available", task=spec.id, root=str(config.data_root))
         return None
     return task
+
+
+def _open(registry: Registry, key: str) -> bool:
+    """Whether the registry lists a dataset as openly downloadable, `False` when it is unknown."""
+    try:
+        return registry.dataset(key).access is Access.OPEN
+    except KeyError:
+        return False
 
 
 def shrink(task: Task, limit: int) -> Task:
