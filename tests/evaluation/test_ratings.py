@@ -26,6 +26,7 @@ from find_those_polyps.evaluation.ratings import (
     metric_range,
     rate_metrics,
     rate_tasks,
+    read_records,
     sign_flip,
 )
 from find_those_polyps.evaluation.records import (
@@ -381,6 +382,22 @@ def test_settings_are_built_from_the_records_of_the_leaderboard(tmp_path: Path) 
     assert row["best_model"] == "good"
     assert row["floor_model"] == "random"
     assert not row["floor_level"]
+
+
+def test_records_are_read_plain_or_compressed(tmp_path: Path) -> None:
+    spec = _spec()
+    _write(tmp_path / "plain", spec, "fair", 0.6, seeds=2)
+    _write(tmp_path / "packed", spec, "good", 0.9, seeds=2)
+    plain = tmp_path / "packed" / "cls__toy" / "good.csv"
+    pd.read_csv(plain).to_csv(plain.with_suffix(".csv.gz"), index=False)
+    plain.unlink()
+    roots = [tmp_path / "plain", tmp_path / "packed"]
+    packed = read_records(roots, spec.id, "good", "linear")
+    assert packed is not None
+    assert sorted(packed) == [0, 1]
+    assert len(packed[0]) == 90
+    assert read_records(roots, spec.id, "fair", "linear") is not None
+    assert read_records(roots, spec.id, "absent", "linear") is None
 
 
 def test_command_writes_the_ratings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

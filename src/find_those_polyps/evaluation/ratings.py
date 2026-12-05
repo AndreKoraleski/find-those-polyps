@@ -1015,6 +1015,9 @@ def read_records(
 ) -> Records | None:
     """Full budget records of a model under a protocol, from the first root that holds them.
 
+    A root may hold the file of a model plain or compressed with gzip, as the evaluation jobs leave
+    it, and the plain file is read when both exist.
+
     Args:
         roots: Folders of per image results, searched in order.
         task: Task identifier.
@@ -1027,8 +1030,11 @@ def read_records(
         The records of every seed sorted by image, or None when no root holds accepted ones.
     """
     for root in roots:
-        path = root / task.replace("/", "__") / f"{model}.csv"
-        if not path.exists():
+        folder = root / task.replace("/", "__")
+        path = next(
+            (p for p in (folder / f"{model}.csv", folder / f"{model}.csv.gz") if p.exists()), None
+        )
+        if path is None:
             continue
         frame = pd.read_csv(path, dtype={"sample_id": str})
         frame = frame[(frame["protocol"] == protocol) & (frame["budget"].astype(str) == "full")]
