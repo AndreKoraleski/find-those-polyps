@@ -122,10 +122,18 @@ def test_dense_protocol_skipped_without_dense_features(square_task: Task, tmp_pa
     assert rows == []
 
 
-def test_missing_datasets_are_skipped(tmp_path: Path) -> None:
+def test_missing_open_datasets_count_as_failures(tmp_path: Path) -> None:
     config = _config(tmp_path, data_root=tmp_path / "empty", seeds=1, stream=False)
-    rows = evaluate(MeanColour(), config)
-    assert rows == []
+    with pytest.raises(runner.EvaluationError, match="tasks failed"):
+        evaluate(MeanColour(), config)
+
+
+def test_missing_datasets_on_request_are_skipped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(runner, "_open", lambda registry, key: False)
+    config = _config(tmp_path, data_root=tmp_path / "empty", seeds=1, stream=False)
+    assert evaluate(MeanColour(), config) == []
 
 
 def test_zero_shot_protocols(colour_task: Task, tmp_path: Path) -> None:

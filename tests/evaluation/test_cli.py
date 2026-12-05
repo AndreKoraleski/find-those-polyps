@@ -6,6 +6,7 @@ import pytest
 from find_those_polyps.baselines import RandomResNet50
 from find_those_polyps.evaluation import LeaderboardRow
 from find_those_polyps.evaluation.__main__ import load_encoder, main, summary
+from find_those_polyps.evaluation.runner import EvaluationError
 
 
 def test_load_encoder_from_reference() -> None:
@@ -22,28 +23,28 @@ def test_load_encoder_rejects_bad_references(reference: str, error: type[Excepti
         load_encoder(reference)
 
 
-def test_cli_runs_without_data(tmp_path: Path) -> None:
-    status = main(
-        [
-            "find_those_polyps.baselines:RandomResNet50",
-            "--data-root",
-            str(tmp_path),
-            "--leaderboard",
-            str(tmp_path / "board.csv"),
-            "--device",
-            "cpu",
-            "--seeds",
-            "1",
-            "--no-stream",
-            "--download",
-            "--workers",
-            "0",
-            "--prefetch",
-            "3",
-            "--preprocess-on-device",
-        ]
-    )
-    assert status == 0
+def test_cli_fails_without_open_datasets(tmp_path: Path) -> None:
+    with pytest.raises(EvaluationError, match="tasks failed"):
+        main(
+            [
+                "find_those_polyps.baselines:RandomResNet50",
+                "--data-root",
+                str(tmp_path),
+                "--leaderboard",
+                str(tmp_path / "board.csv"),
+                "--device",
+                "cpu",
+                "--seeds",
+                "1",
+                "--no-stream",
+                "--download",
+                "--workers",
+                "0",
+                "--prefetch",
+                "3",
+                "--preprocess-on-device",
+            ]
+        )
     assert not (tmp_path / "board.csv").exists()
 
 
