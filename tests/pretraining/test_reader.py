@@ -145,6 +145,18 @@ def test_an_archive_that_changed_is_refused_and_leaves_no_cache(
     assert not (tmp_path / "data" / "corpora" / "toy" / "v0").exists()
 
 
+def test_a_unit_that_keeps_fewer_frames_than_its_card_is_refused(
+    card: CorpusCard, tmp_path: Path
+) -> None:
+    narrow = card.model_copy(update={"frame_pattern": r"v\d_(\d)\.jpg"})
+    reader = CorpusReader(narrow, tmp_path / "data", fps=None)
+    first = narrow.selected()[0]
+    with pytest.raises(ValueError, match="keeps 10 of the 12 frames"):
+        list(reader.frames(first))
+    assert not reader.cached(first)
+    assert not (tmp_path / "data" / "corpora" / "toy" / "v0").exists()
+
+
 def test_an_interrupted_pass_is_not_taken_for_a_complete_one(
     card: CorpusCard, tmp_path: Path
 ) -> None:
