@@ -1,9 +1,9 @@
-"""Supervised ImageNet vision transformers, DeiT III of Touvron et al. (2022).
+"""Supervised ImageNet DeiT III vision transformers of Touvron et al. (2022) and an untrained twin.
 
-The networks were trained with labels on ImageNet-1k alone, with the DeiT III recipe, a strong
-supervised training of plain vision transformers without distillation. The ViT-B/16 has the width,
-depth and heads of the DINOv2 ViT-B/14, so that comparing the two separates the training method
-from the architecture, and it was trained on the data of the supervised ResNet-50, so that
+The DeiT III networks were trained with labels on ImageNet-1k alone, with the DeiT III recipe, a
+strong supervised training of plain vision transformers without distillation. The ViT-B/16 has the
+width, depth and heads of the DINOv2 ViT-B/14, so that comparing the two separates the training
+method from the architecture, and it was trained on the data of the supervised ResNet-50, so that
 comparing those two separates the architecture from the data. The patches are of sixteen pixels
 rather than fourteen, so that a 224 pixel input gives a 14 by 14 grid where DINOv2 gives 16 by 16.
 The ViT-H alone was released with patches of fourteen pixels, which give the grid of DINOv2.
@@ -12,6 +12,8 @@ Weights come from timm, which resamples the position embeddings to the input siz
 `fb_in1k` tag converted from the official release of facebookresearch/deit. The code and the
 weights are released under the Apache License 2.0. The global feature is the class token and the
 dense feature the patch tokens, both after the final normalization and before the classifier.
+`RandomViT` builds the ViT-B/16 without layer scale and leaves its weights random, as the lower
+bound of the vision transformers.
 """
 
 from typing import ClassVar, Literal
@@ -20,9 +22,8 @@ import timm
 import torch
 from timm.models.vision_transformer import VisionTransformer
 
-from find_those_polyps.baselines.dinov2 import TokenEncoder
+from find_those_polyps.baselines.dinov2 import TokenEncoder, check_size
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, sized
-from find_those_polyps.models.encoder import patch_grid
 
 PATCH = 16
 """Side in pixels of the patches of every DeiT III network served here but the ViT-H."""
@@ -65,8 +66,7 @@ class ImageNetViT(TokenEncoder):
         if size not in self.letters:
             raise ValueError(f"unknown DeiT III size {size!r}")
         patch = self.patches.get(size, PATCH)
-        if image_size % patch:
-            raise ValueError(f"image_size must be a multiple of {patch}, got {image_size}")
+        check_size(image_size, patch)
         weights = f"deit3_{size}_patch{patch}_224.fb_in1k"
         backbone = timm.create_model(weights, pretrained=True, num_classes=0, img_size=image_size)
         if not isinstance(backbone, VisionTransformer):
@@ -76,26 +76,14 @@ class ImageNetViT(TokenEncoder):
             name=sized(f"imagenet-deit3-vit{self.letters[size]}{patch}", image_size),
             description=f"Supervised DeiT III ViT on ImageNet-1k, timm weights {weights}.",
             image_size=image_size,
+            patch=patch,
         )
-        self.patch = patch
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/P, S/P) for patches of P pixels.
-        """
-        tokens = output[:, self.backbone.num_prefix_tokens :]
-        return patch_grid(tokens, self.image_size // self.patch)
 
 
 class RandomViT(TokenEncoder):
     """Plain ViT-B/16 with frozen random weights drawn from a fixed seed.
 
-    It is the zero of the ViT-B/16 encoders, whose pretraining it lacks: DeiT III, DINO, MAE,
+    It is the zero of the ViT-B/16 encoders, whose pretraining it lacks, DeiT III, DINO, MAE,
     MoCo v3 and BiomedCLIP on natural or biomedical data, and the endoscopy models continued from
     some of them. The untrained ResNet-50 cannot stand in for it, since convolutions carry an
     inductive bias toward local structure that a transformer lacks. The network is the timm
@@ -122,8 +110,7 @@ class RandomViT(TokenEncoder):
             ValueError: If the input side is not a multiple of the patch.
             TypeError: If timm does not build a vision transformer.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(seed)
             backbone = timm.create_model(
@@ -136,17 +123,5 @@ class RandomViT(TokenEncoder):
             name=sized("random-vitb16" if seed == 0 else f"random-vitb16-s{seed}", image_size),
             description=f"Untrained ViT-B/16 with the timm initialization under seed {seed}.",
             image_size=image_size,
+            patch=PATCH,
         )
-        self.patch = PATCH
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, 768, S/16, S/16).
-        """
-        tokens = output[:, self.backbone.num_prefix_tokens :]
-        return patch_grid(tokens, self.image_size // self.patch)

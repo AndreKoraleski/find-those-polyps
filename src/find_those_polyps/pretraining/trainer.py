@@ -8,7 +8,6 @@ encoder. Weights are written beside the checkpoints and never enter the reposito
 """
 
 import json
-import math
 import time
 from collections.abc import Sequence
 from pathlib import Path
@@ -20,7 +19,7 @@ from torch.utils.data import DataLoader
 
 from find_those_polyps.logging import get_logger
 from find_those_polyps.pretraining.dataset import CorpusDataset
-from find_those_polyps.pretraining.methods.base import Method, Schedule
+from find_those_polyps.pretraining.methods.base import Method, Schedule, cosine
 
 log = get_logger(__name__)
 
@@ -71,7 +70,7 @@ def learning_rate(schedule: Schedule, step: int, steps_per_epoch: int) -> float:
     if step < warmup:
         return schedule.lr * (step + 1) / warmup
     share = (step - warmup) / max(1.0, total - warmup)
-    return schedule.min_lr + (schedule.lr - schedule.min_lr) * (1 + math.cos(math.pi * share)) / 2
+    return cosine(schedule.lr, schedule.min_lr, share)
 
 
 def _move(batch: Any, device: torch.device) -> Any:

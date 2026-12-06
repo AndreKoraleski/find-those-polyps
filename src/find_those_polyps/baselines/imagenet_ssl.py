@@ -2,7 +2,7 @@
 
 Every network here was trained without labels on the images of ImageNet-1k, the ones the supervised
 references learnt from with labels. The ViT-B/16 share the architecture and the images of the DeiT
-III ViT-B/16 of `ImageNetViT`, so comparing them isolates the supervision: self distillation for the
+III ViT-B/16 of `ImageNetViT`, so comparing them isolates the supervision, self distillation for the
 DINO of Caron et al. (2021), masked image modelling for the MAE of He et al. (2022), contrast
 between views for the MoCo v3 of Chen et al. (2021) and labels for DeiT III. The DINO ResNet-50
 shares the network and the images of the supervised `ImageNetResNet50` and the method of the
@@ -32,10 +32,9 @@ from timm.layers.pos_embed import resample_abs_pos_embed
 from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines.deit import PATCH
-from find_those_polyps.baselines.dinov2 import TokenEncoder
+from find_those_polyps.baselines.dinov2 import TokenEncoder, check_size
 from find_those_polyps.baselines.gastronet_resnet import load_backbone
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, ResNet50Encoder, sized
-from find_those_polyps.models.encoder import patch_grid
 
 DINO_RESNET50 = (
     "https://dl.fbaipublicfiles.com/dino/dino_resnet50_pretrain/dino_resnet50_pretrain.pth",
@@ -131,8 +130,7 @@ class SelfSupervisedViT(TokenEncoder):
             ValueError: If the input side is not a multiple of sixteen.
             TypeError: If the weights do not build a vision transformer.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         backbone = self.network(image_size)
         if not isinstance(backbone, VisionTransformer):
             raise TypeError(f"{self.weights} is not a vision transformer")
@@ -141,6 +139,7 @@ class SelfSupervisedViT(TokenEncoder):
             name=sized(f"imagenet-{self.method}-vitb16", image_size),
             description=f"{self.summary} on ImageNet-1k, {self.origin} {self.weights}.",
             image_size=image_size,
+            patch=PATCH,
         )
 
     def network(self, image_size: int) -> torch.nn.Module:
@@ -156,17 +155,6 @@ class SelfSupervisedViT(TokenEncoder):
             self.weights, pretrained=True, img_size=image_size
         )
         return network
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
 
 
 class DINOViT(SelfSupervisedViT):

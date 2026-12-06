@@ -15,6 +15,7 @@ from numpy.typing import NDArray
 
 from find_those_polyps.metrics.detection import Matches
 from find_those_polyps.tasks.schema import Target, TaskKind, TaskSpec
+from find_those_polyps.utils.tables import write_csv
 
 RUN_COLUMNS = ["protocol", "budget", "seed"]
 
@@ -220,7 +221,5 @@ def write_records(
             new.set_index(RUN_COLUMNS[:2]).index.unique()
         )
         new = pd.concat([old[~replaced], new], ignore_index=True)
-    temporary = path.with_suffix(".tmp")
-    new.to_csv(temporary, index=False, lineterminator="\n")
-    temporary.replace(path)
+    write_csv(new, path)
     return path

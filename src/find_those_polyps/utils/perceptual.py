@@ -14,8 +14,10 @@ which sets the threshold to 0.995. About half of the neighbouring video frames o
 it as well.
 """
 
+import json
 from collections import defaultdict
 from collections.abc import Callable, Iterator, Sequence
+from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
@@ -54,6 +56,23 @@ class Signature(NamedTuple):
 
     coarse: int
     fine: int
+
+
+def signature_cache(data_root: Path, key: str) -> tuple[Path, dict[str, list[int]]]:
+    """Cached signatures of the images of a dataset, keyed by the CRC32 and size of each file.
+
+    Args:
+        data_root: Root directory holding the `.signatures` cache.
+        key: Key of the dataset whose images the cache covers.
+
+    Returns:
+        The path of the cache file and the signatures it holds, none when it does not exist yet.
+    """
+    path = data_root / ".signatures" / f"{key}.json"
+    known: dict[str, list[int]] = (
+        json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    )
+    return path, known
 
 
 def _picture(image: Picture) -> Image.Image:

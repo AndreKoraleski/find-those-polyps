@@ -6,8 +6,10 @@ licence, as Scenic Flax checkpoints beside TensorFlow SavedModels. The target en
 as `teacher_weights`, is the network the SavedModels export, and it is the one converted here.
 
 `convert` maps the Flax checkpoint `jax_checkpoint/checkpoint_0` of a release folder to a timm
-vision transformer, with no position embedding on the class token and the tanh approximation of
-GELU used by Flax. Run it once per network, which needs `msgpack` only for reading the file.
+vision transformer, with no position embedding on the class token and the tanh approximation of GELU
+used by Flax. Run it once per network, which needs `msgpack` only for reading the file. The
+factories read it from `weights/` under the data root, which is `data` unless
+`FIND_THOSE_POLYPS_DATA` names another, as in the commands below.
 
 ```bash
 uv run --with msgpack python encoders/endossl.py vits16/jax_checkpoint/checkpoint_0 \
@@ -37,13 +39,15 @@ from typing import Any, ClassVar, Literal
 
 import numpy as np
 import torch
-from safetensors.torch import load_file, save_file
+from safetensors.torch import load_file
 from timm.layers.pos_embed import resample_abs_pos_embed
 from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines import TokenEncoder
+from find_those_polyps.baselines.dinov2 import check_size
+from find_those_polyps.baselines.resnet import sized
 from find_those_polyps.data.paths import default_data_root
-from find_those_polyps.models.encoder import patch_grid
+from find_those_polyps.models.weights import save_converted
 
 Size = Literal["small", "base", "large"]
 
@@ -213,8 +217,7 @@ class EndoSSL(TokenEncoder):
         """
         if size not in self.letters:
             raise ValueError(f"unknown endossl size {size!r}")
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         path = Path(weights) if weights is not None else default_weights(size)
         if not path.is_file():
             raise FileNotFoundError(
@@ -231,22 +234,11 @@ class EndoSSL(TokenEncoder):
         backbone.load_state_dict(state)
         super().__init__(
             backbone,
-            name=f"endossl-colon-vit{letter}16"
-            + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
+            name=sized(f"endossl-colon-vit{letter}16", image_size),
             description=f"Endossl MSN ViT-{letter.upper()}/16 on private colonoscopy video.",
             image_size=image_size,
+            patch=PATCH,
         )
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
 
 
 def vits() -> EndoSSL:
@@ -285,18 +277,6 @@ def vitb_448() -> EndoSSL:
     return EndoSSL("base", image_size=448)
 
 
-def main(argv: list[str]) -> None:
-    """Convert a release checkpoint to safetensors.
-
-    Args:
-        argv: Path of the Flax checkpoint, then path of the converted weights.
-    """
-    source, target = Path(argv[0]), Path(argv[1])
-    target.parent.mkdir(parents=True, exist_ok=True)
-    save_file(convert(read_checkpoint(source)), target)
-    print(f"converted {source} to {target}")
-
-
 def vitl() -> EndoSSL:
     """Endossl colonoscopy ViT-L/16, named `endossl-colon-vitl16`.
 
@@ -316,4 +296,4 @@ def vitl_448() -> EndoSSL:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    save_converted(sys.argv[1:], lambda path: convert(read_checkpoint(path)))

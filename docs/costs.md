@@ -18,7 +18,7 @@ of a convolutional network grow exactly four times.
 | Network | Encoders | Parameters | MACs at 224 px | MACs at 448 px |
 |---|---|---|---|---|
 | ResNet-50 | `random-resnet50`, `imagenet-resnet50`, `imagenet-dino-resnet50`, `gastronet-resnet50` | 23.5 M | 4.09 G | 16.35 G |
-| ViT-B/16 | `imagenet-deit3-vitb16`, `imagenet-dino-vitb16`, `imagenet-mae-vitb16`, `imagenet-mocov3-vitb16`, `biomedclip-vitb16` | 85.8 M | 17.56 G | 78.49 G |
+| ViT-B/16 | `random-vitb16`, `imagenet-deit3-vitb16`, `imagenet-dino-vitb16`, `imagenet-mae-vitb16`, `imagenet-mocov3-vitb16`, `biomedclip-vitb16` | 85.8 M | 17.56 G | 78.49 G |
 | ViT-B/14 | `dinov2-vitb14` | 85.7 M | 23.16 G | 106.89 G |
 | Colour and texture | `colour-texture` | 0 | 0.002 G | not run |
 
@@ -34,6 +34,7 @@ all the counter sees, so their cost is a lower bound.
 | Encoder | Data | Images | Supervision | Schedule | Compute reported | Initialization |
 |---|---|---|---|---|---|---|
 | `random-resnet50` | none | 0 | none | none | none | He initialization |
+| `random-vitb16` | none | 0 | none | none | none | timm initialization |
 | `colour-texture` | none | 0 | none | none | none | no learning |
 | `imagenet-resnet50` | ImageNet-1k | 1.28 M | class labels | 600 epochs at 176 px, batch 1024 | 4 GPUs, hours not reported | random |
 | `imagenet-deit3-vitb16` | ImageNet-1k | 1.28 M | class labels | 800 epochs at 192 px, batch 2048, then 20 at 224 px, batch 512 | 8 GPUs, hours not reported | random |

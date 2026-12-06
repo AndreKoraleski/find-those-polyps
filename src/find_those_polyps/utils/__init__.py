@@ -1,1 +1,1 @@
-"""Shared utilities for hashing and perceptual image comparison."""
+"""Shared utilities for hashing, perceptual image comparison and writing tables."""

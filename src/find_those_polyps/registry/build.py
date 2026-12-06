@@ -33,7 +33,13 @@ from find_those_polyps.tasks.splits import (
     merge_duplicates,
     merge_near_duplicates,
 )
-from find_those_polyps.utils.perceptual import Picture, Signature, confirmer, signature
+from find_those_polyps.utils.perceptual import (
+    Picture,
+    Signature,
+    confirmer,
+    signature,
+    signature_cache,
+)
 
 log = get_logger(__name__)
 
@@ -174,10 +180,7 @@ def signatures(
     Returns:
         The signature of each sample, `None` where the image could not be decoded.
     """
-    cache = data_root / ".signatures" / f"{loader.files.key}.json"
-    known: dict[str, list[int]] = (
-        json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
-    )
+    cache, known = signature_cache(data_root, loader.files.key)
     key_of = dict(zip(ids, prints, strict=True))
     missing = [i for i in ids if key_of[i] not in known]
     for sample in tqdm(loader.stream(missing), total=len(missing), leave=False):

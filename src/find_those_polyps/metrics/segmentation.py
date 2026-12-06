@@ -43,8 +43,17 @@ SALIENCY = (
 """Salient object measures of binary segmentation tasks."""
 
 
-def _safe(numerator: float, denominator: float, empty: float) -> float:
-    """Quotient of the two counts, or `empty` when the denominator is zero."""
+def safe_ratio(numerator: float, denominator: float, empty: float) -> float:
+    """Quotient of two counts that falls back to a fixed value on an empty denominator.
+
+    Args:
+        numerator: Count above the fraction bar.
+        denominator: Count below the fraction bar.
+        empty: Value returned when `denominator` is zero.
+
+    Returns:
+        `numerator / denominator`, or `empty` when the denominator is zero.
+    """
     return numerator / denominator if denominator else empty
 
 
@@ -183,15 +192,15 @@ def overlap(
     fn = float(np.sum(~prediction & target))
     tn = float(prediction.size) - tp - fp - fn
     empty = 1.0 if tp + fp + fn == 0 else 0.0
-    precision = _safe(tp, tp + fp, empty)
-    recall = _safe(tp, tp + fn, 1.0)
+    precision = safe_ratio(tp, tp + fp, empty)
+    recall = safe_ratio(tp, tp + fn, 1.0)
     return {
-        "dice": _safe(2 * tp, 2 * tp + fp + fn, 1.0),
-        "iou": _safe(tp, tp + fp + fn, 1.0),
+        "dice": safe_ratio(2 * tp, 2 * tp + fp + fn, 1.0),
+        "iou": safe_ratio(tp, tp + fp + fn, 1.0),
         "precision": precision,
         "recall": recall,
-        "specificity": _safe(tn, tn + fp, 1.0),
-        "f2": _safe(5 * precision * recall, 4 * precision + recall, empty),
+        "specificity": safe_ratio(tn, tn + fp, 1.0),
+        "f2": safe_ratio(5 * precision * recall, 4 * precision + recall, empty),
     } | (boundary(prediction, target) if boundaries else {})
 
 

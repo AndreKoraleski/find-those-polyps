@@ -49,13 +49,13 @@ from find_those_polyps.evaluation.ratings import (
     MAIN,
     SETTINGS,
     Setting,
-    _higher,
-    _normal_p,
     holm,
     load_settings,
     metric_range,
+    normal_p,
 )
 from find_those_polyps.logging import get_logger
+from find_those_polyps.metrics import prefers_higher
 from find_those_polyps.tasks.schema import TaskSpec
 
 log = get_logger(__name__)
@@ -173,7 +173,7 @@ def outcomes(setting: Setting) -> NDArray[np.bool_] | None:
     values = setting.metrics[setting.primary].images
     if values is None:
         return None
-    reached = values >= SOLVED if _higher(setting.primary) else values <= SOLVED
+    reached = values >= SOLVED if prefers_higher(setting.primary) else values <= SOLVED
     return np.asarray(reached & np.isfinite(values), dtype=bool)
 
 
@@ -368,7 +368,7 @@ def gains(settings: Sequence[Setting], contrasts: Sequence[Contrast] = CONTRASTS
     rows = []
     for setting in settings:
         measured = setting.metrics[setting.primary]
-        sign = 1.0 if _higher(setting.primary) else -1.0
+        sign = 1.0 if prefers_higher(setting.primary) else -1.0
         width = metric_range(setting.primary, setting.kind, setting.n_classes)
         for contrast in contrasts:
             a, b = _position(setting, contrast.base), _position(setting, contrast.other)
@@ -388,7 +388,7 @@ def gains(settings: Sequence[Setting], contrasts: Sequence[Contrast] = CONTRASTS
                     "other": setting.models[b],
                     "gain": gain,
                     "relative_gain": gain / width,
-                    "p_value": _normal_p(gain, error),
+                    "p_value": normal_p(gain, error),
                 }
             )
     frame = pd.DataFrame(rows)
@@ -434,7 +434,7 @@ def budget_gains(
         if spec is None:
             continue
         primary = str(rows.loc[rows["task"] == task, "primary_metric"].iloc[0])
-        sign = 1.0 if _higher(primary) else -1.0
+        sign = 1.0 if prefers_higher(primary) else -1.0
         width = metric_range(primary, spec.kind, len(spec.classes))
         for contrast in contrasts:
             base, other = values.get(contrast.base), values.get(contrast.other)

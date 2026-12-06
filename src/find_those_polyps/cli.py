@@ -2,8 +2,9 @@
 
 `find-those-polyps evaluate ...` is `polyps-evaluate`, `find-those-polyps data ...` is
 `polyps-data`, `find-those-polyps split ...` is `polyps-split`, `find-those-polyps registry` is
-`polyps-registry`, `find-those-polyps results` rewrites the leaderboard outputs and
-`find-those-polyps ratings` rates the tasks and metrics from the per image records.
+`polyps-registry`, `find-those-polyps results` rewrites the leaderboard outputs,
+`find-those-polyps ratings` rates the tasks and metrics from the per image records and
+`find-those-polyps images` analyses the pretraining gains and the images from the rated settings.
 """
 
 import sys
@@ -17,6 +18,7 @@ COMMANDS = {
     "registry": ("find_those_polyps.registry.__main__", "refresh registry hashes and docs"),
     "results": ("find_those_polyps.evaluation.results", "rewrite the workbook and summary"),
     "ratings": ("find_those_polyps.evaluation.ratings", "rate tasks and metrics from records"),
+    "images": ("find_those_polyps.evaluation.images", "analyse pretraining gains and images"),
 }
 
 

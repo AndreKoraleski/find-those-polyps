@@ -129,7 +129,9 @@ _SINGLE = (
     "brier",
     "ece",
 )
-_BINARY = ("sensitivity", "specificity", "ppv", "npv", "f1")
+BINARY = ("sensitivity", "specificity", "ppv", "npv", "f1")
+"""Metrics of class 1 as the positive class, defined for binary tasks only."""
+
 _ORDINAL = (
     "quadratic_kappa",
     "linear_kappa",
@@ -181,7 +183,7 @@ def metric_names(kind: TaskKind, n_classes: int) -> tuple[str, ...]:
     if kind is TaskKind.MULTILABEL:
         return _MULTILABEL
     names = _SINGLE + tuple(f"top{k}_accuracy" for k in TOP_K if n_classes > k)
-    names += _BINARY if n_classes == 2 else ()
+    names += BINARY if n_classes == 2 else ()
     return names + (_ORDINAL if kind is TaskKind.ORDINAL else ())
 
 
@@ -195,6 +197,18 @@ def higher_is_better(name: str) -> bool:
         True for metrics to maximize and False for losses and errors to minimize.
     """
     return METRIC_INFO[name].higher_is_better
+
+
+def prefers_higher(name: str) -> bool:
+    """Whether larger values of a metric are better, assuming so for a metric of unknown name.
+
+    Args:
+        name: Name of the metric, possibly outside `METRIC_INFO`.
+
+    Returns:
+        False for the losses and errors of `METRIC_INFO` and True otherwise.
+    """
+    return METRIC_INFO[name].higher_is_better if name in METRIC_INFO else True
 
 
 def score(

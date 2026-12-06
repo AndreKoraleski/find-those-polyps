@@ -5,7 +5,8 @@ text encoder, trained on 18.6 M images of 348 K private gastroscopy and colonosc
 with their reports. The weights are the `endovlm_vitb16.pth` of
 https://huggingface.co/Scatteredrain/EndoVLM, under the DINOv3 License, whose clause 1.b.ii asks
 that published results acknowledge the use of DINO Materials. `convert` keeps the vision encoder of
-that checkpoint as plain tensors. Run it once.
+that checkpoint as plain tensors. Run it once. The factories read it from `weights/` under the data
+root, which is `data` unless `FIND_THOSE_POLYPS_DATA` names another, as in the commands below.
 
 ```bash
 uv run python encoders/endovlm.py endovlm_vitb16.pth data/weights/endovlm-vitb16.safetensors
@@ -27,13 +28,15 @@ from pathlib import Path
 
 import timm
 import torch
-from safetensors.torch import load_file, save_file
+from safetensors.torch import load_file
 from timm.layers.norm import LayerNorm
 from timm.models.eva import checkpoint_filter_fn
 
 from find_those_polyps.baselines import TokenEncoder
+from find_those_polyps.baselines.dinov2 import check_size
+from find_those_polyps.baselines.resnet import sized
 from find_those_polyps.data.paths import default_data_root
-from find_those_polyps.models.encoder import patch_grid
+from find_those_polyps.models.weights import save_converted
 
 PATCH = 16
 """Side in pixels of the patches."""
@@ -91,8 +94,7 @@ class EndoVLM(TokenEncoder):
             ValueError: If the input side is not a multiple of sixteen.
             FileNotFoundError: If the weights were not converted.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         path = Path(weights) if weights is not None else default_data_root() / "weights" / WEIGHTS
         if not path.is_file():
             raise FileNotFoundError(
@@ -112,21 +114,11 @@ class EndoVLM(TokenEncoder):
             backbone.get_buffer("rope.periods").copy_(state[PERIODS].float())
         super().__init__(
             backbone,  # type: ignore[arg-type]
-            name="endovlm-vitb16" + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
+            name=sized("endovlm-vitb16", image_size),
             description="EndoVLM DINOv3 ViT-B/16 trained with reports of private GI endoscopy.",
             image_size=image_size,
+            patch=PATCH,
         )
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens without the registers as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
 
 
 def build() -> EndoVLM:
@@ -147,17 +139,5 @@ def build_448() -> EndoVLM:
     return EndoVLM(image_size=448)
 
 
-def main(argv: list[str]) -> None:
-    """Convert the release checkpoint to safetensors.
-
-    Args:
-        argv: Path of the release checkpoint, then path of the converted weights.
-    """
-    source, target = Path(argv[0]), Path(argv[1])
-    target.parent.mkdir(parents=True, exist_ok=True)
-    save_file(convert(source), target)
-    print(f"converted {source} to {target}")
-
-
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    save_converted(sys.argv[1:], convert)
