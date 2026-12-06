@@ -4,1278 +4,2238 @@ cls/cad-sel,linear,frac:0.01,rn50 dino,0.0026
 cls/cad-sel,linear,frac:0.01,rn50 labels vs dino,-0.0149
 cls/cad-sel,linear,frac:0.01,rn50 endoscopy dino,0.0547
 cls/cad-sel,linear,frac:0.01,rn50 endoscopy vs labels,0.0696
+cls/cad-sel,linear,frac:0.01,vitb labels,0.0338
+cls/cad-sel,linear,frac:0.01,vitb dino,0.0018
+cls/cad-sel,linear,frac:0.01,vitb mae,-0.0108
+cls/cad-sel,linear,frac:0.01,vitb mocov3,0.0083
+cls/cad-sel,linear,frac:0.01,vitb biomedclip,-0.0038
 cls/cad-sel,linear,frac:0.01,vitb mae to endovit,0.0112
 cls/cad-sel,linear,frac:0.01,vitb dino to endossl,0.0584
+cls/cad-sel,linear,frac:0.01,architecture untrained,-0.013
 cls/cad-sel,linear,frac:0.01,architecture labels,0.0332
 cls/cad-sel,linear,frac:0.1,rn50 labels,0.0522
 cls/cad-sel,linear,frac:0.1,rn50 dino,0.0862
 cls/cad-sel,linear,frac:0.1,rn50 labels vs dino,-0.034
 cls/cad-sel,linear,frac:0.1,rn50 endoscopy dino,0.0959
 cls/cad-sel,linear,frac:0.1,rn50 endoscopy vs labels,0.1299
+cls/cad-sel,linear,frac:0.1,vitb labels,0.0613
+cls/cad-sel,linear,frac:0.1,vitb dino,0.053
+cls/cad-sel,linear,frac:0.1,vitb mae,-0.0218
+cls/cad-sel,linear,frac:0.1,vitb mocov3,0.0374
+cls/cad-sel,linear,frac:0.1,vitb biomedclip,0.0303
 cls/cad-sel,linear,frac:0.1,vitb mae to endovit,0.0304
 cls/cad-sel,linear,frac:0.1,vitb dino to endossl,0.0596
+cls/cad-sel,linear,frac:0.1,architecture untrained,0.0357
 cls/cad-sel,linear,frac:0.1,architecture labels,0.0448
 cls/cad-sel,linear,full,rn50 labels,0.0855
 cls/cad-sel,linear,full,rn50 dino,0.0957
 cls/cad-sel,linear,full,rn50 labels vs dino,-0.0102
 cls/cad-sel,linear,full,rn50 endoscopy dino,0.0685
 cls/cad-sel,linear,full,rn50 endoscopy vs labels,0.0787
+cls/cad-sel,linear,full,vitb labels,0.1169
+cls/cad-sel,linear,full,vitb dino,0.1265
+cls/cad-sel,linear,full,vitb mae,-0.0377
+cls/cad-sel,linear,full,vitb mocov3,0.1157
+cls/cad-sel,linear,full,vitb biomedclip,0.0983
 cls/cad-sel,linear,full,vitb mae to endovit,0.0209
 cls/cad-sel,linear,full,vitb dino to endossl,-0.0255
+cls/cad-sel,linear,full,architecture untrained,0.0154
 cls/cad-sel,linear,full,architecture labels,0.0468
 cls/cad-sel,linear,shots:1,rn50 labels,-0.0125
 cls/cad-sel,linear,shots:1,rn50 dino,-0.0054
 cls/cad-sel,linear,shots:1,rn50 labels vs dino,-0.0071
 cls/cad-sel,linear,shots:1,rn50 endoscopy dino,0.0431
 cls/cad-sel,linear,shots:1,rn50 endoscopy vs labels,0.0501
+cls/cad-sel,linear,shots:1,vitb labels,0.008
+cls/cad-sel,linear,shots:1,vitb dino,0.0034
+cls/cad-sel,linear,shots:1,vitb mae,-0.0031
+cls/cad-sel,linear,shots:1,vitb mocov3,0.0112
+cls/cad-sel,linear,shots:1,vitb biomedclip,0.0003
 cls/cad-sel,linear,shots:1,vitb mae to endovit,-0.0024
 cls/cad-sel,linear,shots:1,vitb dino to endossl,0.0107
+cls/cad-sel,linear,shots:1,architecture untrained,-0.0086
 cls/cad-sel,linear,shots:1,architecture labels,0.0119
 cls/cad-sel,linear,shots:10,rn50 labels,-0.0182
 cls/cad-sel,linear,shots:10,rn50 dino,0.0129
 cls/cad-sel,linear,shots:10,rn50 labels vs dino,-0.0311
 cls/cad-sel,linear,shots:10,rn50 endoscopy dino,0.0535
 cls/cad-sel,linear,shots:10,rn50 endoscopy vs labels,0.0846
+cls/cad-sel,linear,shots:10,vitb labels,0.0054
+cls/cad-sel,linear,shots:10,vitb dino,0.0174
+cls/cad-sel,linear,shots:10,vitb mae,-0.0137
+cls/cad-sel,linear,shots:10,vitb mocov3,0.0149
+cls/cad-sel,linear,shots:10,vitb biomedclip,0.0016
 cls/cad-sel,linear,shots:10,vitb mae to endovit,0.0129
 cls/cad-sel,linear,shots:10,vitb dino to endossl,0.0084
+cls/cad-sel,linear,shots:10,architecture untrained,-0.0032
 cls/cad-sel,linear,shots:10,architecture labels,0.0204
 cls/cad-sel,linear,shots:5,rn50 labels,0.0024
 cls/cad-sel,linear,shots:5,rn50 dino,0.0162
 cls/cad-sel,linear,shots:5,rn50 labels vs dino,-0.0138
 cls/cad-sel,linear,shots:5,rn50 endoscopy dino,0.0706
 cls/cad-sel,linear,shots:5,rn50 endoscopy vs labels,0.0844
+cls/cad-sel,linear,shots:5,vitb labels,0.0083
+cls/cad-sel,linear,shots:5,vitb dino,0.008
+cls/cad-sel,linear,shots:5,vitb mae,-0.016
+cls/cad-sel,linear,shots:5,vitb mocov3,0.0007
+cls/cad-sel,linear,shots:5,vitb biomedclip,0.0021
 cls/cad-sel,linear,shots:5,vitb mae to endovit,0.0214
 cls/cad-sel,linear,shots:5,vitb dino to endossl,0.0179
+cls/cad-sel,linear,shots:5,architecture untrained,0.0213
 cls/cad-sel,linear,shots:5,architecture labels,0.0271
 cls/gastrohun,linear,frac:0.01,rn50 labels,-0.0207
 cls/gastrohun,linear,frac:0.01,rn50 dino,0.0306
 cls/gastrohun,linear,frac:0.01,rn50 labels vs dino,-0.0512
 cls/gastrohun,linear,frac:0.01,rn50 endoscopy dino,0.0899
 cls/gastrohun,linear,frac:0.01,rn50 endoscopy vs labels,0.1411
+cls/gastrohun,linear,frac:0.01,vitb labels,0.0252
+cls/gastrohun,linear,frac:0.01,vitb dino,0.0667
+cls/gastrohun,linear,frac:0.01,vitb mae,0.0914
+cls/gastrohun,linear,frac:0.01,vitb mocov3,0.0567
+cls/gastrohun,linear,frac:0.01,vitb biomedclip,0.0552
 cls/gastrohun,linear,frac:0.01,vitb mae to endovit,-0.0235
 cls/gastrohun,linear,frac:0.01,vitb dino to endossl,0.0051
+cls/gastrohun,linear,frac:0.01,architecture untrained,-0.029
 cls/gastrohun,linear,frac:0.01,architecture labels,0.0168
 cls/gastrohun,linear,frac:0.1,rn50 labels,-0.0093
 cls/gastrohun,linear,frac:0.1,rn50 dino,0.0734
 cls/gastrohun,linear,frac:0.1,rn50 labels vs dino,-0.0827
 cls/gastrohun,linear,frac:0.1,rn50 endoscopy dino,0.0666
 cls/gastrohun,linear,frac:0.1,rn50 endoscopy vs labels,0.1493
+cls/gastrohun,linear,frac:0.1,vitb labels,0.0658
+cls/gastrohun,linear,frac:0.1,vitb dino,0.1205
+cls/gastrohun,linear,frac:0.1,vitb mae,0.1253
+cls/gastrohun,linear,frac:0.1,vitb mocov3,0.1221
+cls/gastrohun,linear,frac:0.1,vitb biomedclip,0.0919
 cls/gastrohun,linear,frac:0.1,vitb mae to endovit,-0.0023
 cls/gastrohun,linear,frac:0.1,vitb dino to endossl,-0.0159
+cls/gastrohun,linear,frac:0.1,architecture untrained,-0.044
 cls/gastrohun,linear,frac:0.1,architecture labels,0.0312
 cls/gastrohun,linear,full,rn50 labels,0.011
 cls/gastrohun,linear,full,rn50 dino,0.079
 cls/gastrohun,linear,full,rn50 labels vs dino,-0.068
 cls/gastrohun,linear,full,rn50 endoscopy dino,0.0388
 cls/gastrohun,linear,full,rn50 endoscopy vs labels,0.1068
+cls/gastrohun,linear,full,vitb labels,0.0794
+cls/gastrohun,linear,full,vitb dino,0.1219
+cls/gastrohun,linear,full,vitb mae,0.126
+cls/gastrohun,linear,full,vitb mocov3,0.121
+cls/gastrohun,linear,full,vitb biomedclip,0.1137
 cls/gastrohun,linear,full,vitb mae to endovit,-0.0087
 cls/gastrohun,linear,full,vitb dino to endossl,-0.0256
+cls/gastrohun,linear,full,architecture untrained,-0.0415
 cls/gastrohun,linear,full,architecture labels,0.0269
 cls/gastrohun,linear,shots:1,rn50 labels,-0.0083
 cls/gastrohun,linear,shots:1,rn50 dino,0.032
 cls/gastrohun,linear,shots:1,rn50 labels vs dino,-0.0403
 cls/gastrohun,linear,shots:1,rn50 endoscopy dino,0.0698
 cls/gastrohun,linear,shots:1,rn50 endoscopy vs labels,0.11
+cls/gastrohun,linear,shots:1,vitb labels,0.0265
+cls/gastrohun,linear,shots:1,vitb dino,0.0616
+cls/gastrohun,linear,shots:1,vitb mae,0.0666
+cls/gastrohun,linear,shots:1,vitb mocov3,0.0563
+cls/gastrohun,linear,shots:1,vitb biomedclip,0.0361
 cls/gastrohun,linear,shots:1,vitb mae to endovit,-0.0354
 cls/gastrohun,linear,shots:1,vitb dino to endossl,-0.0016
+cls/gastrohun,linear,shots:1,architecture untrained,-0.0107
 cls/gastrohun,linear,shots:1,architecture labels,0.0241
 cls/gastrohun,linear,shots:10,rn50 labels,-0.0256
 cls/gastrohun,linear,shots:10,rn50 dino,0.0539
 cls/gastrohun,linear,shots:10,rn50 labels vs dino,-0.0796
 cls/gastrohun,linear,shots:10,rn50 endoscopy dino,0.0869
 cls/gastrohun,linear,shots:10,rn50 endoscopy vs labels,0.1664
+cls/gastrohun,linear,shots:10,vitb labels,0.0597
+cls/gastrohun,linear,shots:10,vitb dino,0.118
+cls/gastrohun,linear,shots:10,vitb mae,0.1324
+cls/gastrohun,linear,shots:10,vitb mocov3,0.1134
+cls/gastrohun,linear,shots:10,vitb biomedclip,0.0954
 cls/gastrohun,linear,shots:10,vitb mae to endovit,-0.017
 cls/gastrohun,linear,shots:10,vitb dino to endossl,-0.002
+cls/gastrohun,linear,shots:10,architecture untrained,-0.0539
 cls/gastrohun,linear,shots:10,architecture labels,0.0314
 cls/gastrohun,linear,shots:5,rn50 labels,-0.0251
 cls/gastrohun,linear,shots:5,rn50 dino,0.0469
 cls/gastrohun,linear,shots:5,rn50 labels vs dino,-0.072
 cls/gastrohun,linear,shots:5,rn50 endoscopy dino,0.089
 cls/gastrohun,linear,shots:5,rn50 endoscopy vs labels,0.161
+cls/gastrohun,linear,shots:5,vitb labels,0.0464
+cls/gastrohun,linear,shots:5,vitb dino,0.1108
+cls/gastrohun,linear,shots:5,vitb mae,0.113
+cls/gastrohun,linear,shots:5,vitb mocov3,0.1016
+cls/gastrohun,linear,shots:5,vitb biomedclip,0.0825
 cls/gastrohun,linear,shots:5,vitb mae to endovit,-0.0228
 cls/gastrohun,linear,shots:5,vitb dino to endossl,-0.0096
+cls/gastrohun,linear,shots:5,architecture untrained,-0.0467
 cls/gastrohun,linear,shots:5,architecture labels,0.0248
 cls/gastrovision,linear,frac:0.01,rn50 labels,0.0825
 cls/gastrovision,linear,frac:0.01,rn50 dino,0.1058
 cls/gastrovision,linear,frac:0.01,rn50 labels vs dino,-0.0233
 cls/gastrovision,linear,frac:0.01,rn50 endoscopy dino,0.1025
 cls/gastrovision,linear,frac:0.01,rn50 endoscopy vs labels,0.1258
+cls/gastrovision,linear,frac:0.01,vitb labels,0.0911
+cls/gastrovision,linear,frac:0.01,vitb dino,0.1175
+cls/gastrovision,linear,frac:0.01,vitb mae,0.0964
+cls/gastrovision,linear,frac:0.01,vitb mocov3,0.1052
+cls/gastrovision,linear,frac:0.01,vitb biomedclip,0.1353
 cls/gastrovision,linear,frac:0.01,vitb mae to endovit,-0.0704
 cls/gastrovision,linear,frac:0.01,vitb dino to endossl,-0.0139
+cls/gastrovision,linear,frac:0.01,architecture untrained,0.0205
 cls/gastrovision,linear,frac:0.01,architecture labels,0.0291
 cls/gastrovision,linear,frac:0.1,rn50 labels,0.1047
 cls/gastrovision,linear,frac:0.1,rn50 dino,0.1391
 cls/gastrovision,linear,frac:0.1,rn50 labels vs dino,-0.0344
 cls/gastrovision,linear,frac:0.1,rn50 endoscopy dino,0.0592
 cls/gastrovision,linear,frac:0.1,rn50 endoscopy vs labels,0.0936
+cls/gastrovision,linear,frac:0.1,vitb labels,0.1272
+cls/gastrovision,linear,frac:0.1,vitb dino,0.1525
+cls/gastrovision,linear,frac:0.1,vitb mae,0.1257
+cls/gastrovision,linear,frac:0.1,vitb mocov3,0.1374
+cls/gastrovision,linear,frac:0.1,vitb biomedclip,0.1442
 cls/gastrovision,linear,frac:0.1,vitb mae to endovit,-0.029
 cls/gastrovision,linear,frac:0.1,vitb dino to endossl,-0.0176
+cls/gastrovision,linear,frac:0.1,architecture untrained,0.0059
 cls/gastrovision,linear,frac:0.1,architecture labels,0.0284
 cls/gastrovision,linear,full,rn50 labels,0.0917
 cls/gastrovision,linear,full,rn50 dino,0.1313
 cls/gastrovision,linear,full,rn50 labels vs dino,-0.0396
 cls/gastrovision,linear,full,rn50 endoscopy dino,0.0368
 cls/gastrovision,linear,full,rn50 endoscopy vs labels,0.0763
+cls/gastrovision,linear,full,vitb labels,0.1222
+cls/gastrovision,linear,full,vitb dino,0.1347
+cls/gastrovision,linear,full,vitb mae,0.1179
+cls/gastrovision,linear,full,vitb mocov3,0.1319
+cls/gastrovision,linear,full,vitb biomedclip,0.1265
 cls/gastrovision,linear,full,vitb mae to endovit,-0.0237
 cls/gastrovision,linear,full,vitb dino to endossl,-0.0053
+cls/gastrovision,linear,full,architecture untrained,0.0033
 cls/gastrovision,linear,full,architecture labels,0.0338
 cls/gastrovision,linear,shots:1,rn50 labels,0.0236
 cls/gastrovision,linear,shots:1,rn50 dino,0.0531
 cls/gastrovision,linear,shots:1,rn50 labels vs dino,-0.0295
 cls/gastrovision,linear,shots:1,rn50 endoscopy dino,0.0753
 cls/gastrovision,linear,shots:1,rn50 endoscopy vs labels,0.1048
+cls/gastrovision,linear,shots:1,vitb labels,0.0451
+cls/gastrovision,linear,shots:1,vitb dino,0.0697
+cls/gastrovision,linear,shots:1,vitb mae,0.0512
+cls/gastrovision,linear,shots:1,vitb mocov3,0.0492
+cls/gastrovision,linear,shots:1,vitb biomedclip,0.0823
 cls/gastrovision,linear,shots:1,vitb mae to endovit,-0.038
 cls/gastrovision,linear,shots:1,vitb dino to endossl,-0.0056
+cls/gastrovision,linear,shots:1,architecture untrained,0.0041
 cls/gastrovision,linear,shots:1,architecture labels,0.0256
 cls/gastrovision,linear,shots:10,rn50 labels,0.0974
 cls/gastrovision,linear,shots:10,rn50 dino,0.1312
 cls/gastrovision,linear,shots:10,rn50 labels vs dino,-0.0338
 cls/gastrovision,linear,shots:10,rn50 endoscopy dino,0.0889
 cls/gastrovision,linear,shots:10,rn50 endoscopy vs labels,0.1227
+cls/gastrovision,linear,shots:10,vitb labels,0.1175
+cls/gastrovision,linear,shots:10,vitb dino,0.1463
+cls/gastrovision,linear,shots:10,vitb mae,0.1063
+cls/gastrovision,linear,shots:10,vitb mocov3,0.1378
+cls/gastrovision,linear,shots:10,vitb biomedclip,0.1488
 cls/gastrovision,linear,shots:10,vitb mae to endovit,-0.027
 cls/gastrovision,linear,shots:10,vitb dino to endossl,-0.0182
+cls/gastrovision,linear,shots:10,architecture untrained,0.0044
 cls/gastrovision,linear,shots:10,architecture labels,0.0245
 cls/gastrovision,linear,shots:5,rn50 labels,0.072
 cls/gastrovision,linear,shots:5,rn50 dino,0.1076
 cls/gastrovision,linear,shots:5,rn50 labels vs dino,-0.0356
 cls/gastrovision,linear,shots:5,rn50 endoscopy dino,0.0895
 cls/gastrovision,linear,shots:5,rn50 endoscopy vs labels,0.125
+cls/gastrovision,linear,shots:5,vitb labels,0.0918
+cls/gastrovision,linear,shots:5,vitb dino,0.1279
+cls/gastrovision,linear,shots:5,vitb mae,0.0859
+cls/gastrovision,linear,shots:5,vitb mocov3,0.1002
+cls/gastrovision,linear,shots:5,vitb biomedclip,0.1226
 cls/gastrovision,linear,shots:5,vitb mae to endovit,-0.0278
 cls/gastrovision,linear,shots:5,vitb dino to endossl,-0.0186
+cls/gastrovision,linear,shots:5,architecture untrained,0.0007
 cls/gastrovision,linear,shots:5,architecture labels,0.0205
 cls/hyperkvasir,linear,frac:0.01,rn50 labels,0.0553
 cls/hyperkvasir,linear,frac:0.01,rn50 dino,0.1175
 cls/hyperkvasir,linear,frac:0.01,rn50 labels vs dino,-0.0622
 cls/hyperkvasir,linear,frac:0.01,rn50 endoscopy dino,0.0407
 cls/hyperkvasir,linear,frac:0.01,rn50 endoscopy vs labels,0.1029
+cls/hyperkvasir,linear,frac:0.01,vitb labels,0.1093
+cls/hyperkvasir,linear,frac:0.01,vitb dino,0.1354
+cls/hyperkvasir,linear,frac:0.01,vitb mae,0.123
+cls/hyperkvasir,linear,frac:0.01,vitb mocov3,0.119
+cls/hyperkvasir,linear,frac:0.01,vitb biomedclip,0.1442
 cls/hyperkvasir,linear,frac:0.01,vitb mae to endovit,-0.0226
 cls/hyperkvasir,linear,frac:0.01,vitb dino to endossl,-0.001
+cls/hyperkvasir,linear,frac:0.01,architecture untrained,-0.0091
 cls/hyperkvasir,linear,frac:0.01,architecture labels,0.0448
 cls/hyperkvasir,linear,frac:0.1,rn50 labels,0.0971
 cls/hyperkvasir,linear,frac:0.1,rn50 dino,0.1153
 cls/hyperkvasir,linear,frac:0.1,rn50 labels vs dino,-0.0182
 cls/hyperkvasir,linear,frac:0.1,rn50 endoscopy dino,0.0228
 cls/hyperkvasir,linear,frac:0.1,rn50 endoscopy vs labels,0.041
+cls/hyperkvasir,linear,frac:0.1,vitb labels,0.0903
+cls/hyperkvasir,linear,frac:0.1,vitb dino,0.1055
+cls/hyperkvasir,linear,frac:0.1,vitb mae,0.0816
+cls/hyperkvasir,linear,frac:0.1,vitb mocov3,0.0992
+cls/hyperkvasir,linear,frac:0.1,vitb biomedclip,0.0898
 cls/hyperkvasir,linear,frac:0.1,vitb mae to endovit,-0.0057
 cls/hyperkvasir,linear,frac:0.1,vitb dino to endossl,-0.0045
+cls/hyperkvasir,linear,frac:0.1,architecture untrained,0.0166
 cls/hyperkvasir,linear,frac:0.1,architecture labels,0.0098
 cls/hyperkvasir,linear,full,rn50 labels,0.0561
 cls/hyperkvasir,linear,full,rn50 dino,0.073
 cls/hyperkvasir,linear,full,rn50 labels vs dino,-0.0168
 cls/hyperkvasir,linear,full,rn50 endoscopy dino,0.0119
 cls/hyperkvasir,linear,full,rn50 endoscopy vs labels,0.0287
+cls/hyperkvasir,linear,full,vitb labels,0.0614
+cls/hyperkvasir,linear,full,vitb dino,0.0675
+cls/hyperkvasir,linear,full,vitb mae,0.0589
+cls/hyperkvasir,linear,full,vitb mocov3,0.0658
+cls/hyperkvasir,linear,full,vitb biomedclip,0.055
 cls/hyperkvasir,linear,full,vitb mae to endovit,-0.0048
 cls/hyperkvasir,linear,full,vitb dino to endossl,-0.0009
+cls/hyperkvasir,linear,full,architecture untrained,0.0071
 cls/hyperkvasir,linear,full,architecture labels,0.0124
 cls/hyperkvasir,linear,shots:1,rn50 labels,0.005
 cls/hyperkvasir,linear,shots:1,rn50 dino,0.0874
 cls/hyperkvasir,linear,shots:1,rn50 labels vs dino,-0.0825
 cls/hyperkvasir,linear,shots:1,rn50 endoscopy dino,0.0504
 cls/hyperkvasir,linear,shots:1,rn50 endoscopy vs labels,0.1329
+cls/hyperkvasir,linear,shots:1,vitb labels,0.067
+cls/hyperkvasir,linear,shots:1,vitb dino,0.0995
+cls/hyperkvasir,linear,shots:1,vitb mae,0.0755
+cls/hyperkvasir,linear,shots:1,vitb mocov3,0.0768
+cls/hyperkvasir,linear,shots:1,vitb biomedclip,0.1038
 cls/hyperkvasir,linear,shots:1,vitb mae to endovit,-0.0082
 cls/hyperkvasir,linear,shots:1,vitb dino to endossl,0.0006
+cls/hyperkvasir,linear,shots:1,architecture untrained,0.0015
 cls/hyperkvasir,linear,shots:1,architecture labels,0.0635
 cls/hyperkvasir,linear,shots:10,rn50 labels,0.1012
 cls/hyperkvasir,linear,shots:10,rn50 dino,0.1338
 cls/hyperkvasir,linear,shots:10,rn50 labels vs dino,-0.0326
 cls/hyperkvasir,linear,shots:10,rn50 endoscopy dino,0.0389
 cls/hyperkvasir,linear,shots:10,rn50 endoscopy vs labels,0.0715
+cls/hyperkvasir,linear,shots:10,vitb labels,0.1115
+cls/hyperkvasir,linear,shots:10,vitb dino,0.1326
+cls/hyperkvasir,linear,shots:10,vitb mae,0.0993
+cls/hyperkvasir,linear,shots:10,vitb mocov3,0.1268
+cls/hyperkvasir,linear,shots:10,vitb biomedclip,0.1205
 cls/hyperkvasir,linear,shots:10,vitb mae to endovit,-0.0069
 cls/hyperkvasir,linear,shots:10,vitb dino to endossl,-0.0079
+cls/hyperkvasir,linear,shots:10,architecture untrained,0.0135
 cls/hyperkvasir,linear,shots:10,architecture labels,0.0237
 cls/hyperkvasir,linear,shots:5,rn50 labels,0.0976
 cls/hyperkvasir,linear,shots:5,rn50 dino,0.1391
 cls/hyperkvasir,linear,shots:5,rn50 labels vs dino,-0.0415
 cls/hyperkvasir,linear,shots:5,rn50 endoscopy dino,0.0445
 cls/hyperkvasir,linear,shots:5,rn50 endoscopy vs labels,0.086
+cls/hyperkvasir,linear,shots:5,vitb labels,0.1157
+cls/hyperkvasir,linear,shots:5,vitb dino,0.1471
+cls/hyperkvasir,linear,shots:5,vitb mae,0.1197
+cls/hyperkvasir,linear,shots:5,vitb mocov3,0.139
+cls/hyperkvasir,linear,shots:5,vitb biomedclip,0.1402
 cls/hyperkvasir,linear,shots:5,vitb mae to endovit,-0.0162
 cls/hyperkvasir,linear,shots:5,vitb dino to endossl,-0.0077
+cls/hyperkvasir,linear,shots:5,architecture untrained,0.0073
 cls/hyperkvasir,linear,shots:5,architecture labels,0.0254
 cls/hyperkvasir-bbps,linear,frac:0.01,rn50 labels,0.249
 cls/hyperkvasir-bbps,linear,frac:0.01,rn50 dino,0.3346
 cls/hyperkvasir-bbps,linear,frac:0.01,rn50 labels vs dino,-0.0856
 cls/hyperkvasir-bbps,linear,frac:0.01,rn50 endoscopy dino,0.0212
 cls/hyperkvasir-bbps,linear,frac:0.01,rn50 endoscopy vs labels,0.1067
+cls/hyperkvasir-bbps,linear,frac:0.01,vitb labels,0.1608
+cls/hyperkvasir-bbps,linear,frac:0.01,vitb dino,0.1707
+cls/hyperkvasir-bbps,linear,frac:0.01,vitb mae,0.1046
+cls/hyperkvasir-bbps,linear,frac:0.01,vitb mocov3,0.1544
+cls/hyperkvasir-bbps,linear,frac:0.01,vitb biomedclip,0.1718
 cls/hyperkvasir-bbps,linear,frac:0.01,vitb mae to endovit,-0.0257
 cls/hyperkvasir-bbps,linear,frac:0.01,vitb dino to endossl,0.011
+cls/hyperkvasir-bbps,linear,frac:0.01,architecture untrained,0.1881
 cls/hyperkvasir-bbps,linear,frac:0.01,architecture labels,0.0999
 cls/hyperkvasir-bbps,linear,frac:0.1,rn50 labels,0.1087
 cls/hyperkvasir-bbps,linear,frac:0.1,rn50 dino,0.125
 cls/hyperkvasir-bbps,linear,frac:0.1,rn50 labels vs dino,-0.0163
 cls/hyperkvasir-bbps,linear,frac:0.1,rn50 endoscopy dino,0.0106
 cls/hyperkvasir-bbps,linear,frac:0.1,rn50 endoscopy vs labels,0.0269
+cls/hyperkvasir-bbps,linear,frac:0.1,vitb labels,0.0862
+cls/hyperkvasir-bbps,linear,frac:0.1,vitb dino,0.0892
+cls/hyperkvasir-bbps,linear,frac:0.1,vitb mae,0.0577
+cls/hyperkvasir-bbps,linear,frac:0.1,vitb mocov3,0.0915
+cls/hyperkvasir-bbps,linear,frac:0.1,vitb biomedclip,0.08
 cls/hyperkvasir-bbps,linear,frac:0.1,vitb mae to endovit,-0.0202
 cls/hyperkvasir-bbps,linear,frac:0.1,vitb dino to endossl,-0.0123
+cls/hyperkvasir-bbps,linear,frac:0.1,architecture untrained,0.0421
 cls/hyperkvasir-bbps,linear,frac:0.1,architecture labels,0.0196
 cls/hyperkvasir-bbps,linear,full,rn50 labels,0.0099
 cls/hyperkvasir-bbps,linear,full,rn50 dino,0.0095
 cls/hyperkvasir-bbps,linear,full,rn50 labels vs dino,0.0005
 cls/hyperkvasir-bbps,linear,full,rn50 endoscopy dino,0.0008
 cls/hyperkvasir-bbps,linear,full,rn50 endoscopy vs labels,0.0004
+cls/hyperkvasir-bbps,linear,full,vitb labels,0.0081
+cls/hyperkvasir-bbps,linear,full,vitb dino,0.0071
+cls/hyperkvasir-bbps,linear,full,vitb mae,0.007
+cls/hyperkvasir-bbps,linear,full,vitb mocov3,0.008
+cls/hyperkvasir-bbps,linear,full,vitb biomedclip,0.0084
 cls/hyperkvasir-bbps,linear,full,vitb mae to endovit,-0.0044
 cls/hyperkvasir-bbps,linear,full,vitb dino to endossl,0.0011
+cls/hyperkvasir-bbps,linear,full,architecture untrained,0.0018
 cls/hyperkvasir-bbps,linear,full,architecture labels,-0.0
 cls/hyperkvasir-bbps,linear,shots:1,rn50 labels,0.1884
 cls/hyperkvasir-bbps,linear,shots:1,rn50 dino,0.0793
 cls/hyperkvasir-bbps,linear,shots:1,rn50 labels vs dino,0.1091
 cls/hyperkvasir-bbps,linear,shots:1,rn50 endoscopy dino,0.0523
 cls/hyperkvasir-bbps,linear,shots:1,rn50 endoscopy vs labels,-0.0568
+cls/hyperkvasir-bbps,linear,shots:1,vitb labels,-0.033
+cls/hyperkvasir-bbps,linear,shots:1,vitb dino,-0.2578
+cls/hyperkvasir-bbps,linear,shots:1,vitb mae,-0.0515
+cls/hyperkvasir-bbps,linear,shots:1,vitb mocov3,-0.1248
+cls/hyperkvasir-bbps,linear,shots:1,vitb biomedclip,0.1225
 cls/hyperkvasir-bbps,linear,shots:1,vitb mae to endovit,-0.1045
 cls/hyperkvasir-bbps,linear,shots:1,vitb dino to endossl,0.1821
+cls/hyperkvasir-bbps,linear,shots:1,architecture untrained,0.1316
 cls/hyperkvasir-bbps,linear,shots:1,architecture labels,-0.0897
 cls/hyperkvasir-bbps,linear,shots:10,rn50 labels,0.2062
 cls/hyperkvasir-bbps,linear,shots:10,rn50 dino,0.227
 cls/hyperkvasir-bbps,linear,shots:10,rn50 labels vs dino,-0.0208
 cls/hyperkvasir-bbps,linear,shots:10,rn50 endoscopy dino,0.0094
 cls/hyperkvasir-bbps,linear,shots:10,rn50 endoscopy vs labels,0.0302
+cls/hyperkvasir-bbps,linear,shots:10,vitb labels,0.1359
+cls/hyperkvasir-bbps,linear,shots:10,vitb dino,0.1372
+cls/hyperkvasir-bbps,linear,shots:10,vitb mae,0.0973
+cls/hyperkvasir-bbps,linear,shots:10,vitb mocov3,0.136
+cls/hyperkvasir-bbps,linear,shots:10,vitb biomedclip,0.1294
 cls/hyperkvasir-bbps,linear,shots:10,vitb mae to endovit,-0.025
 cls/hyperkvasir-bbps,linear,shots:10,vitb dino to endossl,-0.0071
+cls/hyperkvasir-bbps,linear,shots:10,architecture untrained,0.0994
 cls/hyperkvasir-bbps,linear,shots:10,architecture labels,0.0291
 cls/hyperkvasir-bbps,linear,shots:5,rn50 labels,0.2252
 cls/hyperkvasir-bbps,linear,shots:5,rn50 dino,0.2997
 cls/hyperkvasir-bbps,linear,shots:5,rn50 labels vs dino,-0.0744
 cls/hyperkvasir-bbps,linear,shots:5,rn50 endoscopy dino,0.0123
 cls/hyperkvasir-bbps,linear,shots:5,rn50 endoscopy vs labels,0.0868
+cls/hyperkvasir-bbps,linear,shots:5,vitb labels,0.1461
+cls/hyperkvasir-bbps,linear,shots:5,vitb dino,0.1577
+cls/hyperkvasir-bbps,linear,shots:5,vitb mae,0.0994
+cls/hyperkvasir-bbps,linear,shots:5,vitb mocov3,0.1468
+cls/hyperkvasir-bbps,linear,shots:5,vitb biomedclip,0.1584
 cls/hyperkvasir-bbps,linear,shots:5,vitb mae to endovit,-0.0257
 cls/hyperkvasir-bbps,linear,shots:5,vitb dino to endossl,-0.0009
+cls/hyperkvasir-bbps,linear,shots:5,architecture untrained,0.1634
 cls/hyperkvasir-bbps,linear,shots:5,architecture labels,0.0843
 cls/hyperkvasir-esophagitis,linear,frac:0.01,rn50 labels,0.0082
 cls/hyperkvasir-esophagitis,linear,frac:0.01,rn50 dino,0.0116
 cls/hyperkvasir-esophagitis,linear,frac:0.01,rn50 labels vs dino,-0.0035
 cls/hyperkvasir-esophagitis,linear,frac:0.01,rn50 endoscopy dino,0.0497
 cls/hyperkvasir-esophagitis,linear,frac:0.01,rn50 endoscopy vs labels,0.0531
+cls/hyperkvasir-esophagitis,linear,frac:0.01,vitb labels,0.0607
+cls/hyperkvasir-esophagitis,linear,frac:0.01,vitb dino,0.04
+cls/hyperkvasir-esophagitis,linear,frac:0.01,vitb mae,-0.0105
+cls/hyperkvasir-esophagitis,linear,frac:0.01,vitb mocov3,0.0295
+cls/hyperkvasir-esophagitis,linear,frac:0.01,vitb biomedclip,0.123
 cls/hyperkvasir-esophagitis,linear,frac:0.01,vitb mae to endovit,0.0256
 cls/hyperkvasir-esophagitis,linear,frac:0.01,vitb dino to endossl,-0.0001
+cls/hyperkvasir-esophagitis,linear,frac:0.01,architecture untrained,0.0676
 cls/hyperkvasir-esophagitis,linear,frac:0.01,architecture labels,0.1201
 cls/hyperkvasir-esophagitis,linear,frac:0.1,rn50 labels,0.1026
 cls/hyperkvasir-esophagitis,linear,frac:0.1,rn50 dino,0.165
 cls/hyperkvasir-esophagitis,linear,frac:0.1,rn50 labels vs dino,-0.0624
 cls/hyperkvasir-esophagitis,linear,frac:0.1,rn50 endoscopy dino,0.1016
 cls/hyperkvasir-esophagitis,linear,frac:0.1,rn50 endoscopy vs labels,0.164
+cls/hyperkvasir-esophagitis,linear,frac:0.1,vitb labels,0.1367
+cls/hyperkvasir-esophagitis,linear,frac:0.1,vitb dino,0.1799
+cls/hyperkvasir-esophagitis,linear,frac:0.1,vitb mae,0.0766
+cls/hyperkvasir-esophagitis,linear,frac:0.1,vitb mocov3,0.1577
+cls/hyperkvasir-esophagitis,linear,frac:0.1,vitb biomedclip,0.1831
 cls/hyperkvasir-esophagitis,linear,frac:0.1,vitb mae to endovit,-0.0007
 cls/hyperkvasir-esophagitis,linear,frac:0.1,vitb dino to endossl,-0.0379
+cls/hyperkvasir-esophagitis,linear,frac:0.1,architecture untrained,0.0448
 cls/hyperkvasir-esophagitis,linear,frac:0.1,architecture labels,0.079
 cls/hyperkvasir-esophagitis,linear,full,rn50 labels,0.0868
 cls/hyperkvasir-esophagitis,linear,full,rn50 dino,0.0851
 cls/hyperkvasir-esophagitis,linear,full,rn50 labels vs dino,0.0017
 cls/hyperkvasir-esophagitis,linear,full,rn50 endoscopy dino,0.0648
 cls/hyperkvasir-esophagitis,linear,full,rn50 endoscopy vs labels,0.0631
+cls/hyperkvasir-esophagitis,linear,full,vitb labels,0.112
+cls/hyperkvasir-esophagitis,linear,full,vitb dino,0.1464
+cls/hyperkvasir-esophagitis,linear,full,vitb mae,0.0959
+cls/hyperkvasir-esophagitis,linear,full,vitb mocov3,0.1384
+cls/hyperkvasir-esophagitis,linear,full,vitb biomedclip,0.1486
 cls/hyperkvasir-esophagitis,linear,full,vitb mae to endovit,0.023
 cls/hyperkvasir-esophagitis,linear,full,vitb dino to endossl,-0.0063
+cls/hyperkvasir-esophagitis,linear,full,architecture untrained,-0.0181
 cls/hyperkvasir-esophagitis,linear,full,architecture labels,0.007
 cls/hyperkvasir-esophagitis,linear,shots:1,rn50 labels,0.0548
 cls/hyperkvasir-esophagitis,linear,shots:1,rn50 dino,0.0331
 cls/hyperkvasir-esophagitis,linear,shots:1,rn50 labels vs dino,0.0217
 cls/hyperkvasir-esophagitis,linear,shots:1,rn50 endoscopy dino,-0.0844
 cls/hyperkvasir-esophagitis,linear,shots:1,rn50 endoscopy vs labels,-0.1062
+cls/hyperkvasir-esophagitis,linear,shots:1,vitb labels,-0.0886
+cls/hyperkvasir-esophagitis,linear,shots:1,vitb dino,0.0628
+cls/hyperkvasir-esophagitis,linear,shots:1,vitb mae,-0.0625
+cls/hyperkvasir-esophagitis,linear,shots:1,vitb mocov3,-0.1056
+cls/hyperkvasir-esophagitis,linear,shots:1,vitb biomedclip,-0.0002
 cls/hyperkvasir-esophagitis,linear,shots:1,vitb mae to endovit,-0.0317
 cls/hyperkvasir-esophagitis,linear,shots:1,vitb dino to endossl,-0.0564
+cls/hyperkvasir-esophagitis,linear,shots:1,architecture untrained,0.0768
 cls/hyperkvasir-esophagitis,linear,shots:1,architecture labels,-0.0666
 cls/hyperkvasir-esophagitis,linear,shots:10,rn50 labels,0.0573
 cls/hyperkvasir-esophagitis,linear,shots:10,rn50 dino,0.1286
 cls/hyperkvasir-esophagitis,linear,shots:10,rn50 labels vs dino,-0.0713
 cls/hyperkvasir-esophagitis,linear,shots:10,rn50 endoscopy dino,0.1266
 cls/hyperkvasir-esophagitis,linear,shots:10,rn50 endoscopy vs labels,0.1979
+cls/hyperkvasir-esophagitis,linear,shots:10,vitb labels,0.1534
+cls/hyperkvasir-esophagitis,linear,shots:10,vitb dino,0.1856
+cls/hyperkvasir-esophagitis,linear,shots:10,vitb mae,0.0777
+cls/hyperkvasir-esophagitis,linear,shots:10,vitb mocov3,0.1587
+cls/hyperkvasir-esophagitis,linear,shots:10,vitb biomedclip,0.1854
 cls/hyperkvasir-esophagitis,linear,shots:10,vitb mae to endovit,-0.0153
 cls/hyperkvasir-esophagitis,linear,shots:10,vitb dino to endossl,-0.0416
+cls/hyperkvasir-esophagitis,linear,shots:10,architecture untrained,0.0111
 cls/hyperkvasir-esophagitis,linear,shots:10,architecture labels,0.1072
 cls/hyperkvasir-esophagitis,linear,shots:5,rn50 labels,0.1194
 cls/hyperkvasir-esophagitis,linear,shots:5,rn50 dino,0.1462
 cls/hyperkvasir-esophagitis,linear,shots:5,rn50 labels vs dino,-0.0268
 cls/hyperkvasir-esophagitis,linear,shots:5,rn50 endoscopy dino,0.1592
 cls/hyperkvasir-esophagitis,linear,shots:5,rn50 endoscopy vs labels,0.186
+cls/hyperkvasir-esophagitis,linear,shots:5,vitb labels,0.1286
+cls/hyperkvasir-esophagitis,linear,shots:5,vitb dino,0.1923
+cls/hyperkvasir-esophagitis,linear,shots:5,vitb mae,0.0515
+cls/hyperkvasir-esophagitis,linear,shots:5,vitb mocov3,0.1642
+cls/hyperkvasir-esophagitis,linear,shots:5,vitb biomedclip,0.2302
 cls/hyperkvasir-esophagitis,linear,shots:5,vitb mae to endovit,-0.0121
 cls/hyperkvasir-esophagitis,linear,shots:5,vitb dino to endossl,-0.026
+cls/hyperkvasir-esophagitis,linear,shots:5,architecture untrained,0.0486
 cls/hyperkvasir-esophagitis,linear,shots:5,architecture labels,0.0578
 cls/hyperkvasir-landmarks,linear,frac:0.01,rn50 labels,0.0248
 cls/hyperkvasir-landmarks,linear,frac:0.01,rn50 dino,0.1518
 cls/hyperkvasir-landmarks,linear,frac:0.01,rn50 labels vs dino,-0.127
 cls/hyperkvasir-landmarks,linear,frac:0.01,rn50 endoscopy dino,0.0527
 cls/hyperkvasir-landmarks,linear,frac:0.01,rn50 endoscopy vs labels,0.1797
+cls/hyperkvasir-landmarks,linear,frac:0.01,vitb labels,0.0334
+cls/hyperkvasir-landmarks,linear,frac:0.01,vitb dino,0.0881
+cls/hyperkvasir-landmarks,linear,frac:0.01,vitb mae,0.0564
+cls/hyperkvasir-landmarks,linear,frac:0.01,vitb mocov3,0.0886
+cls/hyperkvasir-landmarks,linear,frac:0.01,vitb biomedclip,0.0622
 cls/hyperkvasir-landmarks,linear,frac:0.01,vitb mae to endovit,-0.0359
 cls/hyperkvasir-landmarks,linear,frac:0.01,vitb dino to endossl,-0.0373
+cls/hyperkvasir-landmarks,linear,frac:0.01,architecture untrained,0.081
 cls/hyperkvasir-landmarks,linear,frac:0.01,architecture labels,0.0896
 cls/hyperkvasir-landmarks,linear,frac:0.1,rn50 labels,0.0786
 cls/hyperkvasir-landmarks,linear,frac:0.1,rn50 dino,0.0849
 cls/hyperkvasir-landmarks,linear,frac:0.1,rn50 labels vs dino,-0.0062
 cls/hyperkvasir-landmarks,linear,frac:0.1,rn50 endoscopy dino,0.0205
 cls/hyperkvasir-landmarks,linear,frac:0.1,rn50 endoscopy vs labels,0.0267
+cls/hyperkvasir-landmarks,linear,frac:0.1,vitb labels,0.0568
+cls/hyperkvasir-landmarks,linear,frac:0.1,vitb dino,0.0671
+cls/hyperkvasir-landmarks,linear,frac:0.1,vitb mae,0.0586
+cls/hyperkvasir-landmarks,linear,frac:0.1,vitb mocov3,0.067
+cls/hyperkvasir-landmarks,linear,frac:0.1,vitb biomedclip,0.0613
 cls/hyperkvasir-landmarks,linear,frac:0.1,vitb mae to endovit,-0.0031
 cls/hyperkvasir-landmarks,linear,frac:0.1,vitb dino to endossl,-0.0025
+cls/hyperkvasir-landmarks,linear,frac:0.1,architecture untrained,0.032
 cls/hyperkvasir-landmarks,linear,frac:0.1,architecture labels,0.0102
 cls/hyperkvasir-landmarks,linear,full,rn50 labels,0.026
 cls/hyperkvasir-landmarks,linear,full,rn50 dino,0.0316
 cls/hyperkvasir-landmarks,linear,full,rn50 labels vs dino,-0.0056
 cls/hyperkvasir-landmarks,linear,full,rn50 endoscopy dino,0.0034
 cls/hyperkvasir-landmarks,linear,full,rn50 endoscopy vs labels,0.009
+cls/hyperkvasir-landmarks,linear,full,vitb labels,0.0273
+cls/hyperkvasir-landmarks,linear,full,vitb dino,0.0291
+cls/hyperkvasir-landmarks,linear,full,vitb mae,0.0257
+cls/hyperkvasir-landmarks,linear,full,vitb mocov3,0.0276
+cls/hyperkvasir-landmarks,linear,full,vitb biomedclip,0.0239
 cls/hyperkvasir-landmarks,linear,full,vitb mae to endovit,-0.0012
 cls/hyperkvasir-landmarks,linear,full,vitb dino to endossl,-0.0009
+cls/hyperkvasir-landmarks,linear,full,architecture untrained,0.0055
 cls/hyperkvasir-landmarks,linear,full,architecture labels,0.0068
 cls/hyperkvasir-landmarks,linear,shots:1,rn50 labels,-0.0312
 cls/hyperkvasir-landmarks,linear,shots:1,rn50 dino,0.082
 cls/hyperkvasir-landmarks,linear,shots:1,rn50 labels vs dino,-0.1131
 cls/hyperkvasir-landmarks,linear,shots:1,rn50 endoscopy dino,0.1077
 cls/hyperkvasir-landmarks,linear,shots:1,rn50 endoscopy vs labels,0.2208
+cls/hyperkvasir-landmarks,linear,shots:1,vitb labels,0.2099
+cls/hyperkvasir-landmarks,linear,shots:1,vitb dino,0.2132
+cls/hyperkvasir-landmarks,linear,shots:1,vitb mae,0.123
+cls/hyperkvasir-landmarks,linear,shots:1,vitb mocov3,0.1609
+cls/hyperkvasir-landmarks,linear,shots:1,vitb biomedclip,0.1957
 cls/hyperkvasir-landmarks,linear,shots:1,vitb mae to endovit,-0.0558
 cls/hyperkvasir-landmarks,linear,shots:1,vitb dino to endossl,-0.045
+cls/hyperkvasir-landmarks,linear,shots:1,architecture untrained,-0.0
 cls/hyperkvasir-landmarks,linear,shots:1,architecture labels,0.241
 cls/hyperkvasir-landmarks,linear,shots:10,rn50 labels,0.1038
 cls/hyperkvasir-landmarks,linear,shots:10,rn50 dino,0.1337
 cls/hyperkvasir-landmarks,linear,shots:10,rn50 labels vs dino,-0.0299
 cls/hyperkvasir-landmarks,linear,shots:10,rn50 endoscopy dino,0.0166
 cls/hyperkvasir-landmarks,linear,shots:10,rn50 endoscopy vs labels,0.0465
+cls/hyperkvasir-landmarks,linear,shots:10,vitb labels,0.0929
+cls/hyperkvasir-landmarks,linear,shots:10,vitb dino,0.1072
+cls/hyperkvasir-landmarks,linear,shots:10,vitb mae,0.0941
+cls/hyperkvasir-landmarks,linear,shots:10,vitb mocov3,0.1028
+cls/hyperkvasir-landmarks,linear,shots:10,vitb biomedclip,0.0974
 cls/hyperkvasir-landmarks,linear,shots:10,vitb mae to endovit,-0.0291
 cls/hyperkvasir-landmarks,linear,shots:10,vitb dino to endossl,-0.0105
+cls/hyperkvasir-landmarks,linear,shots:10,architecture untrained,0.0396
 cls/hyperkvasir-landmarks,linear,shots:10,architecture labels,0.0287
 cls/hyperkvasir-landmarks,linear,shots:5,rn50 labels,0.0781
 cls/hyperkvasir-landmarks,linear,shots:5,rn50 dino,0.1482
 cls/hyperkvasir-landmarks,linear,shots:5,rn50 labels vs dino,-0.0702
 cls/hyperkvasir-landmarks,linear,shots:5,rn50 endoscopy dino,0.0289
 cls/hyperkvasir-landmarks,linear,shots:5,rn50 endoscopy vs labels,0.099
+cls/hyperkvasir-landmarks,linear,shots:5,vitb labels,0.1023
+cls/hyperkvasir-landmarks,linear,shots:5,vitb dino,0.1172
+cls/hyperkvasir-landmarks,linear,shots:5,vitb mae,0.0929
+cls/hyperkvasir-landmarks,linear,shots:5,vitb mocov3,0.1133
+cls/hyperkvasir-landmarks,linear,shots:5,vitb biomedclip,0.1092
 cls/hyperkvasir-landmarks,linear,shots:5,vitb mae to endovit,-0.0484
 cls/hyperkvasir-landmarks,linear,shots:5,vitb dino to endossl,-0.0157
+cls/hyperkvasir-landmarks,linear,shots:5,architecture untrained,0.0486
 cls/hyperkvasir-landmarks,linear,shots:5,architecture labels,0.0728
 cls/kvasir-capsule,linear,frac:0.01,rn50 labels,0.0562
 cls/kvasir-capsule,linear,frac:0.01,rn50 dino,0.0632
 cls/kvasir-capsule,linear,frac:0.01,rn50 labels vs dino,-0.007
 cls/kvasir-capsule,linear,frac:0.01,rn50 endoscopy dino,0.014
 cls/kvasir-capsule,linear,frac:0.01,rn50 endoscopy vs labels,0.021
+cls/kvasir-capsule,linear,frac:0.01,vitb labels,0.0594
+cls/kvasir-capsule,linear,frac:0.01,vitb dino,0.057
+cls/kvasir-capsule,linear,frac:0.01,vitb mae,0.0326
+cls/kvasir-capsule,linear,frac:0.01,vitb mocov3,0.0583
+cls/kvasir-capsule,linear,frac:0.01,vitb biomedclip,0.0549
 cls/kvasir-capsule,linear,frac:0.01,vitb mae to endovit,-0.0057
 cls/kvasir-capsule,linear,frac:0.01,vitb dino to endossl,-0.005
+cls/kvasir-capsule,linear,frac:0.01,architecture untrained,0.0165
 cls/kvasir-capsule,linear,frac:0.01,architecture labels,0.0197
 cls/kvasir-capsule,linear,frac:0.1,rn50 labels,0.0256
 cls/kvasir-capsule,linear,frac:0.1,rn50 dino,0.0437
 cls/kvasir-capsule,linear,frac:0.1,rn50 labels vs dino,-0.0181
 cls/kvasir-capsule,linear,frac:0.1,rn50 endoscopy dino,0.0057
 cls/kvasir-capsule,linear,frac:0.1,rn50 endoscopy vs labels,0.0238
+cls/kvasir-capsule,linear,frac:0.1,vitb labels,0.0017
+cls/kvasir-capsule,linear,frac:0.1,vitb dino,0.0065
+cls/kvasir-capsule,linear,frac:0.1,vitb mae,0.0089
+cls/kvasir-capsule,linear,frac:0.1,vitb mocov3,-0.0104
+cls/kvasir-capsule,linear,frac:0.1,vitb biomedclip,0.0081
 cls/kvasir-capsule,linear,frac:0.1,vitb mae to endovit,-0.0157
 cls/kvasir-capsule,linear,frac:0.1,vitb dino to endossl,0.0062
+cls/kvasir-capsule,linear,frac:0.1,architecture untrained,0.0394
 cls/kvasir-capsule,linear,frac:0.1,architecture labels,0.0155
 cls/kvasir-capsule,linear,full,rn50 labels,0.0196
 cls/kvasir-capsule,linear,full,rn50 dino,0.0378
 cls/kvasir-capsule,linear,full,rn50 labels vs dino,-0.0182
 cls/kvasir-capsule,linear,full,rn50 endoscopy dino,0.003
 cls/kvasir-capsule,linear,full,rn50 endoscopy vs labels,0.0213
+cls/kvasir-capsule,linear,full,vitb labels,-0.0081
+cls/kvasir-capsule,linear,full,vitb dino,0.008
+cls/kvasir-capsule,linear,full,vitb mae,0.0001
+cls/kvasir-capsule,linear,full,vitb mocov3,-0.0063
+cls/kvasir-capsule,linear,full,vitb biomedclip,0.0077
 cls/kvasir-capsule,linear,full,vitb mae to endovit,0.0096
 cls/kvasir-capsule,linear,full,vitb dino to endossl,-0.0121
+cls/kvasir-capsule,linear,full,architecture untrained,0.0361
 cls/kvasir-capsule,linear,full,architecture labels,0.0085
 cls/kvasir-capsule,linear,shots:1,rn50 labels,0.0089
 cls/kvasir-capsule,linear,shots:1,rn50 dino,0.0152
 cls/kvasir-capsule,linear,shots:1,rn50 labels vs dino,-0.0063
 cls/kvasir-capsule,linear,shots:1,rn50 endoscopy dino,0.0211
 cls/kvasir-capsule,linear,shots:1,rn50 endoscopy vs labels,0.0273
+cls/kvasir-capsule,linear,shots:1,vitb labels,0.0147
+cls/kvasir-capsule,linear,shots:1,vitb dino,0.0327
+cls/kvasir-capsule,linear,shots:1,vitb mae,0.0248
+cls/kvasir-capsule,linear,shots:1,vitb mocov3,0.023
+cls/kvasir-capsule,linear,shots:1,vitb biomedclip,0.036
 cls/kvasir-capsule,linear,shots:1,vitb mae to endovit,-0.004
 cls/kvasir-capsule,linear,shots:1,vitb dino to endossl,-0.0096
+cls/kvasir-capsule,linear,shots:1,architecture untrained,0.0191
 cls/kvasir-capsule,linear,shots:1,architecture labels,0.0249
 cls/kvasir-capsule,linear,shots:10,rn50 labels,0.0578
 cls/kvasir-capsule,linear,shots:10,rn50 dino,0.0534
 cls/kvasir-capsule,linear,shots:10,rn50 labels vs dino,0.0044
 cls/kvasir-capsule,linear,shots:10,rn50 endoscopy dino,0.0048
 cls/kvasir-capsule,linear,shots:10,rn50 endoscopy vs labels,0.0004
+cls/kvasir-capsule,linear,shots:10,vitb labels,0.0405
+cls/kvasir-capsule,linear,shots:10,vitb dino,0.0412
+cls/kvasir-capsule,linear,shots:10,vitb mae,0.0115
+cls/kvasir-capsule,linear,shots:10,vitb mocov3,0.0378
+cls/kvasir-capsule,linear,shots:10,vitb biomedclip,0.0508
 cls/kvasir-capsule,linear,shots:10,vitb mae to endovit,-0.0032
 cls/kvasir-capsule,linear,shots:10,vitb dino to endossl,-0.015
+cls/kvasir-capsule,linear,shots:10,architecture untrained,0.0308
 cls/kvasir-capsule,linear,shots:10,architecture labels,0.0134
 cls/kvasir-capsule,linear,shots:5,rn50 labels,0.0268
 cls/kvasir-capsule,linear,shots:5,rn50 dino,0.0311
 cls/kvasir-capsule,linear,shots:5,rn50 labels vs dino,-0.0043
 cls/kvasir-capsule,linear,shots:5,rn50 endoscopy dino,0.0133
 cls/kvasir-capsule,linear,shots:5,rn50 endoscopy vs labels,0.0176
+cls/kvasir-capsule,linear,shots:5,vitb labels,0.0232
+cls/kvasir-capsule,linear,shots:5,vitb dino,0.0241
+cls/kvasir-capsule,linear,shots:5,vitb mae,0.0085
+cls/kvasir-capsule,linear,shots:5,vitb mocov3,0.0226
+cls/kvasir-capsule,linear,shots:5,vitb biomedclip,0.0442
 cls/kvasir-capsule,linear,shots:5,vitb mae to endovit,0.0006
 cls/kvasir-capsule,linear,shots:5,vitb dino to endossl,-0.0091
+cls/kvasir-capsule,linear,shots:5,architecture untrained,0.0164
 cls/kvasir-capsule,linear,shots:5,architecture labels,0.0128
 cls/kvasir-v2,linear,frac:0.01,rn50 labels,0.0918
 cls/kvasir-v2,linear,frac:0.01,rn50 dino,0.1288
 cls/kvasir-v2,linear,frac:0.01,rn50 labels vs dino,-0.037
 cls/kvasir-v2,linear,frac:0.01,rn50 endoscopy dino,0.0808
 cls/kvasir-v2,linear,frac:0.01,rn50 endoscopy vs labels,0.1179
+cls/kvasir-v2,linear,frac:0.01,vitb labels,0.0883
+cls/kvasir-v2,linear,frac:0.01,vitb dino,0.1322
+cls/kvasir-v2,linear,frac:0.01,vitb mae,0.0858
+cls/kvasir-v2,linear,frac:0.01,vitb mocov3,0.0993
+cls/kvasir-v2,linear,frac:0.01,vitb biomedclip,0.1187
 cls/kvasir-v2,linear,frac:0.01,vitb mae to endovit,-0.0498
 cls/kvasir-v2,linear,frac:0.01,vitb dino to endossl,0.0146
+cls/kvasir-v2,linear,frac:0.01,architecture untrained,0.0341
 cls/kvasir-v2,linear,frac:0.01,architecture labels,0.0307
 cls/kvasir-v2,linear,frac:0.1,rn50 labels,0.1086
 cls/kvasir-v2,linear,frac:0.1,rn50 dino,0.1272
 cls/kvasir-v2,linear,frac:0.1,rn50 labels vs dino,-0.0185
 cls/kvasir-v2,linear,frac:0.1,rn50 endoscopy dino,0.029
 cls/kvasir-v2,linear,frac:0.1,rn50 endoscopy vs labels,0.0476
+cls/kvasir-v2,linear,frac:0.1,vitb labels,0.0925
+cls/kvasir-v2,linear,frac:0.1,vitb dino,0.1129
+cls/kvasir-v2,linear,frac:0.1,vitb mae,0.0836
+cls/kvasir-v2,linear,frac:0.1,vitb mocov3,0.1016
+cls/kvasir-v2,linear,frac:0.1,vitb biomedclip,0.0981
 cls/kvasir-v2,linear,frac:0.1,vitb mae to endovit,-0.0132
 cls/kvasir-v2,linear,frac:0.1,vitb dino to endossl,-0.0022
+cls/kvasir-v2,linear,frac:0.1,architecture untrained,0.024
 cls/kvasir-v2,linear,frac:0.1,architecture labels,0.0079
 cls/kvasir-v2,linear,full,rn50 labels,0.0917
 cls/kvasir-v2,linear,full,rn50 dino,0.1013
 cls/kvasir-v2,linear,full,rn50 labels vs dino,-0.0097
 cls/kvasir-v2,linear,full,rn50 endoscopy dino,0.0222
 cls/kvasir-v2,linear,full,rn50 endoscopy vs labels,0.0318
+cls/kvasir-v2,linear,full,vitb labels,0.0746
+cls/kvasir-v2,linear,full,vitb dino,0.0795
+cls/kvasir-v2,linear,full,vitb mae,0.0709
+cls/kvasir-v2,linear,full,vitb mocov3,0.077
+cls/kvasir-v2,linear,full,vitb biomedclip,0.0749
 cls/kvasir-v2,linear,full,vitb mae to endovit,-0.0107
 cls/kvasir-v2,linear,full,vitb dino to endossl,-0.0015
+cls/kvasir-v2,linear,full,architecture untrained,0.0254
 cls/kvasir-v2,linear,full,architecture labels,0.0083
 cls/kvasir-v2,linear,shots:1,rn50 labels,-0.0281
 cls/kvasir-v2,linear,shots:1,rn50 dino,0.0167
 cls/kvasir-v2,linear,shots:1,rn50 labels vs dino,-0.0448
 cls/kvasir-v2,linear,shots:1,rn50 endoscopy dino,0.1028
 cls/kvasir-v2,linear,shots:1,rn50 endoscopy vs labels,0.1476
+cls/kvasir-v2,linear,shots:1,vitb labels,0.03
+cls/kvasir-v2,linear,shots:1,vitb dino,0.0725
+cls/kvasir-v2,linear,shots:1,vitb mae,0.048
+cls/kvasir-v2,linear,shots:1,vitb mocov3,0.0556
+cls/kvasir-v2,linear,shots:1,vitb biomedclip,0.0999
 cls/kvasir-v2,linear,shots:1,vitb mae to endovit,-0.0273
 cls/kvasir-v2,linear,shots:1,vitb dino to endossl,0.0075
+cls/kvasir-v2,linear,shots:1,architecture untrained,0.0214
 cls/kvasir-v2,linear,shots:1,architecture labels,0.0795
 cls/kvasir-v2,linear,shots:10,rn50 labels,0.1041
 cls/kvasir-v2,linear,shots:10,rn50 dino,0.1439
 cls/kvasir-v2,linear,shots:10,rn50 labels vs dino,-0.0398
 cls/kvasir-v2,linear,shots:10,rn50 endoscopy dino,0.063
 cls/kvasir-v2,linear,shots:10,rn50 endoscopy vs labels,0.1028
+cls/kvasir-v2,linear,shots:10,vitb labels,0.0773
+cls/kvasir-v2,linear,shots:10,vitb dino,0.116
+cls/kvasir-v2,linear,shots:10,vitb mae,0.0666
+cls/kvasir-v2,linear,shots:10,vitb mocov3,0.0903
+cls/kvasir-v2,linear,shots:10,vitb biomedclip,0.0987
 cls/kvasir-v2,linear,shots:10,vitb mae to endovit,-0.0171
 cls/kvasir-v2,linear,shots:10,vitb dino to endossl,0.0067
+cls/kvasir-v2,linear,shots:10,architecture untrained,0.057
 cls/kvasir-v2,linear,shots:10,architecture labels,0.0303
 cls/kvasir-v2,linear,shots:5,rn50 labels,0.0751
 cls/kvasir-v2,linear,shots:5,rn50 dino,0.1192
 cls/kvasir-v2,linear,shots:5,rn50 labels vs dino,-0.0441
 cls/kvasir-v2,linear,shots:5,rn50 endoscopy dino,0.0811
 cls/kvasir-v2,linear,shots:5,rn50 endoscopy vs labels,0.1252
+cls/kvasir-v2,linear,shots:5,vitb labels,0.0519
+cls/kvasir-v2,linear,shots:5,vitb dino,0.1016
+cls/kvasir-v2,linear,shots:5,vitb mae,0.0525
+cls/kvasir-v2,linear,shots:5,vitb mocov3,0.0828
+cls/kvasir-v2,linear,shots:5,vitb biomedclip,0.0896
 cls/kvasir-v2,linear,shots:5,vitb mae to endovit,-0.0261
 cls/kvasir-v2,linear,shots:5,vitb dino to endossl,0.0128
+cls/kvasir-v2,linear,shots:5,architecture untrained,0.0527
 cls/kvasir-v2,linear,shots:5,architecture labels,0.0295
 cls/limuc-remission,linear,frac:0.01,rn50 labels,0.2627
 cls/limuc-remission,linear,frac:0.01,rn50 dino,0.2944
 cls/limuc-remission,linear,frac:0.01,rn50 labels vs dino,-0.0317
 cls/limuc-remission,linear,frac:0.01,rn50 endoscopy dino,0.0889
 cls/limuc-remission,linear,frac:0.01,rn50 endoscopy vs labels,0.1206
+cls/limuc-remission,linear,frac:0.01,vitb labels,0.2014
+cls/limuc-remission,linear,frac:0.01,vitb dino,0.2232
+cls/limuc-remission,linear,frac:0.01,vitb mae,0.1738
+cls/limuc-remission,linear,frac:0.01,vitb mocov3,0.2065
+cls/limuc-remission,linear,frac:0.01,vitb biomedclip,0.2279
 cls/limuc-remission,linear,frac:0.01,vitb mae to endovit,0.0073
 cls/limuc-remission,linear,frac:0.01,vitb dino to endossl,0.0285
+cls/limuc-remission,linear,frac:0.01,architecture untrained,0.0973
 cls/limuc-remission,linear,frac:0.01,architecture labels,0.0359
 cls/limuc-remission,linear,frac:0.1,rn50 labels,0.2222
 cls/limuc-remission,linear,frac:0.1,rn50 dino,0.2375
 cls/limuc-remission,linear,frac:0.1,rn50 labels vs dino,-0.0153
 cls/limuc-remission,linear,frac:0.1,rn50 endoscopy dino,0.0321
 cls/limuc-remission,linear,frac:0.1,rn50 endoscopy vs labels,0.0474
+cls/limuc-remission,linear,frac:0.1,vitb labels,0.1961
+cls/limuc-remission,linear,frac:0.1,vitb dino,0.1959
+cls/limuc-remission,linear,frac:0.1,vitb mae,0.1889
+cls/limuc-remission,linear,frac:0.1,vitb mocov3,0.1907
+cls/limuc-remission,linear,frac:0.1,vitb biomedclip,0.1852
 cls/limuc-remission,linear,frac:0.1,vitb mae to endovit,0.001
 cls/limuc-remission,linear,frac:0.1,vitb dino to endossl,0.0152
+cls/limuc-remission,linear,frac:0.1,architecture untrained,0.0411
 cls/limuc-remission,linear,frac:0.1,architecture labels,0.0149
 cls/limuc-remission,linear,full,rn50 labels,0.1788
 cls/limuc-remission,linear,full,rn50 dino,0.1905
 cls/limuc-remission,linear,full,rn50 labels vs dino,-0.0118
 cls/limuc-remission,linear,full,rn50 endoscopy dino,0.0133
 cls/limuc-remission,linear,full,rn50 endoscopy vs labels,0.0251
+cls/limuc-remission,linear,full,vitb labels,0.1611
+cls/limuc-remission,linear,full,vitb dino,0.1686
+cls/limuc-remission,linear,full,vitb mae,0.1669
+cls/limuc-remission,linear,full,vitb mocov3,0.1651
+cls/limuc-remission,linear,full,vitb biomedclip,0.1578
 cls/limuc-remission,linear,full,vitb mae to endovit,-0.0029
 cls/limuc-remission,linear,full,vitb dino to endossl,0.0088
+cls/limuc-remission,linear,full,architecture untrained,0.021
 cls/limuc-remission,linear,full,architecture labels,0.0033
 cls/limuc-remission,linear,shots:1,rn50 labels,0.0102
 cls/limuc-remission,linear,shots:1,rn50 dino,0.0173
 cls/limuc-remission,linear,shots:1,rn50 labels vs dino,-0.007
 cls/limuc-remission,linear,shots:1,rn50 endoscopy dino,0.0399
 cls/limuc-remission,linear,shots:1,rn50 endoscopy vs labels,0.0469
+cls/limuc-remission,linear,shots:1,vitb labels,0.0719
+cls/limuc-remission,linear,shots:1,vitb dino,-0.0047
+cls/limuc-remission,linear,shots:1,vitb mae,0.0328
+cls/limuc-remission,linear,shots:1,vitb mocov3,-0.0042
+cls/limuc-remission,linear,shots:1,vitb biomedclip,0.0105
 cls/limuc-remission,linear,shots:1,vitb mae to endovit,-0.0198
 cls/limuc-remission,linear,shots:1,vitb dino to endossl,0.0679
+cls/limuc-remission,linear,shots:1,architecture untrained,-0.0443
 cls/limuc-remission,linear,shots:1,architecture labels,0.0173
 cls/limuc-remission,linear,shots:10,rn50 labels,0.151
 cls/limuc-remission,linear,shots:10,rn50 dino,0.2269
 cls/limuc-remission,linear,shots:10,rn50 labels vs dino,-0.076
 cls/limuc-remission,linear,shots:10,rn50 endoscopy dino,0.1458
 cls/limuc-remission,linear,shots:10,rn50 endoscopy vs labels,0.2218
+cls/limuc-remission,linear,shots:10,vitb labels,0.161
+cls/limuc-remission,linear,shots:10,vitb dino,0.1848
+cls/limuc-remission,linear,shots:10,vitb mae,0.1139
+cls/limuc-remission,linear,shots:10,vitb mocov3,0.1678
+cls/limuc-remission,linear,shots:10,vitb biomedclip,0.228
 cls/limuc-remission,linear,shots:10,vitb mae to endovit,-0.0082
 cls/limuc-remission,linear,shots:10,vitb dino to endossl,0.0886
+cls/limuc-remission,linear,shots:10,architecture untrained,0.0771
 cls/limuc-remission,linear,shots:10,architecture labels,0.0871
 cls/limuc-remission,linear,shots:5,rn50 labels,0.0817
 cls/limuc-remission,linear,shots:5,rn50 dino,0.1719
 cls/limuc-remission,linear,shots:5,rn50 labels vs dino,-0.0902
 cls/limuc-remission,linear,shots:5,rn50 endoscopy dino,0.2197
 cls/limuc-remission,linear,shots:5,rn50 endoscopy vs labels,0.3099
+cls/limuc-remission,linear,shots:5,vitb labels,0.1798
+cls/limuc-remission,linear,shots:5,vitb dino,0.187
+cls/limuc-remission,linear,shots:5,vitb mae,0.1084
+cls/limuc-remission,linear,shots:5,vitb mocov3,0.1732
+cls/limuc-remission,linear,shots:5,vitb biomedclip,0.239
 cls/limuc-remission,linear,shots:5,vitb mae to endovit,-0.0306
 cls/limuc-remission,linear,shots:5,vitb dino to endossl,0.0755
+cls/limuc-remission,linear,shots:5,architecture untrained,0.0762
 cls/limuc-remission,linear,shots:5,architecture labels,0.1743
 cls/wcebleedgen,linear,frac:0.01,rn50 labels,0.0824
 cls/wcebleedgen,linear,frac:0.01,rn50 dino,0.1809
 cls/wcebleedgen,linear,frac:0.01,rn50 labels vs dino,-0.0985
 cls/wcebleedgen,linear,frac:0.01,rn50 endoscopy dino,0.0238
 cls/wcebleedgen,linear,frac:0.01,rn50 endoscopy vs labels,0.1223
+cls/wcebleedgen,linear,frac:0.01,vitb labels,0.2261
+cls/wcebleedgen,linear,frac:0.01,vitb dino,0.2705
+cls/wcebleedgen,linear,frac:0.01,vitb mae,0.1741
+cls/wcebleedgen,linear,frac:0.01,vitb mocov3,0.2535
+cls/wcebleedgen,linear,frac:0.01,vitb biomedclip,0.2382
 cls/wcebleedgen,linear,frac:0.01,vitb mae to endovit,-0.0271
 cls/wcebleedgen,linear,frac:0.01,vitb dino to endossl,0.0186
+cls/wcebleedgen,linear,frac:0.01,architecture untrained,-0.069
 cls/wcebleedgen,linear,frac:0.01,architecture labels,0.0747
 cls/wcebleedgen,linear,frac:0.1,rn50 labels,0.0491
 cls/wcebleedgen,linear,frac:0.1,rn50 dino,0.0452
 cls/wcebleedgen,linear,frac:0.1,rn50 labels vs dino,0.0039
 cls/wcebleedgen,linear,frac:0.1,rn50 endoscopy dino,0.0078
 cls/wcebleedgen,linear,frac:0.1,rn50 endoscopy vs labels,0.0038
+cls/wcebleedgen,linear,frac:0.1,vitb labels,0.0332
+cls/wcebleedgen,linear,frac:0.1,vitb dino,0.0449
+cls/wcebleedgen,linear,frac:0.1,vitb mae,0.0402
+cls/wcebleedgen,linear,frac:0.1,vitb mocov3,0.0416
+cls/wcebleedgen,linear,frac:0.1,vitb biomedclip,0.0392
 cls/wcebleedgen,linear,frac:0.1,vitb mae to endovit,-0.0026
 cls/wcebleedgen,linear,frac:0.1,vitb dino to endossl,0.0053
+cls/wcebleedgen,linear,frac:0.1,architecture untrained,0.0051
 cls/wcebleedgen,linear,frac:0.1,architecture labels,-0.0108
 cls/wcebleedgen,linear,full,rn50 labels,0.0165
 cls/wcebleedgen,linear,full,rn50 dino,0.0166
 cls/wcebleedgen,linear,full,rn50 labels vs dino,-0.0001
 cls/wcebleedgen,linear,full,rn50 endoscopy dino,0.0001
 cls/wcebleedgen,linear,full,rn50 endoscopy vs labels,0.0002
+cls/wcebleedgen,linear,full,vitb labels,0.0109
+cls/wcebleedgen,linear,full,vitb dino,0.0109
+cls/wcebleedgen,linear,full,vitb mae,0.0115
+cls/wcebleedgen,linear,full,vitb mocov3,0.0112
+cls/wcebleedgen,linear,full,vitb biomedclip,0.0112
 cls/wcebleedgen,linear,full,vitb mae to endovit,0.0002
 cls/wcebleedgen,linear,full,vitb dino to endossl,0.0007
+cls/wcebleedgen,linear,full,architecture untrained,0.005
 cls/wcebleedgen,linear,full,architecture labels,-0.0006
 cls/wcebleedgen,linear,shots:1,rn50 labels,0.0659
 cls/wcebleedgen,linear,shots:1,rn50 dino,-0.0419
 cls/wcebleedgen,linear,shots:1,rn50 labels vs dino,0.1078
 cls/wcebleedgen,linear,shots:1,rn50 endoscopy dino,0.0277
 cls/wcebleedgen,linear,shots:1,rn50 endoscopy vs labels,-0.0801
+cls/wcebleedgen,linear,shots:1,vitb labels,-0.0346
+cls/wcebleedgen,linear,shots:1,vitb dino,0.0655
+cls/wcebleedgen,linear,shots:1,vitb mae,0.1123
+cls/wcebleedgen,linear,shots:1,vitb mocov3,-0.0397
+cls/wcebleedgen,linear,shots:1,vitb biomedclip,0.0997
 cls/wcebleedgen,linear,shots:1,vitb mae to endovit,-0.0957
 cls/wcebleedgen,linear,shots:1,vitb dino to endossl,0.0081
+cls/wcebleedgen,linear,shots:1,architecture untrained,-0.0301
 cls/wcebleedgen,linear,shots:1,architecture labels,-0.1306
 cls/wcebleedgen,linear,shots:10,rn50 labels,0.0763
 cls/wcebleedgen,linear,shots:10,rn50 dino,0.157
 cls/wcebleedgen,linear,shots:10,rn50 labels vs dino,-0.0808
 cls/wcebleedgen,linear,shots:10,rn50 endoscopy dino,0.0169
 cls/wcebleedgen,linear,shots:10,rn50 endoscopy vs labels,0.0976
+cls/wcebleedgen,linear,shots:10,vitb labels,0.2118
+cls/wcebleedgen,linear,shots:10,vitb dino,0.2395
+cls/wcebleedgen,linear,shots:10,vitb mae,0.1873
+cls/wcebleedgen,linear,shots:10,vitb mocov3,0.2174
+cls/wcebleedgen,linear,shots:10,vitb biomedclip,0.2168
 cls/wcebleedgen,linear,shots:10,vitb mae to endovit,-0.0255
 cls/wcebleedgen,linear,shots:10,vitb dino to endossl,0.0172
+cls/wcebleedgen,linear,shots:10,architecture untrained,-0.061
 cls/wcebleedgen,linear,shots:10,architecture labels,0.0745
 cls/wcebleedgen,linear,shots:5,rn50 labels,-0.0078
 cls/wcebleedgen,linear,shots:5,rn50 dino,0.1168
 cls/wcebleedgen,linear,shots:5,rn50 labels vs dino,-0.1245
 cls/wcebleedgen,linear,shots:5,rn50 endoscopy dino,0.0455
 cls/wcebleedgen,linear,shots:5,rn50 endoscopy vs labels,0.17
+cls/wcebleedgen,linear,shots:5,vitb labels,0.1815
+cls/wcebleedgen,linear,shots:5,vitb dino,0.1934
+cls/wcebleedgen,linear,shots:5,vitb mae,0.1276
+cls/wcebleedgen,linear,shots:5,vitb mocov3,0.1837
+cls/wcebleedgen,linear,shots:5,vitb biomedclip,0.2065
 cls/wcebleedgen,linear,shots:5,vitb mae to endovit,-0.03
 cls/wcebleedgen,linear,shots:5,vitb dino to endossl,0.0526
+cls/wcebleedgen,linear,shots:5,architecture untrained,-0.0535
 cls/wcebleedgen,linear,shots:5,architecture labels,0.1357
 det/ead2020-boxes,linear_det,full,rn50 labels,0.022
 det/ead2020-boxes,linear_det,full,rn50 dino,0.0254
 det/ead2020-boxes,linear_det,full,rn50 labels vs dino,-0.0034
-det/ead2020-boxes,linear_det,full,rn50 endoscopy dino,-0.0048
-det/ead2020-boxes,linear_det,full,rn50 endoscopy vs labels,-0.0014
+det/ead2020-boxes,linear_det,full,rn50 endoscopy dino,-0.0052
+det/ead2020-boxes,linear_det,full,rn50 endoscopy vs labels,-0.0018
+det/ead2020-boxes,linear_det,full,vitb labels,0.0353
+det/ead2020-boxes,linear_det,full,vitb dino,0.043
+det/ead2020-boxes,linear_det,full,vitb mae,0.0543
+det/ead2020-boxes,linear_det,full,vitb mocov3,0.0355
+det/ead2020-boxes,linear_det,full,vitb biomedclip,0.0421
 det/ead2020-boxes,linear_det,full,vitb mae to endovit,0.0012
 det/ead2020-boxes,linear_det,full,vitb dino to endossl,0.002
+det/ead2020-boxes,linear_det,full,architecture untrained,-0.0268
 det/ead2020-boxes,linear_det,full,architecture labels,-0.0135
 det/ead2020-boxes,linear_det,n:10,rn50 labels,-0.0106
 det/ead2020-boxes,linear_det,n:10,rn50 dino,-0.0114
 det/ead2020-boxes,linear_det,n:10,rn50 labels vs dino,0.0008
-det/ead2020-boxes,linear_det,n:10,rn50 endoscopy dino,0.0053
-det/ead2020-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0045
+det/ead2020-boxes,linear_det,n:10,rn50 endoscopy dino,0.0065
+det/ead2020-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0056
+det/ead2020-boxes,linear_det,n:10,vitb labels,0.0012
+det/ead2020-boxes,linear_det,n:10,vitb dino,0.0077
+det/ead2020-boxes,linear_det,n:10,vitb mae,0.0137
+det/ead2020-boxes,linear_det,n:10,vitb mocov3,0.0125
+det/ead2020-boxes,linear_det,n:10,vitb biomedclip,0.0052
 det/ead2020-boxes,linear_det,n:10,vitb mae to endovit,0.0027
 det/ead2020-boxes,linear_det,n:10,vitb dino to endossl,0.0056
+det/ead2020-boxes,linear_det,n:10,architecture untrained,-0.0142
 det/ead2020-boxes,linear_det,n:10,architecture labels,-0.0024
 det/ead2020-boxes,linear_det,n:100,rn50 labels,-0.0126
 det/ead2020-boxes,linear_det,n:100,rn50 dino,-0.0074
 det/ead2020-boxes,linear_det,n:100,rn50 labels vs dino,-0.0052
-det/ead2020-boxes,linear_det,n:100,rn50 endoscopy dino,0.0095
-det/ead2020-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.0147
+det/ead2020-boxes,linear_det,n:100,rn50 endoscopy dino,0.0068
+det/ead2020-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.0119
+det/ead2020-boxes,linear_det,n:100,vitb labels,0.0149
+det/ead2020-boxes,linear_det,n:100,vitb dino,0.0319
+det/ead2020-boxes,linear_det,n:100,vitb mae,0.0391
+det/ead2020-boxes,linear_det,n:100,vitb mocov3,0.0298
+det/ead2020-boxes,linear_det,n:100,vitb biomedclip,0.0305
 det/ead2020-boxes,linear_det,n:100,vitb mae to endovit,0.0006
 det/ead2020-boxes,linear_det,n:100,vitb dino to endossl,0.0061
+det/ead2020-boxes,linear_det,n:100,architecture untrained,-0.0346
 det/ead2020-boxes,linear_det,n:100,architecture labels,-0.0071
 det/ead2020-boxes,linear_det,n:50,rn50 labels,-0.0136
 det/ead2020-boxes,linear_det,n:50,rn50 dino,-0.008
 det/ead2020-boxes,linear_det,n:50,rn50 labels vs dino,-0.0057
-det/ead2020-boxes,linear_det,n:50,rn50 endoscopy dino,0.0055
-det/ead2020-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.0112
+det/ead2020-boxes,linear_det,n:50,rn50 endoscopy dino,0.0054
+det/ead2020-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.011
+det/ead2020-boxes,linear_det,n:50,vitb labels,0.0104
+det/ead2020-boxes,linear_det,n:50,vitb dino,0.0242
+det/ead2020-boxes,linear_det,n:50,vitb mae,0.0331
+det/ead2020-boxes,linear_det,n:50,vitb mocov3,0.0223
+det/ead2020-boxes,linear_det,n:50,vitb biomedclip,0.0214
 det/ead2020-boxes,linear_det,n:50,vitb mae to endovit,-0.0024
 det/ead2020-boxes,linear_det,n:50,vitb dino to endossl,0.0031
+det/ead2020-boxes,linear_det,n:50,architecture untrained,-0.0262
 det/ead2020-boxes,linear_det,n:50,architecture labels,-0.0021
 det/kvasir-capsule-boxes,linear_det,full,rn50 labels,0.0069
 det/kvasir-capsule-boxes,linear_det,full,rn50 dino,0.0153
 det/kvasir-capsule-boxes,linear_det,full,rn50 labels vs dino,-0.0084
 det/kvasir-capsule-boxes,linear_det,full,rn50 endoscopy dino,-0.0014
 det/kvasir-capsule-boxes,linear_det,full,rn50 endoscopy vs labels,0.007
+det/kvasir-capsule-boxes,linear_det,full,vitb labels,0.0398
+det/kvasir-capsule-boxes,linear_det,full,vitb dino,0.029
+det/kvasir-capsule-boxes,linear_det,full,vitb mae,0.0407
+det/kvasir-capsule-boxes,linear_det,full,vitb mocov3,0.0266
+det/kvasir-capsule-boxes,linear_det,full,vitb biomedclip,0.05
 det/kvasir-capsule-boxes,linear_det,full,vitb mae to endovit,-0.0156
 det/kvasir-capsule-boxes,linear_det,full,vitb dino to endossl,0.0164
+det/kvasir-capsule-boxes,linear_det,full,architecture untrained,-0.0155
 det/kvasir-capsule-boxes,linear_det,full,architecture labels,0.0173
 det/kvasir-capsule-boxes,linear_det,n:10,rn50 labels,-0.0059
 det/kvasir-capsule-boxes,linear_det,n:10,rn50 dino,-0.006
 det/kvasir-capsule-boxes,linear_det,n:10,rn50 labels vs dino,0.0002
 det/kvasir-capsule-boxes,linear_det,n:10,rn50 endoscopy dino,0.0045
-det/kvasir-capsule-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0044
+det/kvasir-capsule-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0043
+det/kvasir-capsule-boxes,linear_det,n:10,vitb labels,-0.0007
+det/kvasir-capsule-boxes,linear_det,n:10,vitb dino,-0.0001
+det/kvasir-capsule-boxes,linear_det,n:10,vitb mae,0.0018
+det/kvasir-capsule-boxes,linear_det,n:10,vitb mocov3,-0.001
+det/kvasir-capsule-boxes,linear_det,n:10,vitb biomedclip,0.0012
 det/kvasir-capsule-boxes,linear_det,n:10,vitb mae to endovit,-0.0008
 det/kvasir-capsule-boxes,linear_det,n:10,vitb dino to endossl,0.001
+det/kvasir-capsule-boxes,linear_det,n:10,architecture untrained,-0.0061
 det/kvasir-capsule-boxes,linear_det,n:10,architecture labels,-0.001
 det/kvasir-capsule-boxes,linear_det,n:100,rn50 labels,-0.011
 det/kvasir-capsule-boxes,linear_det,n:100,rn50 dino,-0.0073
 det/kvasir-capsule-boxes,linear_det,n:100,rn50 labels vs dino,-0.0037
-det/kvasir-capsule-boxes,linear_det,n:100,rn50 endoscopy dino,0.013
-det/kvasir-capsule-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.0167
+det/kvasir-capsule-boxes,linear_det,n:100,rn50 endoscopy dino,0.0106
+det/kvasir-capsule-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.0143
+det/kvasir-capsule-boxes,linear_det,n:100,vitb labels,0.0111
+det/kvasir-capsule-boxes,linear_det,n:100,vitb dino,0.0081
+det/kvasir-capsule-boxes,linear_det,n:100,vitb mae,0.0109
+det/kvasir-capsule-boxes,linear_det,n:100,vitb mocov3,0.0048
+det/kvasir-capsule-boxes,linear_det,n:100,vitb biomedclip,0.0153
 det/kvasir-capsule-boxes,linear_det,n:100,vitb mae to endovit,-0.0022
 det/kvasir-capsule-boxes,linear_det,n:100,vitb dino to endossl,0.0076
+det/kvasir-capsule-boxes,linear_det,n:100,architecture untrained,-0.0166
 det/kvasir-capsule-boxes,linear_det,n:100,architecture labels,0.0056
 det/kvasir-capsule-boxes,linear_det,n:50,rn50 labels,-0.0065
 det/kvasir-capsule-boxes,linear_det,n:50,rn50 dino,-0.0035
 det/kvasir-capsule-boxes,linear_det,n:50,rn50 labels vs dino,-0.003
-det/kvasir-capsule-boxes,linear_det,n:50,rn50 endoscopy dino,0.0087
-det/kvasir-capsule-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.0117
+det/kvasir-capsule-boxes,linear_det,n:50,rn50 endoscopy dino,0.0091
+det/kvasir-capsule-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.0121
+det/kvasir-capsule-boxes,linear_det,n:50,vitb labels,0.0051
+det/kvasir-capsule-boxes,linear_det,n:50,vitb dino,0.0041
+det/kvasir-capsule-boxes,linear_det,n:50,vitb mae,0.0088
+det/kvasir-capsule-boxes,linear_det,n:50,vitb mocov3,0.0039
+det/kvasir-capsule-boxes,linear_det,n:50,vitb biomedclip,0.0072
 det/kvasir-capsule-boxes,linear_det,n:50,vitb mae to endovit,-0.0026
 det/kvasir-capsule-boxes,linear_det,n:50,vitb dino to endossl,-0.0003
+det/kvasir-capsule-boxes,linear_det,n:50,architecture untrained,-0.0062
 det/kvasir-capsule-boxes,linear_det,n:50,architecture labels,0.0053
 det/kvasir-instrument-boxes,linear_det,full,rn50 labels,0.1944
 det/kvasir-instrument-boxes,linear_det,full,rn50 dino,0.1743
 det/kvasir-instrument-boxes,linear_det,full,rn50 labels vs dino,0.0201
 det/kvasir-instrument-boxes,linear_det,full,rn50 endoscopy dino,0.1953
 det/kvasir-instrument-boxes,linear_det,full,rn50 endoscopy vs labels,0.1752
+det/kvasir-instrument-boxes,linear_det,full,vitb labels,0.2001
+det/kvasir-instrument-boxes,linear_det,full,vitb dino,0.3573
+det/kvasir-instrument-boxes,linear_det,full,vitb mae,0.3554
+det/kvasir-instrument-boxes,linear_det,full,vitb mocov3,0.3437
+det/kvasir-instrument-boxes,linear_det,full,vitb biomedclip,0.2709
 det/kvasir-instrument-boxes,linear_det,full,vitb mae to endovit,0.1259
 det/kvasir-instrument-boxes,linear_det,full,vitb dino to endossl,-0.1036
+det/kvasir-instrument-boxes,linear_det,full,architecture untrained,-0.1022
 det/kvasir-instrument-boxes,linear_det,full,architecture labels,-0.0966
 det/kvasir-instrument-boxes,linear_det,n:10,rn50 labels,0.0045
 det/kvasir-instrument-boxes,linear_det,n:10,rn50 dino,0.0094
 det/kvasir-instrument-boxes,linear_det,n:10,rn50 labels vs dino,-0.0048
 det/kvasir-instrument-boxes,linear_det,n:10,rn50 endoscopy dino,0.065
 det/kvasir-instrument-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0698
+det/kvasir-instrument-boxes,linear_det,n:10,vitb labels,0.0559
+det/kvasir-instrument-boxes,linear_det,n:10,vitb dino,0.0967
+det/kvasir-instrument-boxes,linear_det,n:10,vitb mae,0.1218
+det/kvasir-instrument-boxes,linear_det,n:10,vitb mocov3,0.1231
+det/kvasir-instrument-boxes,linear_det,n:10,vitb biomedclip,0.0564
 det/kvasir-instrument-boxes,linear_det,n:10,vitb mae to endovit,0.0173
 det/kvasir-instrument-boxes,linear_det,n:10,vitb dino to endossl,0.0048
+det/kvasir-instrument-boxes,linear_det,n:10,architecture untrained,-0.0474
 det/kvasir-instrument-boxes,linear_det,n:10,architecture labels,0.0039
 det/kvasir-instrument-boxes,linear_det,n:100,rn50 labels,0.0791
 det/kvasir-instrument-boxes,linear_det,n:100,rn50 dino,0.0626
 det/kvasir-instrument-boxes,linear_det,n:100,rn50 labels vs dino,0.0165
 det/kvasir-instrument-boxes,linear_det,n:100,rn50 endoscopy dino,0.2356
 det/kvasir-instrument-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.2191
+det/kvasir-instrument-boxes,linear_det,n:100,vitb labels,0.1253
+det/kvasir-instrument-boxes,linear_det,n:100,vitb dino,0.2512
+det/kvasir-instrument-boxes,linear_det,n:100,vitb mae,0.3104
+det/kvasir-instrument-boxes,linear_det,n:100,vitb mocov3,0.2512
+det/kvasir-instrument-boxes,linear_det,n:100,vitb biomedclip,0.2141
 det/kvasir-instrument-boxes,linear_det,n:100,vitb mae to endovit,0.0465
 det/kvasir-instrument-boxes,linear_det,n:100,vitb dino to endossl,-0.0358
+det/kvasir-instrument-boxes,linear_det,n:100,architecture untrained,-0.0883
 det/kvasir-instrument-boxes,linear_det,n:100,architecture labels,-0.0421
 det/kvasir-instrument-boxes,linear_det,n:50,rn50 labels,0.0271
 det/kvasir-instrument-boxes,linear_det,n:50,rn50 dino,0.0547
 det/kvasir-instrument-boxes,linear_det,n:50,rn50 labels vs dino,-0.0276
 det/kvasir-instrument-boxes,linear_det,n:50,rn50 endoscopy dino,0.1357
 det/kvasir-instrument-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.1633
+det/kvasir-instrument-boxes,linear_det,n:50,vitb labels,0.0996
+det/kvasir-instrument-boxes,linear_det,n:50,vitb dino,0.1615
+det/kvasir-instrument-boxes,linear_det,n:50,vitb mae,0.2265
+det/kvasir-instrument-boxes,linear_det,n:50,vitb mocov3,0.1862
+det/kvasir-instrument-boxes,linear_det,n:50,vitb biomedclip,0.1248
 det/kvasir-instrument-boxes,linear_det,n:50,vitb mae to endovit,0.0433
 det/kvasir-instrument-boxes,linear_det,n:50,vitb dino to endossl,-0.0071
+det/kvasir-instrument-boxes,linear_det,n:50,architecture untrained,-0.0516
 det/kvasir-instrument-boxes,linear_det,n:50,architecture labels,0.0209
 det/kvasir-seg-boxes,linear_det,full,rn50 labels,0.3177
 det/kvasir-seg-boxes,linear_det,full,rn50 dino,0.3168
 det/kvasir-seg-boxes,linear_det,full,rn50 labels vs dino,0.0009
 det/kvasir-seg-boxes,linear_det,full,rn50 endoscopy dino,0.1631
 det/kvasir-seg-boxes,linear_det,full,rn50 endoscopy vs labels,0.1622
+det/kvasir-seg-boxes,linear_det,full,vitb labels,0.2994
+det/kvasir-seg-boxes,linear_det,full,vitb dino,0.4073
+det/kvasir-seg-boxes,linear_det,full,vitb mae,0.4057
+det/kvasir-seg-boxes,linear_det,full,vitb mocov3,0.3852
+det/kvasir-seg-boxes,linear_det,full,vitb biomedclip,0.3325
 det/kvasir-seg-boxes,linear_det,full,vitb mae to endovit,-0.0724
 det/kvasir-seg-boxes,linear_det,full,vitb dino to endossl,0.033
+det/kvasir-seg-boxes,linear_det,full,architecture untrained,-0.0772
 det/kvasir-seg-boxes,linear_det,full,architecture labels,-0.0956
 det/kvasir-seg-boxes,linear_det,n:10,rn50 labels,0.049
 det/kvasir-seg-boxes,linear_det,n:10,rn50 dino,0.0593
 det/kvasir-seg-boxes,linear_det,n:10,rn50 labels vs dino,-0.0103
 det/kvasir-seg-boxes,linear_det,n:10,rn50 endoscopy dino,0.0642
 det/kvasir-seg-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0745
+det/kvasir-seg-boxes,linear_det,n:10,vitb labels,0.0447
+det/kvasir-seg-boxes,linear_det,n:10,vitb dino,0.0836
+det/kvasir-seg-boxes,linear_det,n:10,vitb mae,0.07
+det/kvasir-seg-boxes,linear_det,n:10,vitb mocov3,0.0799
+det/kvasir-seg-boxes,linear_det,n:10,vitb biomedclip,0.0583
 det/kvasir-seg-boxes,linear_det,n:10,vitb mae to endovit,-0.011
 det/kvasir-seg-boxes,linear_det,n:10,vitb dino to endossl,0.0236
+det/kvasir-seg-boxes,linear_det,n:10,architecture untrained,-0.0195
 det/kvasir-seg-boxes,linear_det,n:10,architecture labels,-0.0238
 det/kvasir-seg-boxes,linear_det,n:100,rn50 labels,0.1948
 det/kvasir-seg-boxes,linear_det,n:100,rn50 dino,0.186
 det/kvasir-seg-boxes,linear_det,n:100,rn50 labels vs dino,0.0088
 det/kvasir-seg-boxes,linear_det,n:100,rn50 endoscopy dino,0.1352
 det/kvasir-seg-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.1264
+det/kvasir-seg-boxes,linear_det,n:100,vitb labels,0.1729
+det/kvasir-seg-boxes,linear_det,n:100,vitb dino,0.2663
+det/kvasir-seg-boxes,linear_det,n:100,vitb mae,0.2915
+det/kvasir-seg-boxes,linear_det,n:100,vitb mocov3,0.2157
+det/kvasir-seg-boxes,linear_det,n:100,vitb biomedclip,0.1986
 det/kvasir-seg-boxes,linear_det,n:100,vitb mae to endovit,-0.0665
 det/kvasir-seg-boxes,linear_det,n:100,vitb dino to endossl,0.0362
+det/kvasir-seg-boxes,linear_det,n:100,architecture untrained,-0.0593
 det/kvasir-seg-boxes,linear_det,n:100,architecture labels,-0.0812
 det/kvasir-seg-boxes,linear_det,n:50,rn50 labels,0.1094
 det/kvasir-seg-boxes,linear_det,n:50,rn50 dino,0.1348
 det/kvasir-seg-boxes,linear_det,n:50,rn50 labels vs dino,-0.0255
 det/kvasir-seg-boxes,linear_det,n:50,rn50 endoscopy dino,0.1019
 det/kvasir-seg-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.1274
+det/kvasir-seg-boxes,linear_det,n:50,vitb labels,0.13
+det/kvasir-seg-boxes,linear_det,n:50,vitb dino,0.1812
+det/kvasir-seg-boxes,linear_det,n:50,vitb mae,0.2236
+det/kvasir-seg-boxes,linear_det,n:50,vitb mocov3,0.1707
+det/kvasir-seg-boxes,linear_det,n:50,vitb biomedclip,0.1486
 det/kvasir-seg-boxes,linear_det,n:50,vitb mae to endovit,-0.0615
 det/kvasir-seg-boxes,linear_det,n:50,vitb dino to endossl,0.0573
+det/kvasir-seg-boxes,linear_det,n:50,architecture untrained,-0.0614
 det/kvasir-seg-boxes,linear_det,n:50,architecture labels,-0.0408
 det/polypdb-bli-boxes,linear_det,full,rn50 labels,0.1362
 det/polypdb-bli-boxes,linear_det,full,rn50 dino,0.024
 det/polypdb-bli-boxes,linear_det,full,rn50 labels vs dino,0.1122
 det/polypdb-bli-boxes,linear_det,full,rn50 endoscopy dino,0.1142
 det/polypdb-bli-boxes,linear_det,full,rn50 endoscopy vs labels,0.002
+det/polypdb-bli-boxes,linear_det,full,vitb labels,0.1005
+det/polypdb-bli-boxes,linear_det,full,vitb dino,0.0286
+det/polypdb-bli-boxes,linear_det,full,vitb mae,0.0802
+det/polypdb-bli-boxes,linear_det,full,vitb mocov3,0.1326
+det/polypdb-bli-boxes,linear_det,full,vitb biomedclip,0.0926
 det/polypdb-bli-boxes,linear_det,full,vitb mae to endovit,-0.0502
 det/polypdb-bli-boxes,linear_det,full,vitb dino to endossl,0.086
+det/polypdb-bli-boxes,linear_det,full,architecture untrained,0.0015
 det/polypdb-bli-boxes,linear_det,full,architecture labels,-0.0342
 det/polypdb-bli-boxes,linear_det,n:10,rn50 labels,0.0128
 det/polypdb-bli-boxes,linear_det,n:10,rn50 dino,0.0692
 det/polypdb-bli-boxes,linear_det,n:10,rn50 labels vs dino,-0.0565
 det/polypdb-bli-boxes,linear_det,n:10,rn50 endoscopy dino,-0.0362
 det/polypdb-bli-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0203
+det/polypdb-bli-boxes,linear_det,n:10,vitb labels,0.0814
+det/polypdb-bli-boxes,linear_det,n:10,vitb dino,0.0548
+det/polypdb-bli-boxes,linear_det,n:10,vitb mae,0.0798
+det/polypdb-bli-boxes,linear_det,n:10,vitb mocov3,0.0446
+det/polypdb-bli-boxes,linear_det,n:10,vitb biomedclip,0.0458
 det/polypdb-bli-boxes,linear_det,n:10,vitb mae to endovit,-0.0704
 det/polypdb-bli-boxes,linear_det,n:10,vitb dino to endossl,-0.0028
+det/polypdb-bli-boxes,linear_det,n:10,architecture untrained,0.0023
 det/polypdb-bli-boxes,linear_det,n:10,architecture labels,0.0709
 det/polypdb-fice-boxes,linear_det,full,rn50 labels,0.117
 det/polypdb-fice-boxes,linear_det,full,rn50 dino,0.0795
 det/polypdb-fice-boxes,linear_det,full,rn50 labels vs dino,0.0374
 det/polypdb-fice-boxes,linear_det,full,rn50 endoscopy dino,0.1657
 det/polypdb-fice-boxes,linear_det,full,rn50 endoscopy vs labels,0.1282
+det/polypdb-fice-boxes,linear_det,full,vitb labels,0.3045
+det/polypdb-fice-boxes,linear_det,full,vitb dino,0.1446
+det/polypdb-fice-boxes,linear_det,full,vitb mae,0.2206
+det/polypdb-fice-boxes,linear_det,full,vitb mocov3,0.1367
+det/polypdb-fice-boxes,linear_det,full,vitb biomedclip,0.1656
 det/polypdb-fice-boxes,linear_det,full,vitb mae to endovit,-0.0683
 det/polypdb-fice-boxes,linear_det,full,vitb dino to endossl,0.1779
+det/polypdb-fice-boxes,linear_det,full,architecture untrained,-0.0176
 det/polypdb-fice-boxes,linear_det,full,architecture labels,0.1699
 det/polypdb-fice-boxes,linear_det,n:10,rn50 labels,0.0657
 det/polypdb-fice-boxes,linear_det,n:10,rn50 dino,0.0859
 det/polypdb-fice-boxes,linear_det,n:10,rn50 labels vs dino,-0.0202
 det/polypdb-fice-boxes,linear_det,n:10,rn50 endoscopy dino,0.0999
 det/polypdb-fice-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.12
+det/polypdb-fice-boxes,linear_det,n:10,vitb labels,0.0791
+det/polypdb-fice-boxes,linear_det,n:10,vitb dino,0.0958
+det/polypdb-fice-boxes,linear_det,n:10,vitb mae,0.0867
+det/polypdb-fice-boxes,linear_det,n:10,vitb mocov3,0.0648
+det/polypdb-fice-boxes,linear_det,n:10,vitb biomedclip,0.073
 det/polypdb-fice-boxes,linear_det,n:10,vitb mae to endovit,0.0063
 det/polypdb-fice-boxes,linear_det,n:10,vitb dino to endossl,0.0916
+det/polypdb-fice-boxes,linear_det,n:10,architecture untrained,0.0002
 det/polypdb-fice-boxes,linear_det,n:10,architecture labels,0.0136
 det/polypdb-lci-boxes,linear_det,full,rn50 labels,0.1762
 det/polypdb-lci-boxes,linear_det,full,rn50 dino,0.1838
 det/polypdb-lci-boxes,linear_det,full,rn50 labels vs dino,-0.0076
 det/polypdb-lci-boxes,linear_det,full,rn50 endoscopy dino,0.2803
 det/polypdb-lci-boxes,linear_det,full,rn50 endoscopy vs labels,0.2879
+det/polypdb-lci-boxes,linear_det,full,vitb labels,0.0837
+det/polypdb-lci-boxes,linear_det,full,vitb dino,0.2429
+det/polypdb-lci-boxes,linear_det,full,vitb mae,0.1284
+det/polypdb-lci-boxes,linear_det,full,vitb mocov3,0.3419
+det/polypdb-lci-boxes,linear_det,full,vitb biomedclip,0.2396
 det/polypdb-lci-boxes,linear_det,full,vitb mae to endovit,-0.0802
 det/polypdb-lci-boxes,linear_det,full,vitb dino to endossl,-0.0566
+det/polypdb-lci-boxes,linear_det,full,architecture untrained,-0.0646
 det/polypdb-lci-boxes,linear_det,full,architecture labels,-0.1571
 det/polypdb-lci-boxes,linear_det,n:10,rn50 labels,0.0379
 det/polypdb-lci-boxes,linear_det,n:10,rn50 dino,0.0658
 det/polypdb-lci-boxes,linear_det,n:10,rn50 labels vs dino,-0.0279
 det/polypdb-lci-boxes,linear_det,n:10,rn50 endoscopy dino,0.1239
 det/polypdb-lci-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.1518
+det/polypdb-lci-boxes,linear_det,n:10,vitb labels,0.0428
+det/polypdb-lci-boxes,linear_det,n:10,vitb dino,0.1152
+det/polypdb-lci-boxes,linear_det,n:10,vitb mae,0.0915
+det/polypdb-lci-boxes,linear_det,n:10,vitb mocov3,0.0441
+det/polypdb-lci-boxes,linear_det,n:10,vitb biomedclip,0.1274
 det/polypdb-lci-boxes,linear_det,n:10,vitb mae to endovit,-0.0325
 det/polypdb-lci-boxes,linear_det,n:10,vitb dino to endossl,-0.046
+det/polypdb-lci-boxes,linear_det,n:10,architecture untrained,-0.0082
 det/polypdb-lci-boxes,linear_det,n:10,architecture labels,-0.0033
 det/polypdb-nbi-boxes,linear_det,full,rn50 labels,0.1192
 det/polypdb-nbi-boxes,linear_det,full,rn50 dino,0.1391
 det/polypdb-nbi-boxes,linear_det,full,rn50 labels vs dino,-0.0199
 det/polypdb-nbi-boxes,linear_det,full,rn50 endoscopy dino,0.1656
 det/polypdb-nbi-boxes,linear_det,full,rn50 endoscopy vs labels,0.1855
+det/polypdb-nbi-boxes,linear_det,full,vitb labels,0.0958
+det/polypdb-nbi-boxes,linear_det,full,vitb dino,0.2863
+det/polypdb-nbi-boxes,linear_det,full,vitb mae,0.2627
+det/polypdb-nbi-boxes,linear_det,full,vitb mocov3,0.1677
+det/polypdb-nbi-boxes,linear_det,full,vitb biomedclip,0.0929
 det/polypdb-nbi-boxes,linear_det,full,vitb mae to endovit,-0.1317
 det/polypdb-nbi-boxes,linear_det,full,vitb dino to endossl,-0.0701
+det/polypdb-nbi-boxes,linear_det,full,architecture untrained,-0.0147
 det/polypdb-nbi-boxes,linear_det,full,architecture labels,-0.0382
 det/polypdb-nbi-boxes,linear_det,n:10,rn50 labels,0.0418
 det/polypdb-nbi-boxes,linear_det,n:10,rn50 dino,0.0513
 det/polypdb-nbi-boxes,linear_det,n:10,rn50 labels vs dino,-0.0095
 det/polypdb-nbi-boxes,linear_det,n:10,rn50 endoscopy dino,0.037
 det/polypdb-nbi-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0465
+det/polypdb-nbi-boxes,linear_det,n:10,vitb labels,0.0201
+det/polypdb-nbi-boxes,linear_det,n:10,vitb dino,0.0662
+det/polypdb-nbi-boxes,linear_det,n:10,vitb mae,0.0685
+det/polypdb-nbi-boxes,linear_det,n:10,vitb mocov3,0.0547
+det/polypdb-nbi-boxes,linear_det,n:10,vitb biomedclip,0.0196
 det/polypdb-nbi-boxes,linear_det,n:10,vitb mae to endovit,-0.0125
 det/polypdb-nbi-boxes,linear_det,n:10,vitb dino to endossl,-0.0035
+det/polypdb-nbi-boxes,linear_det,n:10,architecture untrained,-0.0179
 det/polypdb-nbi-boxes,linear_det,n:10,architecture labels,-0.0396
 det/polypdb-nbi-boxes,linear_det,n:100,rn50 labels,0.1166
 det/polypdb-nbi-boxes,linear_det,n:100,rn50 dino,0.1233
 det/polypdb-nbi-boxes,linear_det,n:100,rn50 labels vs dino,-0.0067
 det/polypdb-nbi-boxes,linear_det,n:100,rn50 endoscopy dino,0.1513
 det/polypdb-nbi-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.158
+det/polypdb-nbi-boxes,linear_det,n:100,vitb labels,0.0558
+det/polypdb-nbi-boxes,linear_det,n:100,vitb dino,0.2454
+det/polypdb-nbi-boxes,linear_det,n:100,vitb mae,0.2322
+det/polypdb-nbi-boxes,linear_det,n:100,vitb mocov3,0.1816
+det/polypdb-nbi-boxes,linear_det,n:100,vitb biomedclip,0.1112
 det/polypdb-nbi-boxes,linear_det,n:100,vitb mae to endovit,-0.0694
 det/polypdb-nbi-boxes,linear_det,n:100,vitb dino to endossl,-0.0424
+det/polypdb-nbi-boxes,linear_det,n:100,architecture untrained,-0.0254
 det/polypdb-nbi-boxes,linear_det,n:100,architecture labels,-0.0861
 det/polypdb-nbi-boxes,linear_det,n:50,rn50 labels,0.1417
 det/polypdb-nbi-boxes,linear_det,n:50,rn50 dino,0.0887
 det/polypdb-nbi-boxes,linear_det,n:50,rn50 labels vs dino,0.053
 det/polypdb-nbi-boxes,linear_det,n:50,rn50 endoscopy dino,0.1049
 det/polypdb-nbi-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.0518
+det/polypdb-nbi-boxes,linear_det,n:50,vitb labels,0.1076
+det/polypdb-nbi-boxes,linear_det,n:50,vitb dino,0.1132
+det/polypdb-nbi-boxes,linear_det,n:50,vitb mae,0.1266
+det/polypdb-nbi-boxes,linear_det,n:50,vitb mocov3,0.1252
+det/polypdb-nbi-boxes,linear_det,n:50,vitb biomedclip,0.0449
 det/polypdb-nbi-boxes,linear_det,n:50,vitb mae to endovit,0.0192
 det/polypdb-nbi-boxes,linear_det,n:50,vitb dino to endossl,0.0535
+det/polypdb-nbi-boxes,linear_det,n:50,architecture untrained,0.0181
 det/polypdb-nbi-boxes,linear_det,n:50,architecture labels,-0.016
 det/polypdb-wli-boxes,linear_det,full,rn50 labels,0.2949
 det/polypdb-wli-boxes,linear_det,full,rn50 dino,0.3361
 det/polypdb-wli-boxes,linear_det,full,rn50 labels vs dino,-0.0412
 det/polypdb-wli-boxes,linear_det,full,rn50 endoscopy dino,0.1904
 det/polypdb-wli-boxes,linear_det,full,rn50 endoscopy vs labels,0.2316
+det/polypdb-wli-boxes,linear_det,full,vitb labels,0.2698
+det/polypdb-wli-boxes,linear_det,full,vitb dino,0.3808
+det/polypdb-wli-boxes,linear_det,full,vitb mae,0.3726
+det/polypdb-wli-boxes,linear_det,full,vitb mocov3,0.3362
+det/polypdb-wli-boxes,linear_det,full,vitb biomedclip,0.2792
 det/polypdb-wli-boxes,linear_det,full,vitb mae to endovit,-0.1112
 det/polypdb-wli-boxes,linear_det,full,vitb dino to endossl,-0.0327
+det/polypdb-wli-boxes,linear_det,full,architecture untrained,-0.0278
 det/polypdb-wli-boxes,linear_det,full,architecture labels,-0.0529
 det/polypdb-wli-boxes,linear_det,n:10,rn50 labels,0.0333
 det/polypdb-wli-boxes,linear_det,n:10,rn50 dino,0.0507
 det/polypdb-wli-boxes,linear_det,n:10,rn50 labels vs dino,-0.0175
 det/polypdb-wli-boxes,linear_det,n:10,rn50 endoscopy dino,0.033
 det/polypdb-wli-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0505
+det/polypdb-wli-boxes,linear_det,n:10,vitb labels,0.0231
+det/polypdb-wli-boxes,linear_det,n:10,vitb dino,0.0385
+det/polypdb-wli-boxes,linear_det,n:10,vitb mae,0.0495
+det/polypdb-wli-boxes,linear_det,n:10,vitb mocov3,0.049
+det/polypdb-wli-boxes,linear_det,n:10,vitb biomedclip,0.0373
 det/polypdb-wli-boxes,linear_det,n:10,vitb mae to endovit,-0.0189
 det/polypdb-wli-boxes,linear_det,n:10,vitb dino to endossl,0.0147
+det/polypdb-wli-boxes,linear_det,n:10,architecture untrained,-0.0038
 det/polypdb-wli-boxes,linear_det,n:10,architecture labels,-0.014
 det/polypdb-wli-boxes,linear_det,n:100,rn50 labels,0.1397
 det/polypdb-wli-boxes,linear_det,n:100,rn50 dino,0.1616
 det/polypdb-wli-boxes,linear_det,n:100,rn50 labels vs dino,-0.0218
 det/polypdb-wli-boxes,linear_det,n:100,rn50 endoscopy dino,0.1178
 det/polypdb-wli-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.1397
+det/polypdb-wli-boxes,linear_det,n:100,vitb labels,0.1224
+det/polypdb-wli-boxes,linear_det,n:100,vitb dino,0.1684
+det/polypdb-wli-boxes,linear_det,n:100,vitb mae,0.1812
+det/polypdb-wli-boxes,linear_det,n:100,vitb mocov3,0.1652
+det/polypdb-wli-boxes,linear_det,n:100,vitb biomedclip,0.1316
 det/polypdb-wli-boxes,linear_det,n:100,vitb mae to endovit,-0.0566
 det/polypdb-wli-boxes,linear_det,n:100,vitb dino to endossl,0.0338
+det/polypdb-wli-boxes,linear_det,n:100,architecture untrained,-0.0164
 det/polypdb-wli-boxes,linear_det,n:100,architecture labels,-0.0337
 det/polypdb-wli-boxes,linear_det,n:50,rn50 labels,0.0882
 det/polypdb-wli-boxes,linear_det,n:50,rn50 dino,0.0997
 det/polypdb-wli-boxes,linear_det,n:50,rn50 labels vs dino,-0.0115
 det/polypdb-wli-boxes,linear_det,n:50,rn50 endoscopy dino,0.0974
 det/polypdb-wli-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.1089
+det/polypdb-wli-boxes,linear_det,n:50,vitb labels,0.0824
+det/polypdb-wli-boxes,linear_det,n:50,vitb dino,0.1264
+det/polypdb-wli-boxes,linear_det,n:50,vitb mae,0.1501
+det/polypdb-wli-boxes,linear_det,n:50,vitb mocov3,0.1229
+det/polypdb-wli-boxes,linear_det,n:50,vitb biomedclip,0.0898
 det/polypdb-wli-boxes,linear_det,n:50,vitb mae to endovit,-0.0603
 det/polypdb-wli-boxes,linear_det,n:50,vitb dino to endossl,0.0291
+det/polypdb-wli-boxes,linear_det,n:50,architecture untrained,-0.0127
 det/polypdb-wli-boxes,linear_det,n:50,architecture labels,-0.0186
 det/wcebleedgen-boxes,linear_det,full,rn50 labels,0.031
 det/wcebleedgen-boxes,linear_det,full,rn50 dino,0.0325
 det/wcebleedgen-boxes,linear_det,full,rn50 labels vs dino,-0.0014
 det/wcebleedgen-boxes,linear_det,full,rn50 endoscopy dino,-0.0106
 det/wcebleedgen-boxes,linear_det,full,rn50 endoscopy vs labels,-0.0092
+det/wcebleedgen-boxes,linear_det,full,vitb labels,0.0682
+det/wcebleedgen-boxes,linear_det,full,vitb dino,0.0677
+det/wcebleedgen-boxes,linear_det,full,vitb mae,0.1165
+det/wcebleedgen-boxes,linear_det,full,vitb mocov3,0.1062
+det/wcebleedgen-boxes,linear_det,full,vitb biomedclip,0.0926
 det/wcebleedgen-boxes,linear_det,full,vitb mae to endovit,-0.0123
 det/wcebleedgen-boxes,linear_det,full,vitb dino to endossl,0.0289
+det/wcebleedgen-boxes,linear_det,full,architecture untrained,-0.0226
 det/wcebleedgen-boxes,linear_det,full,architecture labels,0.0146
 det/wcebleedgen-boxes,linear_det,n:10,rn50 labels,-0.0236
 det/wcebleedgen-boxes,linear_det,n:10,rn50 dino,-0.0235
 det/wcebleedgen-boxes,linear_det,n:10,rn50 labels vs dino,-0.0002
 det/wcebleedgen-boxes,linear_det,n:10,rn50 endoscopy dino,0.0053
 det/wcebleedgen-boxes,linear_det,n:10,rn50 endoscopy vs labels,0.0055
+det/wcebleedgen-boxes,linear_det,n:10,vitb labels,-0.0127
+det/wcebleedgen-boxes,linear_det,n:10,vitb dino,-0.0113
+det/wcebleedgen-boxes,linear_det,n:10,vitb mae,-0.0054
+det/wcebleedgen-boxes,linear_det,n:10,vitb mocov3,-0.0115
+det/wcebleedgen-boxes,linear_det,n:10,vitb biomedclip,-0.0117
 det/wcebleedgen-boxes,linear_det,n:10,vitb mae to endovit,0.0023
 det/wcebleedgen-boxes,linear_det,n:10,vitb dino to endossl,-0.0004
+det/wcebleedgen-boxes,linear_det,n:10,architecture untrained,-0.0073
 det/wcebleedgen-boxes,linear_det,n:10,architecture labels,0.0036
 det/wcebleedgen-boxes,linear_det,n:100,rn50 labels,-0.0174
 det/wcebleedgen-boxes,linear_det,n:100,rn50 dino,-0.0287
 det/wcebleedgen-boxes,linear_det,n:100,rn50 labels vs dino,0.0113
 det/wcebleedgen-boxes,linear_det,n:100,rn50 endoscopy dino,0.019
 det/wcebleedgen-boxes,linear_det,n:100,rn50 endoscopy vs labels,0.0078
+det/wcebleedgen-boxes,linear_det,n:100,vitb labels,0.0173
+det/wcebleedgen-boxes,linear_det,n:100,vitb dino,0.0255
+det/wcebleedgen-boxes,linear_det,n:100,vitb mae,0.0462
+det/wcebleedgen-boxes,linear_det,n:100,vitb mocov3,0.0374
+det/wcebleedgen-boxes,linear_det,n:100,vitb biomedclip,0.0327
 det/wcebleedgen-boxes,linear_det,n:100,vitb mae to endovit,0.0101
 det/wcebleedgen-boxes,linear_det,n:100,vitb dino to endossl,0.0116
+det/wcebleedgen-boxes,linear_det,n:100,architecture untrained,-0.028
 det/wcebleedgen-boxes,linear_det,n:100,architecture labels,0.0067
 det/wcebleedgen-boxes,linear_det,n:50,rn50 labels,-0.0273
 det/wcebleedgen-boxes,linear_det,n:50,rn50 dino,-0.0316
 det/wcebleedgen-boxes,linear_det,n:50,rn50 labels vs dino,0.0043
 det/wcebleedgen-boxes,linear_det,n:50,rn50 endoscopy dino,0.0111
 det/wcebleedgen-boxes,linear_det,n:50,rn50 endoscopy vs labels,0.0068
+det/wcebleedgen-boxes,linear_det,n:50,vitb labels,0.0052
+det/wcebleedgen-boxes,linear_det,n:50,vitb dino,0.0096
+det/wcebleedgen-boxes,linear_det,n:50,vitb mae,0.0103
+det/wcebleedgen-boxes,linear_det,n:50,vitb mocov3,0.0078
+det/wcebleedgen-boxes,linear_det,n:50,vitb biomedclip,0.0112
 det/wcebleedgen-boxes,linear_det,n:50,vitb mae to endovit,0.0242
 det/wcebleedgen-boxes,linear_det,n:50,vitb dino to endossl,-0.0031
+det/wcebleedgen-boxes,linear_det,n:50,architecture untrained,-0.021
 det/wcebleedgen-boxes,linear_det,n:50,architecture labels,0.0115
 ordinal/ai-koda-ov,linear,frac:0.01,rn50 labels,-0.2671
 ordinal/ai-koda-ov,linear,frac:0.01,rn50 dino,-0.2184
 ordinal/ai-koda-ov,linear,frac:0.01,rn50 labels vs dino,-0.0487
 ordinal/ai-koda-ov,linear,frac:0.01,rn50 endoscopy dino,0.1163
 ordinal/ai-koda-ov,linear,frac:0.01,rn50 endoscopy vs labels,0.165
+ordinal/ai-koda-ov,linear,frac:0.01,vitb labels,-0.2215
+ordinal/ai-koda-ov,linear,frac:0.01,vitb dino,-0.2112
+ordinal/ai-koda-ov,linear,frac:0.01,vitb mae,-0.1301
+ordinal/ai-koda-ov,linear,frac:0.01,vitb mocov3,-0.2465
+ordinal/ai-koda-ov,linear,frac:0.01,vitb biomedclip,-0.2258
 ordinal/ai-koda-ov,linear,frac:0.01,vitb mae to endovit,-0.0288
 ordinal/ai-koda-ov,linear,frac:0.01,vitb dino to endossl,0.0718
+ordinal/ai-koda-ov,linear,frac:0.01,architecture untrained,-0.0175
 ordinal/ai-koda-ov,linear,frac:0.01,architecture labels,0.0281
 ordinal/ai-koda-ov,linear,frac:0.1,rn50 labels,-0.1111
 ordinal/ai-koda-ov,linear,frac:0.1,rn50 dino,-0.0745
 ordinal/ai-koda-ov,linear,frac:0.1,rn50 labels vs dino,-0.0365
 ordinal/ai-koda-ov,linear,frac:0.1,rn50 endoscopy dino,0.0356
 ordinal/ai-koda-ov,linear,frac:0.1,rn50 endoscopy vs labels,0.0721
+ordinal/ai-koda-ov,linear,frac:0.1,vitb labels,-0.117
+ordinal/ai-koda-ov,linear,frac:0.1,vitb dino,-0.0781
+ordinal/ai-koda-ov,linear,frac:0.1,vitb mae,-0.0425
+ordinal/ai-koda-ov,linear,frac:0.1,vitb mocov3,-0.055
+ordinal/ai-koda-ov,linear,frac:0.1,vitb biomedclip,-0.059
 ordinal/ai-koda-ov,linear,frac:0.1,vitb mae to endovit,0.0183
 ordinal/ai-koda-ov,linear,frac:0.1,vitb dino to endossl,0.0039
+ordinal/ai-koda-ov,linear,frac:0.1,architecture untrained,0.0006
 ordinal/ai-koda-ov,linear,frac:0.1,architecture labels,-0.0054
 ordinal/ai-koda-ov,linear,full,rn50 labels,-0.0796
 ordinal/ai-koda-ov,linear,full,rn50 dino,-0.0371
 ordinal/ai-koda-ov,linear,full,rn50 labels vs dino,-0.0425
 ordinal/ai-koda-ov,linear,full,rn50 endoscopy dino,0.0101
 ordinal/ai-koda-ov,linear,full,rn50 endoscopy vs labels,0.0526
+ordinal/ai-koda-ov,linear,full,vitb labels,-0.0697
+ordinal/ai-koda-ov,linear,full,vitb dino,-0.0138
+ordinal/ai-koda-ov,linear,full,vitb mae,-0.0061
+ordinal/ai-koda-ov,linear,full,vitb mocov3,-0.0111
+ordinal/ai-koda-ov,linear,full,vitb biomedclip,0.0018
 ordinal/ai-koda-ov,linear,full,vitb mae to endovit,0.0147
 ordinal/ai-koda-ov,linear,full,vitb dino to endossl,0.0004
+ordinal/ai-koda-ov,linear,full,architecture untrained,-0.0269
 ordinal/ai-koda-ov,linear,full,architecture labels,-0.017
 ordinal/ai-koda-ov,linear,shots:1,rn50 labels,-0.2295
 ordinal/ai-koda-ov,linear,shots:1,rn50 dino,-0.1965
 ordinal/ai-koda-ov,linear,shots:1,rn50 labels vs dino,-0.033
 ordinal/ai-koda-ov,linear,shots:1,rn50 endoscopy dino,0.083
 ordinal/ai-koda-ov,linear,shots:1,rn50 endoscopy vs labels,0.116
+ordinal/ai-koda-ov,linear,shots:1,vitb labels,-0.2291
+ordinal/ai-koda-ov,linear,shots:1,vitb dino,-0.1498
+ordinal/ai-koda-ov,linear,shots:1,vitb mae,-0.0867
+ordinal/ai-koda-ov,linear,shots:1,vitb mocov3,-0.1159
+ordinal/ai-koda-ov,linear,shots:1,vitb biomedclip,-0.1972
 ordinal/ai-koda-ov,linear,shots:1,vitb mae to endovit,-0.0087
 ordinal/ai-koda-ov,linear,shots:1,vitb dino to endossl,0.0285
+ordinal/ai-koda-ov,linear,shots:1,architecture untrained,0.0326
 ordinal/ai-koda-ov,linear,shots:1,architecture labels,0.033
 ordinal/ai-koda-ov,linear,shots:10,rn50 labels,-0.2391
 ordinal/ai-koda-ov,linear,shots:10,rn50 dino,-0.1441
 ordinal/ai-koda-ov,linear,shots:10,rn50 labels vs dino,-0.095
 ordinal/ai-koda-ov,linear,shots:10,rn50 endoscopy dino,0.0964
 ordinal/ai-koda-ov,linear,shots:10,rn50 endoscopy vs labels,0.1914
+ordinal/ai-koda-ov,linear,shots:10,vitb labels,-0.2216
+ordinal/ai-koda-ov,linear,shots:10,vitb dino,-0.1211
+ordinal/ai-koda-ov,linear,shots:10,vitb mae,-0.0773
+ordinal/ai-koda-ov,linear,shots:10,vitb mocov3,-0.1127
+ordinal/ai-koda-ov,linear,shots:10,vitb biomedclip,-0.12
 ordinal/ai-koda-ov,linear,shots:10,vitb mae to endovit,0.0233
 ordinal/ai-koda-ov,linear,shots:10,vitb dino to endossl,0.0207
+ordinal/ai-koda-ov,linear,shots:10,architecture untrained,0.0015
 ordinal/ai-koda-ov,linear,shots:10,architecture labels,0.019
 ordinal/ai-koda-ov,linear,shots:5,rn50 labels,-0.2234
 ordinal/ai-koda-ov,linear,shots:5,rn50 dino,-0.1463
 ordinal/ai-koda-ov,linear,shots:5,rn50 labels vs dino,-0.0771
 ordinal/ai-koda-ov,linear,shots:5,rn50 endoscopy dino,0.0984
 ordinal/ai-koda-ov,linear,shots:5,rn50 endoscopy vs labels,0.1755
+ordinal/ai-koda-ov,linear,shots:5,vitb labels,-0.2067
+ordinal/ai-koda-ov,linear,shots:5,vitb dino,-0.1189
+ordinal/ai-koda-ov,linear,shots:5,vitb mae,-0.1015
+ordinal/ai-koda-ov,linear,shots:5,vitb mocov3,-0.1183
+ordinal/ai-koda-ov,linear,shots:5,vitb biomedclip,-0.1679
 ordinal/ai-koda-ov,linear,shots:5,vitb mae to endovit,0.0363
 ordinal/ai-koda-ov,linear,shots:5,vitb dino to endossl,-0.0222
+ordinal/ai-koda-ov,linear,shots:5,architecture untrained,0.0141
 ordinal/ai-koda-ov,linear,shots:5,architecture labels,0.0308
 ordinal/ai-koda-vm,linear,frac:0.01,rn50 labels,-0.1344
 ordinal/ai-koda-vm,linear,frac:0.01,rn50 dino,-0.0989
 ordinal/ai-koda-vm,linear,frac:0.01,rn50 labels vs dino,-0.0354
 ordinal/ai-koda-vm,linear,frac:0.01,rn50 endoscopy dino,0.0117
 ordinal/ai-koda-vm,linear,frac:0.01,rn50 endoscopy vs labels,0.0472
+ordinal/ai-koda-vm,linear,frac:0.01,vitb labels,-0.1819
+ordinal/ai-koda-vm,linear,frac:0.01,vitb dino,-0.1803
+ordinal/ai-koda-vm,linear,frac:0.01,vitb mae,-0.0079
+ordinal/ai-koda-vm,linear,frac:0.01,vitb mocov3,-0.1944
+ordinal/ai-koda-vm,linear,frac:0.01,vitb biomedclip,-0.0823
 ordinal/ai-koda-vm,linear,frac:0.01,vitb mae to endovit,-0.0816
 ordinal/ai-koda-vm,linear,frac:0.01,vitb dino to endossl,0.0606
+ordinal/ai-koda-vm,linear,frac:0.01,architecture untrained,0.0608
 ordinal/ai-koda-vm,linear,frac:0.01,architecture labels,0.0133
 ordinal/ai-koda-vm,linear,frac:0.1,rn50 labels,0.0266
 ordinal/ai-koda-vm,linear,frac:0.1,rn50 dino,0.039
 ordinal/ai-koda-vm,linear,frac:0.1,rn50 labels vs dino,-0.0123
 ordinal/ai-koda-vm,linear,frac:0.1,rn50 endoscopy dino,0.0672
 ordinal/ai-koda-vm,linear,frac:0.1,rn50 endoscopy vs labels,0.0795
+ordinal/ai-koda-vm,linear,frac:0.1,vitb labels,-0.0635
+ordinal/ai-koda-vm,linear,frac:0.1,vitb dino,-0.0638
+ordinal/ai-koda-vm,linear,frac:0.1,vitb mae,-0.0136
+ordinal/ai-koda-vm,linear,frac:0.1,vitb mocov3,-0.0779
+ordinal/ai-koda-vm,linear,frac:0.1,vitb biomedclip,-0.0665
 ordinal/ai-koda-vm,linear,frac:0.1,vitb mae to endovit,-0.0175
 ordinal/ai-koda-vm,linear,frac:0.1,vitb dino to endossl,0.0413
+ordinal/ai-koda-vm,linear,frac:0.1,architecture untrained,0.1118
 ordinal/ai-koda-vm,linear,frac:0.1,architecture labels,0.0216
 ordinal/ai-koda-vm,linear,full,rn50 labels,-0.0373
 ordinal/ai-koda-vm,linear,full,rn50 dino,-0.0213
 ordinal/ai-koda-vm,linear,full,rn50 labels vs dino,-0.016
 ordinal/ai-koda-vm,linear,full,rn50 endoscopy dino,0.039
 ordinal/ai-koda-vm,linear,full,rn50 endoscopy vs labels,0.055
+ordinal/ai-koda-vm,linear,full,vitb labels,-0.0299
+ordinal/ai-koda-vm,linear,full,vitb dino,-0.0013
+ordinal/ai-koda-vm,linear,full,vitb mae,-0.0009
+ordinal/ai-koda-vm,linear,full,vitb mocov3,-0.0267
+ordinal/ai-koda-vm,linear,full,vitb biomedclip,-0.0336
 ordinal/ai-koda-vm,linear,full,vitb mae to endovit,0.0057
 ordinal/ai-koda-vm,linear,full,vitb dino to endossl,-0.0047
+ordinal/ai-koda-vm,linear,full,architecture untrained,0.0081
 ordinal/ai-koda-vm,linear,full,architecture labels,0.0155
 ordinal/ai-koda-vm,linear,shots:1,rn50 labels,-0.0686
 ordinal/ai-koda-vm,linear,shots:1,rn50 dino,-0.0316
 ordinal/ai-koda-vm,linear,shots:1,rn50 labels vs dino,-0.037
 ordinal/ai-koda-vm,linear,shots:1,rn50 endoscopy dino,0.0381
 ordinal/ai-koda-vm,linear,shots:1,rn50 endoscopy vs labels,0.075
+ordinal/ai-koda-vm,linear,shots:1,vitb labels,-0.1483
+ordinal/ai-koda-vm,linear,shots:1,vitb dino,-0.1602
+ordinal/ai-koda-vm,linear,shots:1,vitb mae,-0.038
+ordinal/ai-koda-vm,linear,shots:1,vitb mocov3,-0.1455
+ordinal/ai-koda-vm,linear,shots:1,vitb biomedclip,-0.1182
 ordinal/ai-koda-vm,linear,shots:1,vitb mae to endovit,-0.0004
 ordinal/ai-koda-vm,linear,shots:1,vitb dino to endossl,0.0731
+ordinal/ai-koda-vm,linear,shots:1,architecture untrained,0.1493
 ordinal/ai-koda-vm,linear,shots:1,architecture labels,0.0695
 ordinal/ai-koda-vm,linear,shots:10,rn50 labels,-0.0836
 ordinal/ai-koda-vm,linear,shots:10,rn50 dino,-0.0137
 ordinal/ai-koda-vm,linear,shots:10,rn50 labels vs dino,-0.0699
 ordinal/ai-koda-vm,linear,shots:10,rn50 endoscopy dino,0.049
 ordinal/ai-koda-vm,linear,shots:10,rn50 endoscopy vs labels,0.1189
+ordinal/ai-koda-vm,linear,shots:10,vitb labels,-0.1068
+ordinal/ai-koda-vm,linear,shots:10,vitb dino,-0.0721
+ordinal/ai-koda-vm,linear,shots:10,vitb mae,-0.0271
+ordinal/ai-koda-vm,linear,shots:10,vitb mocov3,-0.0722
+ordinal/ai-koda-vm,linear,shots:10,vitb biomedclip,-0.0806
 ordinal/ai-koda-vm,linear,shots:10,vitb mae to endovit,0.0197
 ordinal/ai-koda-vm,linear,shots:10,vitb dino to endossl,0.0247
+ordinal/ai-koda-vm,linear,shots:10,architecture untrained,0.0772
 ordinal/ai-koda-vm,linear,shots:10,architecture labels,0.054
 ordinal/ai-koda-vm,linear,shots:5,rn50 labels,-0.1135
 ordinal/ai-koda-vm,linear,shots:5,rn50 dino,-0.0453
 ordinal/ai-koda-vm,linear,shots:5,rn50 labels vs dino,-0.0682
 ordinal/ai-koda-vm,linear,shots:5,rn50 endoscopy dino,0.0633
 ordinal/ai-koda-vm,linear,shots:5,rn50 endoscopy vs labels,0.1315
+ordinal/ai-koda-vm,linear,shots:5,vitb labels,-0.1594
+ordinal/ai-koda-vm,linear,shots:5,vitb dino,-0.126
+ordinal/ai-koda-vm,linear,shots:5,vitb mae,-0.0367
+ordinal/ai-koda-vm,linear,shots:5,vitb mocov3,-0.1219
+ordinal/ai-koda-vm,linear,shots:5,vitb biomedclip,-0.1026
 ordinal/ai-koda-vm,linear,shots:5,vitb mae to endovit,0.0116
 ordinal/ai-koda-vm,linear,shots:5,vitb dino to endossl,0.0563
+ordinal/ai-koda-vm,linear,shots:5,architecture untrained,0.114
 ordinal/ai-koda-vm,linear,shots:5,architecture labels,0.0681
 ordinal/hyperkvasir-uc,linear,frac:0.01,rn50 labels,-0.0309
 ordinal/hyperkvasir-uc,linear,frac:0.01,rn50 dino,0.009
 ordinal/hyperkvasir-uc,linear,frac:0.01,rn50 labels vs dino,-0.0399
 ordinal/hyperkvasir-uc,linear,frac:0.01,rn50 endoscopy dino,0.1365
 ordinal/hyperkvasir-uc,linear,frac:0.01,rn50 endoscopy vs labels,0.1765
+ordinal/hyperkvasir-uc,linear,frac:0.01,vitb labels,0.1193
+ordinal/hyperkvasir-uc,linear,frac:0.01,vitb dino,0.139
+ordinal/hyperkvasir-uc,linear,frac:0.01,vitb mae,0.0382
+ordinal/hyperkvasir-uc,linear,frac:0.01,vitb mocov3,0.1345
+ordinal/hyperkvasir-uc,linear,frac:0.01,vitb biomedclip,0.1593
 ordinal/hyperkvasir-uc,linear,frac:0.01,vitb mae to endovit,0.0117
 ordinal/hyperkvasir-uc,linear,frac:0.01,vitb dino to endossl,0.0305
+ordinal/hyperkvasir-uc,linear,frac:0.01,architecture untrained,-0.0693
 ordinal/hyperkvasir-uc,linear,frac:0.01,architecture labels,0.081
 ordinal/hyperkvasir-uc,linear,frac:0.1,rn50 labels,0.0463
 ordinal/hyperkvasir-uc,linear,frac:0.1,rn50 dino,0.0245
 ordinal/hyperkvasir-uc,linear,frac:0.1,rn50 labels vs dino,0.0218
 ordinal/hyperkvasir-uc,linear,frac:0.1,rn50 endoscopy dino,0.1465
 ordinal/hyperkvasir-uc,linear,frac:0.1,rn50 endoscopy vs labels,0.1247
+ordinal/hyperkvasir-uc,linear,frac:0.1,vitb labels,0.0845
+ordinal/hyperkvasir-uc,linear,frac:0.1,vitb dino,0.1017
+ordinal/hyperkvasir-uc,linear,frac:0.1,vitb mae,0.0664
+ordinal/hyperkvasir-uc,linear,frac:0.1,vitb mocov3,0.0955
+ordinal/hyperkvasir-uc,linear,frac:0.1,vitb biomedclip,0.128
 ordinal/hyperkvasir-uc,linear,frac:0.1,vitb mae to endovit,-0.0189
 ordinal/hyperkvasir-uc,linear,frac:0.1,vitb dino to endossl,0.0766
+ordinal/hyperkvasir-uc,linear,frac:0.1,architecture untrained,0.0086
 ordinal/hyperkvasir-uc,linear,frac:0.1,architecture labels,0.0468
 ordinal/hyperkvasir-uc,linear,full,rn50 labels,0.1042
 ordinal/hyperkvasir-uc,linear,full,rn50 dino,0.1772
 ordinal/hyperkvasir-uc,linear,full,rn50 labels vs dino,-0.073
 ordinal/hyperkvasir-uc,linear,full,rn50 endoscopy dino,0.0421
 ordinal/hyperkvasir-uc,linear,full,rn50 endoscopy vs labels,0.1151
+ordinal/hyperkvasir-uc,linear,full,vitb labels,0.1057
+ordinal/hyperkvasir-uc,linear,full,vitb dino,0.1306
+ordinal/hyperkvasir-uc,linear,full,vitb mae,0.1251
+ordinal/hyperkvasir-uc,linear,full,vitb mocov3,0.0984
+ordinal/hyperkvasir-uc,linear,full,vitb biomedclip,0.1012
 ordinal/hyperkvasir-uc,linear,full,vitb mae to endovit,-0.0208
 ordinal/hyperkvasir-uc,linear,full,vitb dino to endossl,0.0035
+ordinal/hyperkvasir-uc,linear,full,architecture untrained,0.055
 ordinal/hyperkvasir-uc,linear,full,architecture labels,0.0564
 ordinal/hyperkvasir-uc,linear,shots:1,rn50 labels,-0.0309
 ordinal/hyperkvasir-uc,linear,shots:1,rn50 dino,0.009
 ordinal/hyperkvasir-uc,linear,shots:1,rn50 labels vs dino,-0.0399
 ordinal/hyperkvasir-uc,linear,shots:1,rn50 endoscopy dino,0.1365
 ordinal/hyperkvasir-uc,linear,shots:1,rn50 endoscopy vs labels,0.1765
+ordinal/hyperkvasir-uc,linear,shots:1,vitb labels,0.1193
+ordinal/hyperkvasir-uc,linear,shots:1,vitb dino,0.139
+ordinal/hyperkvasir-uc,linear,shots:1,vitb mae,0.0382
+ordinal/hyperkvasir-uc,linear,shots:1,vitb mocov3,0.1345
+ordinal/hyperkvasir-uc,linear,shots:1,vitb biomedclip,0.1593
 ordinal/hyperkvasir-uc,linear,shots:1,vitb mae to endovit,0.0117
 ordinal/hyperkvasir-uc,linear,shots:1,vitb dino to endossl,0.0305
+ordinal/hyperkvasir-uc,linear,shots:1,architecture untrained,-0.0693
 ordinal/hyperkvasir-uc,linear,shots:1,architecture labels,0.081
 ordinal/hyperkvasir-uc,linear,shots:10,rn50 labels,0.049
 ordinal/hyperkvasir-uc,linear,shots:10,rn50 dino,0.1213
 ordinal/hyperkvasir-uc,linear,shots:10,rn50 labels vs dino,-0.0723
 ordinal/hyperkvasir-uc,linear,shots:10,rn50 endoscopy dino,0.0669
 ordinal/hyperkvasir-uc,linear,shots:10,rn50 endoscopy vs labels,0.1392
+ordinal/hyperkvasir-uc,linear,shots:10,vitb labels,0.1818
+ordinal/hyperkvasir-uc,linear,shots:10,vitb dino,0.1724
+ordinal/hyperkvasir-uc,linear,shots:10,vitb mae,0.1294
+ordinal/hyperkvasir-uc,linear,shots:10,vitb mocov3,0.171
+ordinal/hyperkvasir-uc,linear,shots:10,vitb biomedclip,0.166
 ordinal/hyperkvasir-uc,linear,shots:10,vitb mae to endovit,-0.0024
 ordinal/hyperkvasir-uc,linear,shots:10,vitb dino to endossl,0.0524
+ordinal/hyperkvasir-uc,linear,shots:10,architecture untrained,-0.0462
 ordinal/hyperkvasir-uc,linear,shots:10,architecture labels,0.0866
 ordinal/hyperkvasir-uc,linear,shots:5,rn50 labels,0.0151
 ordinal/hyperkvasir-uc,linear,shots:5,rn50 dino,0.0909
 ordinal/hyperkvasir-uc,linear,shots:5,rn50 labels vs dino,-0.0758
 ordinal/hyperkvasir-uc,linear,shots:5,rn50 endoscopy dino,0.0908
 ordinal/hyperkvasir-uc,linear,shots:5,rn50 endoscopy vs labels,0.1666
+ordinal/hyperkvasir-uc,linear,shots:5,vitb labels,0.1482
+ordinal/hyperkvasir-uc,linear,shots:5,vitb dino,0.1472
+ordinal/hyperkvasir-uc,linear,shots:5,vitb mae,0.0763
+ordinal/hyperkvasir-uc,linear,shots:5,vitb mocov3,0.1427
+ordinal/hyperkvasir-uc,linear,shots:5,vitb biomedclip,0.1734
 ordinal/hyperkvasir-uc,linear,shots:5,vitb mae to endovit,0.0212
 ordinal/hyperkvasir-uc,linear,shots:5,vitb dino to endossl,0.0481
+ordinal/hyperkvasir-uc,linear,shots:5,architecture untrained,-0.0362
 ordinal/hyperkvasir-uc,linear,shots:5,architecture labels,0.097
 ordinal/limuc-mayo,linear,frac:0.01,rn50 labels,0.1527
 ordinal/limuc-mayo,linear,frac:0.01,rn50 dino,0.1797
 ordinal/limuc-mayo,linear,frac:0.01,rn50 labels vs dino,-0.027
 ordinal/limuc-mayo,linear,frac:0.01,rn50 endoscopy dino,0.1179
 ordinal/limuc-mayo,linear,frac:0.01,rn50 endoscopy vs labels,0.1449
+ordinal/limuc-mayo,linear,frac:0.01,vitb labels,0.132
+ordinal/limuc-mayo,linear,frac:0.01,vitb dino,0.118
+ordinal/limuc-mayo,linear,frac:0.01,vitb mae,0.1206
+ordinal/limuc-mayo,linear,frac:0.01,vitb mocov3,0.1544
+ordinal/limuc-mayo,linear,frac:0.01,vitb biomedclip,0.1966
 ordinal/limuc-mayo,linear,frac:0.01,vitb mae to endovit,-0.012
 ordinal/limuc-mayo,linear,frac:0.01,vitb dino to endossl,0.1048
+ordinal/limuc-mayo,linear,frac:0.01,architecture untrained,0.0376
 ordinal/limuc-mayo,linear,frac:0.01,architecture labels,0.0169
 ordinal/limuc-mayo,linear,frac:0.1,rn50 labels,0.2199
 ordinal/limuc-mayo,linear,frac:0.1,rn50 dino,0.2416
 ordinal/limuc-mayo,linear,frac:0.1,rn50 labels vs dino,-0.0217
 ordinal/limuc-mayo,linear,frac:0.1,rn50 endoscopy dino,0.0587
 ordinal/limuc-mayo,linear,frac:0.1,rn50 endoscopy vs labels,0.0805
+ordinal/limuc-mayo,linear,frac:0.1,vitb labels,0.2202
+ordinal/limuc-mayo,linear,frac:0.1,vitb dino,0.2181
+ordinal/limuc-mayo,linear,frac:0.1,vitb mae,0.2115
+ordinal/limuc-mayo,linear,frac:0.1,vitb mocov3,0.2078
+ordinal/limuc-mayo,linear,frac:0.1,vitb biomedclip,0.2056
 ordinal/limuc-mayo,linear,frac:0.1,vitb mae to endovit,-0.0029
 ordinal/limuc-mayo,linear,frac:0.1,vitb dino to endossl,0.021
+ordinal/limuc-mayo,linear,frac:0.1,architecture untrained,0.0338
 ordinal/limuc-mayo,linear,frac:0.1,architecture labels,0.0341
 ordinal/limuc-mayo,linear,full,rn50 labels,0.1912
 ordinal/limuc-mayo,linear,full,rn50 dino,0.2198
 ordinal/limuc-mayo,linear,full,rn50 labels vs dino,-0.0286
 ordinal/limuc-mayo,linear,full,rn50 endoscopy dino,0.0253
 ordinal/limuc-mayo,linear,full,rn50 endoscopy vs labels,0.0539
+ordinal/limuc-mayo,linear,full,vitb labels,0.2025
+ordinal/limuc-mayo,linear,full,vitb dino,0.2056
+ordinal/limuc-mayo,linear,full,vitb mae,0.2048
+ordinal/limuc-mayo,linear,full,vitb mocov3,0.1975
+ordinal/limuc-mayo,linear,full,vitb biomedclip,0.1958
 ordinal/limuc-mayo,linear,full,vitb mae to endovit,-0.0032
 ordinal/limuc-mayo,linear,full,vitb dino to endossl,0.0063
+ordinal/limuc-mayo,linear,full,architecture untrained,0.0162
 ordinal/limuc-mayo,linear,full,architecture labels,0.0275
 ordinal/limuc-mayo,linear,shots:1,rn50 labels,0.0079
 ordinal/limuc-mayo,linear,shots:1,rn50 dino,0.0452
 ordinal/limuc-mayo,linear,shots:1,rn50 labels vs dino,-0.0373
 ordinal/limuc-mayo,linear,shots:1,rn50 endoscopy dino,0.0751
 ordinal/limuc-mayo,linear,shots:1,rn50 endoscopy vs labels,0.1124
+ordinal/limuc-mayo,linear,shots:1,vitb labels,0.0958
+ordinal/limuc-mayo,linear,shots:1,vitb dino,0.0776
+ordinal/limuc-mayo,linear,shots:1,vitb mae,0.0217
+ordinal/limuc-mayo,linear,shots:1,vitb mocov3,0.0762
+ordinal/limuc-mayo,linear,shots:1,vitb biomedclip,0.1226
 ordinal/limuc-mayo,linear,shots:1,vitb mae to endovit,0.0159
 ordinal/limuc-mayo,linear,shots:1,vitb dino to endossl,0.0349
+ordinal/limuc-mayo,linear,shots:1,architecture untrained,-0.002
 ordinal/limuc-mayo,linear,shots:1,architecture labels,0.086
 ordinal/limuc-mayo,linear,shots:10,rn50 labels,0.1201
 ordinal/limuc-mayo,linear,shots:10,rn50 dino,0.1781
 ordinal/limuc-mayo,linear,shots:10,rn50 labels vs dino,-0.0579
 ordinal/limuc-mayo,linear,shots:10,rn50 endoscopy dino,0.1444
 ordinal/limuc-mayo,linear,shots:10,rn50 endoscopy vs labels,0.2023
+ordinal/limuc-mayo,linear,shots:10,vitb labels,0.1405
+ordinal/limuc-mayo,linear,shots:10,vitb dino,0.1319
+ordinal/limuc-mayo,linear,shots:10,vitb mae,0.08
+ordinal/limuc-mayo,linear,shots:10,vitb mocov3,0.1157
+ordinal/limuc-mayo,linear,shots:10,vitb biomedclip,0.1804
 ordinal/limuc-mayo,linear,shots:10,vitb mae to endovit,0.0184
 ordinal/limuc-mayo,linear,shots:10,vitb dino to endossl,0.0681
+ordinal/limuc-mayo,linear,shots:10,architecture untrained,0.0644
 ordinal/limuc-mayo,linear,shots:10,architecture labels,0.0848
 ordinal/limuc-mayo,linear,shots:5,rn50 labels,0.0817
 ordinal/limuc-mayo,linear,shots:5,rn50 dino,0.1146
 ordinal/limuc-mayo,linear,shots:5,rn50 labels vs dino,-0.0329
 ordinal/limuc-mayo,linear,shots:5,rn50 endoscopy dino,0.1565
 ordinal/limuc-mayo,linear,shots:5,rn50 endoscopy vs labels,0.1894
+ordinal/limuc-mayo,linear,shots:5,vitb labels,0.1327
+ordinal/limuc-mayo,linear,shots:5,vitb dino,0.1162
+ordinal/limuc-mayo,linear,shots:5,vitb mae,0.0655
+ordinal/limuc-mayo,linear,shots:5,vitb mocov3,0.0999
+ordinal/limuc-mayo,linear,shots:5,vitb biomedclip,0.1478
 ordinal/limuc-mayo,linear,shots:5,vitb mae to endovit,-0.0032
 ordinal/limuc-mayo,linear,shots:5,vitb dino to endossl,0.0515
+ordinal/limuc-mayo,linear,shots:5,architecture untrained,0.0436
 ordinal/limuc-mayo,linear,shots:5,architecture labels,0.0946
 ordinal/nerthus,linear,frac:0.01,rn50 labels,-0.0571
 ordinal/nerthus,linear,frac:0.01,rn50 dino,-0.0246
 ordinal/nerthus,linear,frac:0.01,rn50 labels vs dino,-0.0324
 ordinal/nerthus,linear,frac:0.01,rn50 endoscopy dino,0.1383
 ordinal/nerthus,linear,frac:0.01,rn50 endoscopy vs labels,0.1708
+ordinal/nerthus,linear,frac:0.01,vitb labels,-0.1578
+ordinal/nerthus,linear,frac:0.01,vitb dino,-0.1452
+ordinal/nerthus,linear,frac:0.01,vitb mae,-0.0537
+ordinal/nerthus,linear,frac:0.01,vitb mocov3,-0.1458
+ordinal/nerthus,linear,frac:0.01,vitb biomedclip,-0.0978
 ordinal/nerthus,linear,frac:0.01,vitb mae to endovit,0.0713
 ordinal/nerthus,linear,frac:0.01,vitb dino to endossl,0.2534
+ordinal/nerthus,linear,frac:0.01,architecture untrained,0.1743
 ordinal/nerthus,linear,frac:0.01,architecture labels,0.0736
 ordinal/nerthus,linear,frac:0.1,rn50 labels,-0.1119
 ordinal/nerthus,linear,frac:0.1,rn50 dino,0.0086
 ordinal/nerthus,linear,frac:0.1,rn50 labels vs dino,-0.1206
 ordinal/nerthus,linear,frac:0.1,rn50 endoscopy dino,0.1815
 ordinal/nerthus,linear,frac:0.1,rn50 endoscopy vs labels,0.3021
+ordinal/nerthus,linear,frac:0.1,vitb labels,0.0236
+ordinal/nerthus,linear,frac:0.1,vitb dino,0.1047
+ordinal/nerthus,linear,frac:0.1,vitb mae,0.0917
+ordinal/nerthus,linear,frac:0.1,vitb mocov3,0.0908
+ordinal/nerthus,linear,frac:0.1,vitb biomedclip,-0.0108
 ordinal/nerthus,linear,frac:0.1,vitb mae to endovit,0.0183
 ordinal/nerthus,linear,frac:0.1,vitb dino to endossl,0.0769
+ordinal/nerthus,linear,frac:0.1,architecture untrained,0.0413
 ordinal/nerthus,linear,frac:0.1,architecture labels,0.1768
 ordinal/nerthus,linear,full,rn50 labels,0.0147
 ordinal/nerthus,linear,full,rn50 dino,0.1368
 ordinal/nerthus,linear,full,rn50 labels vs dino,-0.1221
 ordinal/nerthus,linear,full,rn50 endoscopy dino,0.0632
 ordinal/nerthus,linear,full,rn50 endoscopy vs labels,0.1853
+ordinal/nerthus,linear,full,vitb labels,0.0762
+ordinal/nerthus,linear,full,vitb dino,0.1208
+ordinal/nerthus,linear,full,vitb mae,0.1003
+ordinal/nerthus,linear,full,vitb mocov3,0.1445
+ordinal/nerthus,linear,full,vitb biomedclip,-0.0063
 ordinal/nerthus,linear,full,vitb mae to endovit,0.0359
 ordinal/nerthus,linear,full,vitb dino to endossl,0.0722
+ordinal/nerthus,linear,full,architecture untrained,0.0356
 ordinal/nerthus,linear,full,architecture labels,0.0971
 ordinal/nerthus,linear,shots:1,rn50 labels,-0.0844
 ordinal/nerthus,linear,shots:1,rn50 dino,-0.0312
 ordinal/nerthus,linear,shots:1,rn50 labels vs dino,-0.0533
 ordinal/nerthus,linear,shots:1,rn50 endoscopy dino,0.0514
 ordinal/nerthus,linear,shots:1,rn50 endoscopy vs labels,0.1047
+ordinal/nerthus,linear,shots:1,vitb labels,0.0437
+ordinal/nerthus,linear,shots:1,vitb dino,0.0177
+ordinal/nerthus,linear,shots:1,vitb mae,0.0607
+ordinal/nerthus,linear,shots:1,vitb mocov3,0.0587
+ordinal/nerthus,linear,shots:1,vitb biomedclip,-0.0056
 ordinal/nerthus,linear,shots:1,vitb mae to endovit,-0.0042
 ordinal/nerthus,linear,shots:1,vitb dino to endossl,0.0344
+ordinal/nerthus,linear,shots:1,architecture untrained,0.001
 ordinal/nerthus,linear,shots:1,architecture labels,0.1291
 ordinal/nerthus,linear,shots:10,rn50 labels,0.1117
 ordinal/nerthus,linear,shots:10,rn50 dino,0.1588
 ordinal/nerthus,linear,shots:10,rn50 labels vs dino,-0.0471
 ordinal/nerthus,linear,shots:10,rn50 endoscopy dino,0.0077
 ordinal/nerthus,linear,shots:10,rn50 endoscopy vs labels,0.0548
+ordinal/nerthus,linear,shots:10,vitb labels,0.0142
+ordinal/nerthus,linear,shots:10,vitb dino,-0.0053
+ordinal/nerthus,linear,shots:10,vitb mae,0.0117
+ordinal/nerthus,linear,shots:10,vitb mocov3,-0.0196
+ordinal/nerthus,linear,shots:10,vitb biomedclip,-0.0471
 ordinal/nerthus,linear,shots:10,vitb mae to endovit,-0.0018
 ordinal/nerthus,linear,shots:10,vitb dino to endossl,0.0756
+ordinal/nerthus,linear,shots:10,architecture untrained,0.1453
 ordinal/nerthus,linear,shots:10,architecture labels,0.0478
 ordinal/nerthus,linear,shots:5,rn50 labels,0.048
 ordinal/nerthus,linear,shots:5,rn50 dino,0.0912
 ordinal/nerthus,linear,shots:5,rn50 labels vs dino,-0.0432
 ordinal/nerthus,linear,shots:5,rn50 endoscopy dino,-0.009
 ordinal/nerthus,linear,shots:5,rn50 endoscopy vs labels,0.0342
+ordinal/nerthus,linear,shots:5,vitb labels,0.0351
+ordinal/nerthus,linear,shots:5,vitb dino,-0.0042
+ordinal/nerthus,linear,shots:5,vitb mae,0.017
+ordinal/nerthus,linear,shots:5,vitb mocov3,-0.0112
+ordinal/nerthus,linear,shots:5,vitb biomedclip,-0.0376
 ordinal/nerthus,linear,shots:5,vitb mae to endovit,-0.0113
 ordinal/nerthus,linear,shots:5,vitb dino to endossl,0.0569
+ordinal/nerthus,linear,shots:5,architecture untrained,0.0959
 ordinal/nerthus,linear,shots:5,architecture labels,0.083
 seg/ead2020-masks,linear_seg,full,rn50 labels,0.1769
 seg/ead2020-masks,linear_seg,full,rn50 dino,0.1749
 seg/ead2020-masks,linear_seg,full,rn50 labels vs dino,0.002
 seg/ead2020-masks,linear_seg,full,rn50 endoscopy dino,0.0255
 seg/ead2020-masks,linear_seg,full,rn50 endoscopy vs labels,0.0236
+seg/ead2020-masks,linear_seg,full,vitb labels,0.1252
+seg/ead2020-masks,linear_seg,full,vitb dino,0.1531
+seg/ead2020-masks,linear_seg,full,vitb mae,0.1582
+seg/ead2020-masks,linear_seg,full,vitb mocov3,0.1466
+seg/ead2020-masks,linear_seg,full,vitb biomedclip,0.1396
 seg/ead2020-masks,linear_seg,full,vitb mae to endovit,-0.022
 seg/ead2020-masks,linear_seg,full,vitb dino to endossl,0.0104
+seg/ead2020-masks,linear_seg,full,architecture untrained,0.0465
 seg/ead2020-masks,linear_seg,full,architecture labels,-0.0051
 seg/ead2020-masks,linear_seg,n:10,rn50 labels,0.046
 seg/ead2020-masks,linear_seg,n:10,rn50 dino,0.06
 seg/ead2020-masks,linear_seg,n:10,rn50 labels vs dino,-0.014
 seg/ead2020-masks,linear_seg,n:10,rn50 endoscopy dino,0.02
 seg/ead2020-masks,linear_seg,n:10,rn50 endoscopy vs labels,0.034
+seg/ead2020-masks,linear_seg,n:10,vitb labels,0.002
+seg/ead2020-masks,linear_seg,n:10,vitb dino,0.0223
+seg/ead2020-masks,linear_seg,n:10,vitb mae,0.0302
+seg/ead2020-masks,linear_seg,n:10,vitb mocov3,0.0194
+seg/ead2020-masks,linear_seg,n:10,vitb biomedclip,0.0467
 seg/ead2020-masks,linear_seg,n:10,vitb mae to endovit,-0.0029
 seg/ead2020-masks,linear_seg,n:10,vitb dino to endossl,0.0254
+seg/ead2020-masks,linear_seg,n:10,architecture untrained,0.0388
 seg/ead2020-masks,linear_seg,n:10,architecture labels,-0.0052
 seg/ead2020-masks,linear_seg,n:100,rn50 labels,0.1342
 seg/ead2020-masks,linear_seg,n:100,rn50 dino,0.1398
 seg/ead2020-masks,linear_seg,n:100,rn50 labels vs dino,-0.0056
 seg/ead2020-masks,linear_seg,n:100,rn50 endoscopy dino,0.0253
 seg/ead2020-masks,linear_seg,n:100,rn50 endoscopy vs labels,0.0309
+seg/ead2020-masks,linear_seg,n:100,vitb labels,0.0876
+seg/ead2020-masks,linear_seg,n:100,vitb dino,0.1152
+seg/ead2020-masks,linear_seg,n:100,vitb mae,0.1185
+seg/ead2020-masks,linear_seg,n:100,vitb mocov3,0.1095
+seg/ead2020-masks,linear_seg,n:100,vitb biomedclip,0.1025
 seg/ead2020-masks,linear_seg,n:100,vitb mae to endovit,-0.0117
 seg/ead2020-masks,linear_seg,n:100,vitb dino to endossl,0.009
+seg/ead2020-masks,linear_seg,n:100,architecture untrained,0.0514
 seg/ead2020-masks,linear_seg,n:100,architecture labels,0.0048
 seg/ead2020-masks,linear_seg,n:50,rn50 labels,0.1079
 seg/ead2020-masks,linear_seg,n:50,rn50 dino,0.1152
 seg/ead2020-masks,linear_seg,n:50,rn50 labels vs dino,-0.0073
 seg/ead2020-masks,linear_seg,n:50,rn50 endoscopy dino,0.0306
 seg/ead2020-masks,linear_seg,n:50,rn50 endoscopy vs labels,0.0379
+seg/ead2020-masks,linear_seg,n:50,vitb labels,0.0691
+seg/ead2020-masks,linear_seg,n:50,vitb dino,0.0952
+seg/ead2020-masks,linear_seg,n:50,vitb mae,0.103
+seg/ead2020-masks,linear_seg,n:50,vitb mocov3,0.0878
+seg/ead2020-masks,linear_seg,n:50,vitb biomedclip,0.0897
 seg/ead2020-masks,linear_seg,n:50,vitb mae to endovit,-0.0098
 seg/ead2020-masks,linear_seg,n:50,vitb dino to endossl,0.0077
+seg/ead2020-masks,linear_seg,n:50,architecture untrained,0.0423
 seg/ead2020-masks,linear_seg,n:50,architecture labels,0.0035
 seg/kvasir-instrument,linear_seg,full,rn50 labels,0.3091
 seg/kvasir-instrument,linear_seg,full,rn50 dino,0.3252
 seg/kvasir-instrument,linear_seg,full,rn50 labels vs dino,-0.0162
 seg/kvasir-instrument,linear_seg,full,rn50 endoscopy dino,0.0404
 seg/kvasir-instrument,linear_seg,full,rn50 endoscopy vs labels,0.0566
+seg/kvasir-instrument,linear_seg,full,vitb labels,0.1896
+seg/kvasir-instrument,linear_seg,full,vitb dino,0.2131
+seg/kvasir-instrument,linear_seg,full,vitb mae,0.2079
+seg/kvasir-instrument,linear_seg,full,vitb mocov3,0.2039
+seg/kvasir-instrument,linear_seg,full,vitb biomedclip,0.177
 seg/kvasir-instrument,linear_seg,full,vitb mae to endovit,0.0051
 seg/kvasir-instrument,linear_seg,full,vitb dino to endossl,-0.022
+seg/kvasir-instrument,linear_seg,full,architecture untrained,0.1321
 seg/kvasir-instrument,linear_seg,full,architecture labels,0.0126
 seg/kvasir-instrument,linear_seg,n:10,rn50 labels,0.275
 seg/kvasir-instrument,linear_seg,n:10,rn50 dino,0.2975
 seg/kvasir-instrument,linear_seg,n:10,rn50 labels vs dino,-0.0225
 seg/kvasir-instrument,linear_seg,n:10,rn50 endoscopy dino,0.1184
 seg/kvasir-instrument,linear_seg,n:10,rn50 endoscopy vs labels,0.1409
+seg/kvasir-instrument,linear_seg,n:10,vitb labels,0.2094
+seg/kvasir-instrument,linear_seg,n:10,vitb dino,0.2523
+seg/kvasir-instrument,linear_seg,n:10,vitb mae,0.2094
+seg/kvasir-instrument,linear_seg,n:10,vitb mocov3,0.2434
+seg/kvasir-instrument,linear_seg,n:10,vitb biomedclip,0.2179
 seg/kvasir-instrument,linear_seg,n:10,vitb mae to endovit,0.0061
 seg/kvasir-instrument,linear_seg,n:10,vitb dino to endossl,-0.0343
+seg/kvasir-instrument,linear_seg,n:10,architecture untrained,0.115
 seg/kvasir-instrument,linear_seg,n:10,architecture labels,0.0494
 seg/kvasir-instrument,linear_seg,n:100,rn50 labels,0.3079
 seg/kvasir-instrument,linear_seg,n:100,rn50 dino,0.3319
 seg/kvasir-instrument,linear_seg,n:100,rn50 labels vs dino,-0.024
 seg/kvasir-instrument,linear_seg,n:100,rn50 endoscopy dino,0.0506
 seg/kvasir-instrument,linear_seg,n:100,rn50 endoscopy vs labels,0.0746
+seg/kvasir-instrument,linear_seg,n:100,vitb labels,0.1877
+seg/kvasir-instrument,linear_seg,n:100,vitb dino,0.2167
+seg/kvasir-instrument,linear_seg,n:100,vitb mae,0.2049
+seg/kvasir-instrument,linear_seg,n:100,vitb mocov3,0.2071
+seg/kvasir-instrument,linear_seg,n:100,vitb biomedclip,0.1751
 seg/kvasir-instrument,linear_seg,n:100,vitb mae to endovit,0.0014
 seg/kvasir-instrument,linear_seg,n:100,vitb dino to endossl,-0.026
+seg/kvasir-instrument,linear_seg,n:100,architecture untrained,0.1416
 seg/kvasir-instrument,linear_seg,n:100,architecture labels,0.0213
 seg/kvasir-instrument,linear_seg,n:50,rn50 labels,0.2987
 seg/kvasir-instrument,linear_seg,n:50,rn50 dino,0.3178
 seg/kvasir-instrument,linear_seg,n:50,rn50 labels vs dino,-0.0191
 seg/kvasir-instrument,linear_seg,n:50,rn50 endoscopy dino,0.07
 seg/kvasir-instrument,linear_seg,n:50,rn50 endoscopy vs labels,0.0891
+seg/kvasir-instrument,linear_seg,n:50,vitb labels,0.1738
+seg/kvasir-instrument,linear_seg,n:50,vitb dino,0.2104
+seg/kvasir-instrument,linear_seg,n:50,vitb mae,0.183
+seg/kvasir-instrument,linear_seg,n:50,vitb mocov3,0.2073
+seg/kvasir-instrument,linear_seg,n:50,vitb biomedclip,0.1695
 seg/kvasir-instrument,linear_seg,n:50,vitb mae to endovit,0.0152
 seg/kvasir-instrument,linear_seg,n:50,vitb dino to endossl,-0.0305
+seg/kvasir-instrument,linear_seg,n:50,architecture untrained,0.1457
 seg/kvasir-instrument,linear_seg,n:50,architecture labels,0.0208
 seg/kvasir-seg,linear_seg,full,rn50 labels,0.3719
 seg/kvasir-seg,linear_seg,full,rn50 dino,0.3957
 seg/kvasir-seg,linear_seg,full,rn50 labels vs dino,-0.0238
 seg/kvasir-seg,linear_seg,full,rn50 endoscopy dino,0.0802
 seg/kvasir-seg,linear_seg,full,rn50 endoscopy vs labels,0.104
+seg/kvasir-seg,linear_seg,full,vitb labels,0.4847
+seg/kvasir-seg,linear_seg,full,vitb dino,0.4947
+seg/kvasir-seg,linear_seg,full,vitb mae,0.4639
+seg/kvasir-seg,linear_seg,full,vitb mocov3,0.484
+seg/kvasir-seg,linear_seg,full,vitb biomedclip,0.4396
 seg/kvasir-seg,linear_seg,full,vitb mae to endovit,-0.0418
 seg/kvasir-seg,linear_seg,full,vitb dino to endossl,0.0141
+seg/kvasir-seg,linear_seg,full,architecture untrained,-0.0706
 seg/kvasir-seg,linear_seg,full,architecture labels,0.0421
 seg/kvasir-seg,linear_seg,n:10,rn50 labels,0.3391
 seg/kvasir-seg,linear_seg,n:10,rn50 dino,0.3455
 seg/kvasir-seg,linear_seg,n:10,rn50 labels vs dino,-0.0064
 seg/kvasir-seg,linear_seg,n:10,rn50 endoscopy dino,0.1631
 seg/kvasir-seg,linear_seg,n:10,rn50 endoscopy vs labels,0.1695
+seg/kvasir-seg,linear_seg,n:10,vitb labels,0.4017
+seg/kvasir-seg,linear_seg,n:10,vitb dino,0.4629
+seg/kvasir-seg,linear_seg,n:10,vitb mae,0.3757
+seg/kvasir-seg,linear_seg,n:10,vitb mocov3,0.4399
+seg/kvasir-seg,linear_seg,n:10,vitb biomedclip,0.4037
 seg/kvasir-seg,linear_seg,n:10,vitb mae to endovit,-0.0525
 seg/kvasir-seg,linear_seg,n:10,vitb dino to endossl,0.028
+seg/kvasir-seg,linear_seg,n:10,architecture untrained,-0.0475
 seg/kvasir-seg,linear_seg,n:10,architecture labels,0.0151
 seg/kvasir-seg,linear_seg,n:100,rn50 labels,0.3531
 seg/kvasir-seg,linear_seg,n:100,rn50 dino,0.3688
 seg/kvasir-seg,linear_seg,n:100,rn50 labels vs dino,-0.0158
 seg/kvasir-seg,linear_seg,n:100,rn50 endoscopy dino,0.0972
 seg/kvasir-seg,linear_seg,n:100,rn50 endoscopy vs labels,0.113
+seg/kvasir-seg,linear_seg,n:100,vitb labels,0.4994
+seg/kvasir-seg,linear_seg,n:100,vitb dino,0.5049
+seg/kvasir-seg,linear_seg,n:100,vitb mae,0.4693
+seg/kvasir-seg,linear_seg,n:100,vitb mocov3,0.5018
+seg/kvasir-seg,linear_seg,n:100,vitb biomedclip,0.4586
 seg/kvasir-seg,linear_seg,n:100,vitb mae to endovit,-0.0486
 seg/kvasir-seg,linear_seg,n:100,vitb dino to endossl,0.0273
+seg/kvasir-seg,linear_seg,n:100,architecture untrained,-0.1035
 seg/kvasir-seg,linear_seg,n:100,architecture labels,0.0429
 seg/kvasir-seg,linear_seg,n:50,rn50 labels,0.3537
 seg/kvasir-seg,linear_seg,n:50,rn50 dino,0.3717
 seg/kvasir-seg,linear_seg,n:50,rn50 labels vs dino,-0.018
 seg/kvasir-seg,linear_seg,n:50,rn50 endoscopy dino,0.1052
 seg/kvasir-seg,linear_seg,n:50,rn50 endoscopy vs labels,0.1232
+seg/kvasir-seg,linear_seg,n:50,vitb labels,0.4792
+seg/kvasir-seg,linear_seg,n:50,vitb dino,0.4928
+seg/kvasir-seg,linear_seg,n:50,vitb mae,0.4461
+seg/kvasir-seg,linear_seg,n:50,vitb mocov3,0.4918
+seg/kvasir-seg,linear_seg,n:50,vitb biomedclip,0.4291
 seg/kvasir-seg,linear_seg,n:50,vitb mae to endovit,-0.0572
 seg/kvasir-seg,linear_seg,n:50,vitb dino to endossl,0.0345
+seg/kvasir-seg,linear_seg,n:50,architecture untrained,-0.0806
 seg/kvasir-seg,linear_seg,n:50,architecture labels,0.0449
 seg/polypdb-bli,linear_seg,full,rn50 labels,0.3065
 seg/polypdb-bli,linear_seg,full,rn50 dino,0.4988
 seg/polypdb-bli,linear_seg,full,rn50 labels vs dino,-0.1924
 seg/polypdb-bli,linear_seg,full,rn50 endoscopy dino,0.1224
 seg/polypdb-bli,linear_seg,full,rn50 endoscopy vs labels,0.3148
+seg/polypdb-bli,linear_seg,full,vitb labels,0.4051
+seg/polypdb-bli,linear_seg,full,vitb dino,0.4597
+seg/polypdb-bli,linear_seg,full,vitb mae,0.3821
+seg/polypdb-bli,linear_seg,full,vitb mocov3,0.4802
+seg/polypdb-bli,linear_seg,full,vitb biomedclip,0.3524
 seg/polypdb-bli,linear_seg,full,vitb mae to endovit,-0.1815
 seg/polypdb-bli,linear_seg,full,vitb dino to endossl,-0.0326
+seg/polypdb-bli,linear_seg,full,architecture untrained,0.0143
 seg/polypdb-bli,linear_seg,full,architecture labels,0.1129
 seg/polypdb-bli,linear_seg,n:10,rn50 labels,0.2212
 seg/polypdb-bli,linear_seg,n:10,rn50 dino,0.4248
 seg/polypdb-bli,linear_seg,n:10,rn50 labels vs dino,-0.2035
 seg/polypdb-bli,linear_seg,n:10,rn50 endoscopy dino,0.0885
 seg/polypdb-bli,linear_seg,n:10,rn50 endoscopy vs labels,0.2921
+seg/polypdb-bli,linear_seg,n:10,vitb labels,0.294
+seg/polypdb-bli,linear_seg,n:10,vitb dino,0.323
+seg/polypdb-bli,linear_seg,n:10,vitb mae,0.3356
+seg/polypdb-bli,linear_seg,n:10,vitb mocov3,0.3648
+seg/polypdb-bli,linear_seg,n:10,vitb biomedclip,0.3642
 seg/polypdb-bli,linear_seg,n:10,vitb mae to endovit,-0.1158
 seg/polypdb-bli,linear_seg,n:10,vitb dino to endossl,-0.0361
+seg/polypdb-bli,linear_seg,n:10,architecture untrained,-0.0143
 seg/polypdb-bli,linear_seg,n:10,architecture labels,0.0585
 seg/polypdb-fice,linear_seg,full,rn50 labels,0.3003
 seg/polypdb-fice,linear_seg,full,rn50 dino,0.4342
 seg/polypdb-fice,linear_seg,full,rn50 labels vs dino,-0.1339
 seg/polypdb-fice,linear_seg,full,rn50 endoscopy dino,0.1357
 seg/polypdb-fice,linear_seg,full,rn50 endoscopy vs labels,0.2696
+seg/polypdb-fice,linear_seg,full,vitb labels,0.4006
+seg/polypdb-fice,linear_seg,full,vitb dino,0.3724
+seg/polypdb-fice,linear_seg,full,vitb mae,0.3561
+seg/polypdb-fice,linear_seg,full,vitb mocov3,0.4164
+seg/polypdb-fice,linear_seg,full,vitb biomedclip,0.3654
 seg/polypdb-fice,linear_seg,full,vitb mae to endovit,0.0444
 seg/polypdb-fice,linear_seg,full,vitb dino to endossl,0.0296
+seg/polypdb-fice,linear_seg,full,architecture untrained,-0.0291
 seg/polypdb-fice,linear_seg,full,architecture labels,0.0712
 seg/polypdb-fice,linear_seg,n:10,rn50 labels,0.307
 seg/polypdb-fice,linear_seg,n:10,rn50 dino,0.3862
 seg/polypdb-fice,linear_seg,n:10,rn50 labels vs dino,-0.0792
 seg/polypdb-fice,linear_seg,n:10,rn50 endoscopy dino,0.2102
 seg/polypdb-fice,linear_seg,n:10,rn50 endoscopy vs labels,0.2895
+seg/polypdb-fice,linear_seg,n:10,vitb labels,0.3259
+seg/polypdb-fice,linear_seg,n:10,vitb dino,0.3344
+seg/polypdb-fice,linear_seg,n:10,vitb mae,0.3119
+seg/polypdb-fice,linear_seg,n:10,vitb mocov3,0.372
+seg/polypdb-fice,linear_seg,n:10,vitb biomedclip,0.3582
 seg/polypdb-fice,linear_seg,n:10,vitb mae to endovit,0.0395
 seg/polypdb-fice,linear_seg,n:10,vitb dino to endossl,0.0342
+seg/polypdb-fice,linear_seg,n:10,architecture untrained,-0.0124
 seg/polypdb-fice,linear_seg,n:10,architecture labels,0.0065
 seg/polypdb-lci,linear_seg,full,rn50 labels,0.6204
 seg/polypdb-lci,linear_seg,full,rn50 dino,0.605
 seg/polypdb-lci,linear_seg,full,rn50 labels vs dino,0.0154
 seg/polypdb-lci,linear_seg,full,rn50 endoscopy dino,0.0669
 seg/polypdb-lci,linear_seg,full,rn50 endoscopy vs labels,0.0515
+seg/polypdb-lci,linear_seg,full,vitb labels,0.6237
+seg/polypdb-lci,linear_seg,full,vitb dino,0.5856
+seg/polypdb-lci,linear_seg,full,vitb mae,0.5909
+seg/polypdb-lci,linear_seg,full,vitb mocov3,0.6688
+seg/polypdb-lci,linear_seg,full,vitb biomedclip,0.6222
 seg/polypdb-lci,linear_seg,full,vitb mae to endovit,-0.0771
 seg/polypdb-lci,linear_seg,full,vitb dino to endossl,0.0931
+seg/polypdb-lci,linear_seg,full,architecture untrained,-0.0438
 seg/polypdb-lci,linear_seg,full,architecture labels,-0.0405
 seg/polypdb-lci,linear_seg,n:10,rn50 labels,0.5186
 seg/polypdb-lci,linear_seg,n:10,rn50 dino,0.506
 seg/polypdb-lci,linear_seg,n:10,rn50 labels vs dino,0.0126
 seg/polypdb-lci,linear_seg,n:10,rn50 endoscopy dino,0.1215
 seg/polypdb-lci,linear_seg,n:10,rn50 endoscopy vs labels,0.1089
+seg/polypdb-lci,linear_seg,n:10,vitb labels,0.4357
+seg/polypdb-lci,linear_seg,n:10,vitb dino,0.4786
+seg/polypdb-lci,linear_seg,n:10,vitb mae,0.3571
+seg/polypdb-lci,linear_seg,n:10,vitb mocov3,0.4869
+seg/polypdb-lci,linear_seg,n:10,vitb biomedclip,0.4261
 seg/polypdb-lci,linear_seg,n:10,vitb mae to endovit,-0.1213
 seg/polypdb-lci,linear_seg,n:10,vitb dino to endossl,0.0322
+seg/polypdb-lci,linear_seg,n:10,architecture untrained,0.0196
 seg/polypdb-lci,linear_seg,n:10,architecture labels,-0.0633
 seg/polypdb-nbi,linear_seg,full,rn50 labels,0.3765
 seg/polypdb-nbi,linear_seg,full,rn50 dino,0.4184
 seg/polypdb-nbi,linear_seg,full,rn50 labels vs dino,-0.0419
 seg/polypdb-nbi,linear_seg,full,rn50 endoscopy dino,0.1127
 seg/polypdb-nbi,linear_seg,full,rn50 endoscopy vs labels,0.1546
+seg/polypdb-nbi,linear_seg,full,vitb labels,0.5295
+seg/polypdb-nbi,linear_seg,full,vitb dino,0.5334
+seg/polypdb-nbi,linear_seg,full,vitb mae,0.5428
+seg/polypdb-nbi,linear_seg,full,vitb mocov3,0.4674
+seg/polypdb-nbi,linear_seg,full,vitb biomedclip,0.3872
 seg/polypdb-nbi,linear_seg,full,vitb mae to endovit,-0.0938
 seg/polypdb-nbi,linear_seg,full,vitb dino to endossl,-0.0627
+seg/polypdb-nbi,linear_seg,full,architecture untrained,-0.0743
 seg/polypdb-nbi,linear_seg,full,architecture labels,0.0787
 seg/polypdb-nbi,linear_seg,n:10,rn50 labels,0.2504
 seg/polypdb-nbi,linear_seg,n:10,rn50 dino,0.3367
 seg/polypdb-nbi,linear_seg,n:10,rn50 labels vs dino,-0.0863
 seg/polypdb-nbi,linear_seg,n:10,rn50 endoscopy dino,0.1755
 seg/polypdb-nbi,linear_seg,n:10,rn50 endoscopy vs labels,0.2618
+seg/polypdb-nbi,linear_seg,n:10,vitb labels,0.2985
+seg/polypdb-nbi,linear_seg,n:10,vitb dino,0.3282
+seg/polypdb-nbi,linear_seg,n:10,vitb mae,0.3157
+seg/polypdb-nbi,linear_seg,n:10,vitb mocov3,0.3161
+seg/polypdb-nbi,linear_seg,n:10,vitb biomedclip,0.2517
 seg/polypdb-nbi,linear_seg,n:10,vitb mae to endovit,-0.0964
 seg/polypdb-nbi,linear_seg,n:10,vitb dino to endossl,-0.0022
+seg/polypdb-nbi,linear_seg,n:10,architecture untrained,-0.021
 seg/polypdb-nbi,linear_seg,n:10,architecture labels,0.0271
 seg/polypdb-nbi,linear_seg,n:100,rn50 labels,0.3402
 seg/polypdb-nbi,linear_seg,n:100,rn50 dino,0.3789
 seg/polypdb-nbi,linear_seg,n:100,rn50 labels vs dino,-0.0387
 seg/polypdb-nbi,linear_seg,n:100,rn50 endoscopy dino,0.1194
 seg/polypdb-nbi,linear_seg,n:100,rn50 endoscopy vs labels,0.1582
+seg/polypdb-nbi,linear_seg,n:100,vitb labels,0.4872
+seg/polypdb-nbi,linear_seg,n:100,vitb dino,0.4965
+seg/polypdb-nbi,linear_seg,n:100,vitb mae,0.4961
+seg/polypdb-nbi,linear_seg,n:100,vitb mocov3,0.4405
+seg/polypdb-nbi,linear_seg,n:100,vitb biomedclip,0.3553
 seg/polypdb-nbi,linear_seg,n:100,vitb mae to endovit,-0.0662
 seg/polypdb-nbi,linear_seg,n:100,vitb dino to endossl,-0.0527
+seg/polypdb-nbi,linear_seg,n:100,architecture untrained,-0.0798
 seg/polypdb-nbi,linear_seg,n:100,architecture labels,0.0672
 seg/polypdb-nbi,linear_seg,n:50,rn50 labels,0.3361
 seg/polypdb-nbi,linear_seg,n:50,rn50 dino,0.3762
 seg/polypdb-nbi,linear_seg,n:50,rn50 labels vs dino,-0.0401
 seg/polypdb-nbi,linear_seg,n:50,rn50 endoscopy dino,0.13
 seg/polypdb-nbi,linear_seg,n:50,rn50 endoscopy vs labels,0.1702
+seg/polypdb-nbi,linear_seg,n:50,vitb labels,0.4175
+seg/polypdb-nbi,linear_seg,n:50,vitb dino,0.459
+seg/polypdb-nbi,linear_seg,n:50,vitb mae,0.4568
+seg/polypdb-nbi,linear_seg,n:50,vitb mocov3,0.4131
+seg/polypdb-nbi,linear_seg,n:50,vitb biomedclip,0.3399
 seg/polypdb-nbi,linear_seg,n:50,vitb mae to endovit,-0.0811
 seg/polypdb-nbi,linear_seg,n:50,vitb dino to endossl,-0.0346
+seg/polypdb-nbi,linear_seg,n:50,architecture untrained,-0.0543
 seg/polypdb-nbi,linear_seg,n:50,architecture labels,0.027
 seg/polypdb-wli,linear_seg,full,rn50 labels,0.4901
 seg/polypdb-wli,linear_seg,full,rn50 dino,0.5284
 seg/polypdb-wli,linear_seg,full,rn50 labels vs dino,-0.0382
 seg/polypdb-wli,linear_seg,full,rn50 endoscopy dino,0.1362
 seg/polypdb-wli,linear_seg,full,rn50 endoscopy vs labels,0.1745
+seg/polypdb-wli,linear_seg,full,vitb labels,0.5821
+seg/polypdb-wli,linear_seg,full,vitb dino,0.6049
+seg/polypdb-wli,linear_seg,full,vitb mae,0.5728
+seg/polypdb-wli,linear_seg,full,vitb mocov3,0.5914
+seg/polypdb-wli,linear_seg,full,vitb biomedclip,0.4939
 seg/polypdb-wli,linear_seg,full,vitb mae to endovit,-0.0474
 seg/polypdb-wli,linear_seg,full,vitb dino to endossl,0.0015
+seg/polypdb-wli,linear_seg,full,architecture untrained,-0.0604
 seg/polypdb-wli,linear_seg,full,architecture labels,0.0315
 seg/polypdb-wli,linear_seg,n:10,rn50 labels,0.3259
 seg/polypdb-wli,linear_seg,n:10,rn50 dino,0.3643
 seg/polypdb-wli,linear_seg,n:10,rn50 labels vs dino,-0.0384
 seg/polypdb-wli,linear_seg,n:10,rn50 endoscopy dino,0.1779
 seg/polypdb-wli,linear_seg,n:10,rn50 endoscopy vs labels,0.2163
+seg/polypdb-wli,linear_seg,n:10,vitb labels,0.3518
+seg/polypdb-wli,linear_seg,n:10,vitb dino,0.4014
+seg/polypdb-wli,linear_seg,n:10,vitb mae,0.3301
+seg/polypdb-wli,linear_seg,n:10,vitb mocov3,0.3818
+seg/polypdb-wli,linear_seg,n:10,vitb biomedclip,0.345
 seg/polypdb-wli,linear_seg,n:10,vitb mae to endovit,-0.0738
 seg/polypdb-wli,linear_seg,n:10,vitb dino to endossl,0.0394
+seg/polypdb-wli,linear_seg,n:10,architecture untrained,-0.0041
 seg/polypdb-wli,linear_seg,n:10,architecture labels,0.0218
 seg/polypdb-wli,linear_seg,n:100,rn50 labels,0.398
 seg/polypdb-wli,linear_seg,n:100,rn50 dino,0.4312
 seg/polypdb-wli,linear_seg,n:100,rn50 labels vs dino,-0.0331
 seg/polypdb-wli,linear_seg,n:100,rn50 endoscopy dino,0.1531
 seg/polypdb-wli,linear_seg,n:100,rn50 endoscopy vs labels,0.1862
+seg/polypdb-wli,linear_seg,n:100,vitb labels,0.5045
+seg/polypdb-wli,linear_seg,n:100,vitb dino,0.5206
+seg/polypdb-wli,linear_seg,n:100,vitb mae,0.4839
+seg/polypdb-wli,linear_seg,n:100,vitb mocov3,0.5104
+seg/polypdb-wli,linear_seg,n:100,vitb biomedclip,0.4257
 seg/polypdb-wli,linear_seg,n:100,vitb mae to endovit,-0.0568
 seg/polypdb-wli,linear_seg,n:100,vitb dino to endossl,0.0215
+seg/polypdb-wli,linear_seg,n:100,architecture untrained,-0.0599
 seg/polypdb-wli,linear_seg,n:100,architecture labels,0.0466
 seg/polypdb-wli,linear_seg,n:50,rn50 labels,0.376
 seg/polypdb-wli,linear_seg,n:50,rn50 dino,0.4122
 seg/polypdb-wli,linear_seg,n:50,rn50 labels vs dino,-0.0361
 seg/polypdb-wli,linear_seg,n:50,rn50 endoscopy dino,0.166
 seg/polypdb-wli,linear_seg,n:50,rn50 endoscopy vs labels,0.2021
+seg/polypdb-wli,linear_seg,n:50,vitb labels,0.4721
+seg/polypdb-wli,linear_seg,n:50,vitb dino,0.492
+seg/polypdb-wli,linear_seg,n:50,vitb mae,0.4551
+seg/polypdb-wli,linear_seg,n:50,vitb mocov3,0.4854
+seg/polypdb-wli,linear_seg,n:50,vitb biomedclip,0.4072
 seg/polypdb-wli,linear_seg,n:50,vitb mae to endovit,-0.061
 seg/polypdb-wli,linear_seg,n:50,vitb dino to endossl,0.0336
+seg/polypdb-wli,linear_seg,n:50,architecture untrained,-0.049
 seg/polypdb-wli,linear_seg,n:50,architecture labels,0.0471
 seg/wcebleedgen-mask,linear_seg,full,rn50 labels,0.1409
 seg/wcebleedgen-mask,linear_seg,full,rn50 dino,0.1176
 seg/wcebleedgen-mask,linear_seg,full,rn50 labels vs dino,0.0233
 seg/wcebleedgen-mask,linear_seg,full,rn50 endoscopy dino,0.0094
 seg/wcebleedgen-mask,linear_seg,full,rn50 endoscopy vs labels,-0.0139
+seg/wcebleedgen-mask,linear_seg,full,vitb labels,0.1243
+seg/wcebleedgen-mask,linear_seg,full,vitb dino,0.1569
+seg/wcebleedgen-mask,linear_seg,full,vitb mae,0.1359
+seg/wcebleedgen-mask,linear_seg,full,vitb mocov3,0.1568
+seg/wcebleedgen-mask,linear_seg,full,vitb biomedclip,0.1435
 seg/wcebleedgen-mask,linear_seg,full,vitb mae to endovit,-0.0004
 seg/wcebleedgen-mask,linear_seg,full,vitb dino to endossl,-0.0191
+seg/wcebleedgen-mask,linear_seg,full,architecture untrained,0.0348
 seg/wcebleedgen-mask,linear_seg,full,architecture labels,0.0182
 seg/wcebleedgen-mask,linear_seg,n:10,rn50 labels,-0.0404
 seg/wcebleedgen-mask,linear_seg,n:10,rn50 dino,-0.0233
 seg/wcebleedgen-mask,linear_seg,n:10,rn50 labels vs dino,-0.0171
 seg/wcebleedgen-mask,linear_seg,n:10,rn50 endoscopy dino,0.0061
 seg/wcebleedgen-mask,linear_seg,n:10,rn50 endoscopy vs labels,0.0232
+seg/wcebleedgen-mask,linear_seg,n:10,vitb labels,-0.0039
+seg/wcebleedgen-mask,linear_seg,n:10,vitb dino,-0.0017
+seg/wcebleedgen-mask,linear_seg,n:10,vitb mae,-0.0217
+seg/wcebleedgen-mask,linear_seg,n:10,vitb mocov3,0.0057
+seg/wcebleedgen-mask,linear_seg,n:10,vitb biomedclip,-0.0194
 seg/wcebleedgen-mask,linear_seg,n:10,vitb mae to endovit,0.0396
 seg/wcebleedgen-mask,linear_seg,n:10,vitb dino to endossl,0.01
+seg/wcebleedgen-mask,linear_seg,n:10,architecture untrained,0.0208
 seg/wcebleedgen-mask,linear_seg,n:10,architecture labels,0.0572
 seg/wcebleedgen-mask,linear_seg,n:100,rn50 labels,0.102
 seg/wcebleedgen-mask,linear_seg,n:100,rn50 dino,0.076
 seg/wcebleedgen-mask,linear_seg,n:100,rn50 labels vs dino,0.0261
 seg/wcebleedgen-mask,linear_seg,n:100,rn50 endoscopy dino,0.0067
 seg/wcebleedgen-mask,linear_seg,n:100,rn50 endoscopy vs labels,-0.0194
+seg/wcebleedgen-mask,linear_seg,n:100,vitb labels,0.0835
+seg/wcebleedgen-mask,linear_seg,n:100,vitb dino,0.106
+seg/wcebleedgen-mask,linear_seg,n:100,vitb mae,0.0887
+seg/wcebleedgen-mask,linear_seg,n:100,vitb mocov3,0.1107
+seg/wcebleedgen-mask,linear_seg,n:100,vitb biomedclip,0.0893
 seg/wcebleedgen-mask,linear_seg,n:100,vitb mae to endovit,0.0181
 seg/wcebleedgen-mask,linear_seg,n:100,vitb dino to endossl,-0.0069
+seg/wcebleedgen-mask,linear_seg,n:100,architecture untrained,0.038
 seg/wcebleedgen-mask,linear_seg,n:100,architecture labels,0.0195
 seg/wcebleedgen-mask,linear_seg,n:50,rn50 labels,0.0716
 seg/wcebleedgen-mask,linear_seg,n:50,rn50 dino,0.0592
 seg/wcebleedgen-mask,linear_seg,n:50,rn50 labels vs dino,0.0123
 seg/wcebleedgen-mask,linear_seg,n:50,rn50 endoscopy dino,-0.005
 seg/wcebleedgen-mask,linear_seg,n:50,rn50 endoscopy vs labels,-0.0173
+seg/wcebleedgen-mask,linear_seg,n:50,vitb labels,0.066
+seg/wcebleedgen-mask,linear_seg,n:50,vitb dino,0.0856
+seg/wcebleedgen-mask,linear_seg,n:50,vitb mae,0.0808
+seg/wcebleedgen-mask,linear_seg,n:50,vitb mocov3,0.0914
+seg/wcebleedgen-mask,linear_seg,n:50,vitb biomedclip,0.0713
 seg/wcebleedgen-mask,linear_seg,n:50,vitb mae to endovit,0.023
 seg/wcebleedgen-mask,linear_seg,n:50,vitb dino to endossl,0.0041
+seg/wcebleedgen-mask,linear_seg,n:50,architecture untrained,0.0288
 seg/wcebleedgen-mask,linear_seg,n:50,architecture labels,0.0233

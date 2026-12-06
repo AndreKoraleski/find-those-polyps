@@ -4,662 +4,1160 @@ cls/cad-sel,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet
 cls/cad-sel,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0076,0.0076,0.3056,False
 cls/cad-sel,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0134,0.0134,0.1902,False
 cls/cad-sel,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0058,0.0058,0.6261,False
+cls/cad-sel,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0059,0.0059,0.6236,False
+cls/cad-sel,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.0007,-0.0007,0.9466,False
+cls/cad-sel,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0005,0.0005,0.9631,False
+cls/cad-sel,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0091,0.0091,0.4205,False
+cls/cad-sel,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0023,0.0023,0.8433,False
 cls/cad-sel,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0019,-0.0019,0.8649,False
 cls/cad-sel,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0053,-0.0053,0.5502,False
+cls/cad-sel,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,-0.0116,-0.0116,0.2632,False
 cls/cad-sel,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0072,0.0072,0.5307,False
 cls/cad-sel,knn,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1364,0.0682,0.0035,False
 cls/cad-sel,knn,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1167,0.0583,0.0053,False
 cls/cad-sel,knn,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0197,0.0099,0.664,False
 cls/cad-sel,knn,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.2686,0.1343,0.0,True
 cls/cad-sel,knn,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2489,0.1244,0.0,True
+cls/cad-sel,knn,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0685,0.0342,0.2105,False
+cls/cad-sel,knn,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1994,0.0997,0.0006,True
+cls/cad-sel,knn,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.1673,-0.0837,0.0001,True
+cls/cad-sel,knn,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0767,0.0384,0.1887,False
+cls/cad-sel,knn,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0368,0.0184,0.5108,False
 cls/cad-sel,knn,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.009,-0.0045,0.7969,False
 cls/cad-sel,knn,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0388,-0.0194,0.3793,False
+cls/cad-sel,knn,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.1011,0.0506,0.0239,False
 cls/cad-sel,knn,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0332,0.0166,0.4068,False
 cls/cad-sel,linear,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.171,0.0855,0.0,True
 cls/cad-sel,linear,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1913,0.0957,0.0,True
 cls/cad-sel,linear,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0203,-0.0102,0.6093,False
 cls/cad-sel,linear,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1371,0.0685,0.0005,True
 cls/cad-sel,linear,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1574,0.0787,0.0001,True
+cls/cad-sel,linear,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2338,0.1169,0.0,True
+cls/cad-sel,linear,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2531,0.1265,0.0,True
+cls/cad-sel,linear,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0753,-0.0377,0.0848,False
+cls/cad-sel,linear,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2314,0.1157,0.0,True
+cls/cad-sel,linear,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1966,0.0983,0.0,True
 cls/cad-sel,linear,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0417,0.0209,0.2458,False
 cls/cad-sel,linear,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.051,-0.0255,0.154,False
+cls/cad-sel,linear,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0307,0.0154,0.4046,False
 cls/cad-sel,linear,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0936,0.0468,0.0094,False
 cls/cad-sel,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.0188,0.0188,0.0,True
 cls/cad-sel,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.012,0.012,0.0,True
 cls/cad-sel,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0067,0.0067,0.0,True
 cls/cad-sel,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0397,0.0397,0.0,True
 cls/cad-sel,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0329,0.0329,0.0,True
+cls/cad-sel,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0402,0.0402,0.0,True
+cls/cad-sel,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0311,0.0311,0.0,True
+cls/cad-sel,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0235,0.0235,0.0,True
+cls/cad-sel,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0205,0.0205,0.0,True
+cls/cad-sel,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0196,0.0196,0.0,True
 cls/cad-sel,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0078,-0.0078,0.0,True
 cls/cad-sel,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0003,0.0003,0.8858,False
+cls/cad-sel,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,-0.0141,-0.0141,0.0,True
 cls/cad-sel,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0073,0.0073,0.0,True
 cls/gastrohun,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,-0.0357,-0.0357,0.0001,True
 cls/gastrohun,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0591,0.0591,0.0,True
 cls/gastrohun,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0948,-0.0948,0.0,True
 cls/gastrohun,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.19,0.19,0.0,True
 cls/gastrohun,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2848,0.2848,0.0,True
+cls/gastrohun,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1497,0.1497,0.0,True
+cls/gastrohun,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2309,0.2309,0.0,True
+cls/gastrohun,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0251,0.0251,0.0001,True
+cls/gastrohun,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2238,0.2238,0.0,True
+cls/gastrohun,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2138,0.2138,0.0,True
 cls/gastrohun,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0183,0.0183,0.0092,False
 cls/gastrohun,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0356,-0.0356,0.0,True
+cls/gastrohun,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,-0.1285,-0.1285,0.0,True
 cls/gastrohun,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0569,0.0569,0.0,True
 cls/gastrohun,knn,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,-0.0666,-0.0333,0.0004,True
 cls/gastrohun,knn,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1181,0.059,0.0,True
 cls/gastrohun,knn,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.1847,-0.0924,0.0,True
 cls/gastrohun,knn,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1395,0.0697,0.0,True
 cls/gastrohun,knn,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.3242,0.1621,0.0,True
+cls/gastrohun,knn,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2184,0.1092,0.0,True
+cls/gastrohun,knn,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.3886,0.1943,0.0,True
+cls/gastrohun,knn,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1931,0.0965,0.0,True
+cls/gastrohun,knn,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.3595,0.1797,0.0,True
+cls/gastrohun,knn,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.293,0.1465,0.0,True
 cls/gastrohun,knn,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0531,0.0266,0.0011,False
 cls/gastrohun,knn,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0274,-0.0137,0.078,False
+cls/gastrohun,knn,classification,mcc,architecture untrained,random-resnet50,random-vitb16,-0.2323,-0.1161,0.0,True
 cls/gastrohun,knn,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0527,0.0264,0.0021,False
 cls/gastrohun,linear,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.022,0.011,0.2324,False
 cls/gastrohun,linear,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.158,0.079,0.0,True
 cls/gastrohun,linear,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.1361,-0.068,0.0,True
 cls/gastrohun,linear,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0776,0.0388,0.0,True
 cls/gastrohun,linear,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2137,0.1068,0.0,True
+cls/gastrohun,linear,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1588,0.0794,0.0,True
+cls/gastrohun,linear,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2438,0.1219,0.0,True
+cls/gastrohun,linear,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.252,0.126,0.0,True
+cls/gastrohun,linear,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.242,0.121,0.0,True
+cls/gastrohun,linear,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2274,0.1137,0.0,True
 cls/gastrohun,linear,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0174,-0.0087,0.1765,False
 cls/gastrohun,linear,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0512,-0.0256,0.0004,True
+cls/gastrohun,linear,classification,mcc,architecture untrained,random-resnet50,random-vitb16,-0.083,-0.0415,0.0,True
 cls/gastrohun,linear,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0538,0.0269,0.001,False
 cls/gastrohun,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,-0.0188,-0.0188,0.0,True
 cls/gastrohun,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0207,0.0207,0.0,True
 cls/gastrohun,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0395,-0.0395,0.0,True
 cls/gastrohun,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1179,0.1179,0.0,True
 cls/gastrohun,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1573,0.1573,0.0,True
+cls/gastrohun,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0303,0.0303,0.0,True
+cls/gastrohun,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0674,0.0674,0.0,True
+cls/gastrohun,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0171,0.0171,0.0,True
+cls/gastrohun,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.066,0.066,0.0,True
+cls/gastrohun,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0479,0.0479,0.0,True
 cls/gastrohun,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0068,0.0068,0.0,True
 cls/gastrohun,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0008,0.0008,0.6332,False
+cls/gastrohun,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,-0.0377,-0.0377,0.0,True
 cls/gastrohun,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0113,0.0113,0.0,True
 cls/gastrovision,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.0913,0.0913,0.0,True
 cls/gastrovision,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1401,0.1401,0.0,True
 cls/gastrovision,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0488,-0.0488,0.0,True
 cls/gastrovision,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1941,0.1941,0.0,True
 cls/gastrovision,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2429,0.2429,0.0,True
+cls/gastrovision,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1531,0.1531,0.0,True
+cls/gastrovision,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1827,0.1827,0.0,True
+cls/gastrovision,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.027,0.027,0.0,True
+cls/gastrovision,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1331,0.1331,0.0,True
+cls/gastrovision,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2506,0.2506,0.0,True
 cls/gastrovision,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0097,0.0097,0.1076,False
 cls/gastrovision,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0111,-0.0111,0.0979,False
+cls/gastrovision,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0192,0.0192,0.0018,False
 cls/gastrovision,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.081,0.081,0.0,True
 cls/gastrovision,knn,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1948,0.0974,0.0,True
 cls/gastrovision,knn,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2584,0.1292,0.0,True
 cls/gastrovision,knn,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0636,-0.0318,0.0,True
 cls/gastrovision,knn,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1325,0.0663,0.0,True
 cls/gastrovision,knn,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1962,0.0981,0.0,True
+cls/gastrovision,knn,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2346,0.1173,0.0,True
+cls/gastrovision,knn,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2962,0.1481,0.0,True
+cls/gastrovision,knn,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1222,0.0611,0.0,True
+cls/gastrovision,knn,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2595,0.1298,0.0,True
+cls/gastrovision,knn,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.3138,0.1569,0.0,True
 cls/gastrovision,knn,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0021,0.001,0.8557,False
 cls/gastrovision,knn,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0175,-0.0088,0.1198,False
+cls/gastrovision,knn,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0035,0.0017,0.8043,False
 cls/gastrovision,knn,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0433,0.0216,0.0006,True
 cls/gastrovision,linear,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1834,0.0917,0.0,True
 cls/gastrovision,linear,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2625,0.1313,0.0,True
 cls/gastrovision,linear,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0791,-0.0396,0.0,True
 cls/gastrovision,linear,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0735,0.0368,0.0,True
 cls/gastrovision,linear,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1527,0.0763,0.0,True
+cls/gastrovision,linear,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2443,0.1222,0.0,True
+cls/gastrovision,linear,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2693,0.1347,0.0,True
+cls/gastrovision,linear,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.2357,0.1179,0.0,True
+cls/gastrovision,linear,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2637,0.1319,0.0,True
+cls/gastrovision,linear,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2529,0.1265,0.0,True
 cls/gastrovision,linear,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0474,-0.0237,0.0,True
 cls/gastrovision,linear,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0106,-0.0053,0.3354,False
+cls/gastrovision,linear,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0067,0.0033,0.6397,False
 cls/gastrovision,linear,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0676,0.0338,0.0,True
 cls/gastrovision,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.041,0.041,0.0,True
 cls/gastrovision,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0696,0.0696,0.0,True
 cls/gastrovision,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0286,-0.0286,0.0,True
 cls/gastrovision,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1542,0.1542,0.0,True
 cls/gastrovision,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1828,0.1828,0.0,True
+cls/gastrovision,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0688,0.0688,0.0,True
+cls/gastrovision,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0991,0.0991,0.0,True
+cls/gastrovision,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0191,0.0191,0.0,True
+cls/gastrovision,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.078,0.078,0.0,True
+cls/gastrovision,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1521,0.1521,0.0,True
 cls/gastrovision,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.004,0.004,0.0013,False
 cls/gastrovision,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0016,-0.0016,0.441,False
+cls/gastrovision,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,-0.0005,-0.0005,0.6153,False
 cls/gastrovision,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0272,0.0272,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.2662,0.2662,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.3553,0.3553,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0891,-0.0891,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0633,0.0633,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1524,0.1524,0.0,True
+cls/hyperkvasir,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.218,0.218,0.0,True
+cls/hyperkvasir,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.3044,0.3044,0.0,True
+cls/hyperkvasir,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0771,0.0771,0.0,True
+cls/hyperkvasir,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.274,0.274,0.0,True
+cls/hyperkvasir,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2846,0.2846,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0558,0.0558,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0,-0.0,0.9951,False
+cls/hyperkvasir,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0801,0.0801,0.0,True
 cls/hyperkvasir,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0318,0.0318,0.0,True
 cls/hyperkvasir,knn,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1912,0.0956,0.0,True
 cls/hyperkvasir,knn,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2355,0.1177,0.0,True
 cls/hyperkvasir,knn,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0443,-0.0221,0.0,True
 cls/hyperkvasir,knn,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0507,0.0253,0.0,True
 cls/hyperkvasir,knn,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.095,0.0475,0.0,True
+cls/hyperkvasir,knn,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1777,0.0888,0.0,True
+cls/hyperkvasir,knn,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2153,0.1076,0.0,True
+cls/hyperkvasir,knn,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0847,0.0423,0.0,True
+cls/hyperkvasir,knn,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2028,0.1014,0.0,True
+cls/hyperkvasir,knn,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.213,0.1065,0.0,True
 cls/hyperkvasir,knn,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0545,0.0272,0.0,True
 cls/hyperkvasir,knn,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0132,0.0066,0.0032,False
+cls/hyperkvasir,knn,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0173,0.0087,0.0161,False
 cls/hyperkvasir,knn,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0038,0.0019,0.4524,False
 cls/hyperkvasir,linear,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1123,0.0561,0.0,True
 cls/hyperkvasir,linear,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1459,0.073,0.0,True
 cls/hyperkvasir,linear,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0337,-0.0168,0.0,True
 cls/hyperkvasir,linear,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0238,0.0119,0.0,True
 cls/hyperkvasir,linear,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0575,0.0287,0.0,True
+cls/hyperkvasir,linear,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1228,0.0614,0.0,True
+cls/hyperkvasir,linear,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.135,0.0675,0.0,True
+cls/hyperkvasir,linear,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1177,0.0589,0.0,True
+cls/hyperkvasir,linear,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1316,0.0658,0.0,True
+cls/hyperkvasir,linear,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1099,0.055,0.0,True
 cls/hyperkvasir,linear,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0096,-0.0048,0.0235,False
 cls/hyperkvasir,linear,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0018,-0.0009,0.6245,False
+cls/hyperkvasir,linear,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0142,0.0071,0.0331,False
 cls/hyperkvasir,linear,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0247,0.0124,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.112,0.112,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1786,0.1786,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0666,-0.0666,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1255,0.1255,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1921,0.1921,0.0,True
+cls/hyperkvasir,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1333,0.1333,0.0,True
+cls/hyperkvasir,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1833,0.1833,0.0,True
+cls/hyperkvasir,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.08,0.08,0.0,True
+cls/hyperkvasir,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1567,0.1567,0.0,True
+cls/hyperkvasir,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.217,0.217,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0085,0.0085,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0202,0.0202,0.0,True
+cls/hyperkvasir,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0279,0.0279,0.0,True
 cls/hyperkvasir,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0492,0.0492,0.0,True
 cls/hyperkvasir-bbps,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.1838,0.1838,0.0,True
 cls/hyperkvasir-bbps,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1846,0.1846,0.0,True
 cls/hyperkvasir-bbps,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0008,-0.0008,0.9626,False
 cls/hyperkvasir-bbps,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0303,0.0303,0.1452,False
 cls/hyperkvasir-bbps,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0311,0.0311,0.1709,False
+cls/hyperkvasir-bbps,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2508,0.2508,0.0,True
+cls/hyperkvasir-bbps,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2851,0.2851,0.0,True
+cls/hyperkvasir-bbps,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0634,0.0634,0.0,True
+cls/hyperkvasir-bbps,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2478,0.2478,0.0,True
+cls/hyperkvasir-bbps,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.6544,0.6544,0.0,True
 cls/hyperkvasir-bbps,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0637,-0.0637,0.0,True
 cls/hyperkvasir-bbps,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.4222,0.4222,0.0,True
+cls/hyperkvasir-bbps,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,-0.022,-0.022,0.0162,False
 cls/hyperkvasir-bbps,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.045,0.045,0.0185,False
 cls/hyperkvasir-bbps,knn,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.0521,0.0521,0.0,True
 cls/hyperkvasir-bbps,knn,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0537,0.0537,0.0,True
 cls/hyperkvasir-bbps,knn,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0015,-0.0015,0.2809,False
 cls/hyperkvasir-bbps,knn,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0028,-0.0028,0.1833,False
 cls/hyperkvasir-bbps,knn,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,-0.0013,-0.0013,0.4116,False
+cls/hyperkvasir-bbps,knn,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0083,0.0083,0.0146,False
+cls/hyperkvasir-bbps,knn,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0102,0.0102,0.0104,False
+cls/hyperkvasir-bbps,knn,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0066,0.0066,0.058,False
+cls/hyperkvasir-bbps,knn,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.009,0.009,0.0248,False
+cls/hyperkvasir-bbps,knn,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0126,0.0126,0.0003,True
 cls/hyperkvasir-bbps,knn,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.001,0.001,0.5348,False
 cls/hyperkvasir-bbps,knn,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0003,-0.0003,0.2015,False
+cls/hyperkvasir-bbps,knn,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,0.0426,0.0426,0.0,True
 cls/hyperkvasir-bbps,knn,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0012,-0.0012,0.4292,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.0099,0.0099,0.0028,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0095,0.0095,0.0098,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0005,0.0005,0.5329,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0008,0.0008,0.1848,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0004,0.0004,0.2185,False
+cls/hyperkvasir-bbps,linear,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0081,0.0081,0.0175,False
+cls/hyperkvasir-bbps,linear,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0071,0.0071,0.0255,False
+cls/hyperkvasir-bbps,linear,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.007,0.007,0.0161,False
+cls/hyperkvasir-bbps,linear,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.008,0.008,0.0161,False
+cls/hyperkvasir-bbps,linear,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0084,0.0084,0.0106,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0044,-0.0044,0.0837,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0011,0.0011,0.1162,False
+cls/hyperkvasir-bbps,linear,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,0.0018,0.0018,0.7063,False
 cls/hyperkvasir-bbps,linear,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0,-0.0,0.9781,False
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.1644,0.1644,0.0,True
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1395,0.1395,0.0,True
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0249,0.0249,0.0,True
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1023,0.1023,0.0,True
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0774,0.0774,0.0,True
+cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1464,0.1464,0.0,True
+cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1923,0.1923,0.0,True
+cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1797,0.1797,0.0,True
+cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1644,0.1644,0.0,True
+cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2431,0.2431,0.0,True
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.1157,-0.1157,0.0,True
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.1261,0.1261,0.0,True
+cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,-0.0039,-0.0039,0.3081,False
 cls/hyperkvasir-bbps,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0219,-0.0219,0.0,True
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.0022,0.0022,0.7961,False
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0027,0.0027,0.7656,False
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0004,-0.0004,0.8226,False
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0,-0.0,0.1117,False
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0004,0.0004,0.8226,False
+cls/hyperkvasir-esophagitis,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0017,0.0017,0.9169,False
+cls/hyperkvasir-esophagitis,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0445,0.0445,0.0595,False
+cls/hyperkvasir-esophagitis,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0127,-0.0127,0.326,False
+cls/hyperkvasir-esophagitis,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0492,0.0492,0.0501,False
+cls/hyperkvasir-esophagitis,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.0158,-0.0158,0.2271,False
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0093,0.0093,0.4334,False
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0567,-0.0567,0.0082,False
+cls/hyperkvasir-esophagitis,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0149,0.0149,0.2854,False
 cls/hyperkvasir-esophagitis,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0143,0.0143,0.2424,False
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.1084,0.1084,0.0009,True
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.105,0.105,0.0006,True
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0035,0.0035,0.8538,False
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0539,0.0539,0.0045,False
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0505,0.0505,0.033,False
+cls/hyperkvasir-esophagitis,knn,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1213,0.1213,0.0,True
+cls/hyperkvasir-esophagitis,knn,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.125,0.125,0.0,True
+cls/hyperkvasir-esophagitis,knn,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0195,0.0195,0.5045,False
+cls/hyperkvasir-esophagitis,knn,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0954,0.0954,0.0019,True
+cls/hyperkvasir-esophagitis,knn,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1624,0.1624,0.0,True
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0004,-0.0004,0.9857,False
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0055,0.0055,0.7405,False
+cls/hyperkvasir-esophagitis,knn,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,-0.0073,-0.0073,0.8236,False
 cls/hyperkvasir-esophagitis,knn,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0056,0.0056,0.789,False
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.0868,0.0868,0.0022,True
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0851,0.0851,0.0026,True
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0017,0.0017,0.9067,False
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0648,0.0648,0.0002,True
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0631,0.0631,0.0007,True
+cls/hyperkvasir-esophagitis,linear,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.112,0.112,0.0,True
+cls/hyperkvasir-esophagitis,linear,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1464,0.1464,0.0,True
+cls/hyperkvasir-esophagitis,linear,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0959,0.0959,0.0,True
+cls/hyperkvasir-esophagitis,linear,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1384,0.1384,0.0,True
+cls/hyperkvasir-esophagitis,linear,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1486,0.1486,0.0,True
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.023,0.023,0.1767,False
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0063,-0.0063,0.6306,False
+cls/hyperkvasir-esophagitis,linear,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,-0.0181,-0.0181,0.5176,False
 cls/hyperkvasir-esophagitis,linear,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.007,0.007,0.7335,False
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.0387,0.0387,0.0,True
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0406,0.0406,0.0,True
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.002,-0.002,0.5656,False
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1077,0.1077,0.0,True
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1097,0.1097,0.0,True
+cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0446,0.0446,0.0,True
+cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0748,0.0748,0.0,True
+cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0214,0.0214,0.0,True
+cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0555,0.0555,0.0,True
+cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0629,0.0629,0.0,True
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0129,-0.0129,0.0001,True
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0326,-0.0326,0.0,True
+cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,-0.0002,-0.0002,0.9483,False
 cls/hyperkvasir-esophagitis,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0057,0.0057,0.1462,False
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.3875,0.3875,0.0,True
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.4359,0.4359,0.0,True
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0485,-0.0485,0.0,True
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0113,-0.0113,0.1643,False
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0371,0.0371,0.0005,True
+cls/hyperkvasir-landmarks,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.4465,0.4465,0.0,True
+cls/hyperkvasir-landmarks,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.4635,0.4635,0.0,True
+cls/hyperkvasir-landmarks,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1564,0.1564,0.0,True
+cls/hyperkvasir-landmarks,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.463,0.463,0.0,True
+cls/hyperkvasir-landmarks,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.4488,0.4488,0.0,True
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0751,-0.0751,0.0,True
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0867,-0.0867,0.0,True
+cls/hyperkvasir-landmarks,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.021,0.021,0.0528,False
 cls/hyperkvasir-landmarks,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.08,0.08,0.0,True
 cls/hyperkvasir-landmarks,knn,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1413,0.0707,0.0,True
 cls/hyperkvasir-landmarks,knn,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1685,0.0843,0.0,True
 cls/hyperkvasir-landmarks,knn,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0272,-0.0136,0.0,True
 cls/hyperkvasir-landmarks,knn,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0149,0.0074,0.0,True
 cls/hyperkvasir-landmarks,knn,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0421,0.021,0.0,True
+cls/hyperkvasir-landmarks,knn,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1287,0.0644,0.0,True
+cls/hyperkvasir-landmarks,knn,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1541,0.077,0.0,True
+cls/hyperkvasir-landmarks,knn,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0628,0.0314,0.0,True
+cls/hyperkvasir-landmarks,knn,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1497,0.0749,0.0,True
+cls/hyperkvasir-landmarks,knn,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.141,0.0705,0.0,True
 cls/hyperkvasir-landmarks,knn,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0441,0.022,0.0,True
 cls/hyperkvasir-landmarks,knn,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0093,-0.0047,0.0057,False
+cls/hyperkvasir-landmarks,knn,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0213,0.0107,0.0486,False
 cls/hyperkvasir-landmarks,knn,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0087,0.0043,0.0846,False
 cls/hyperkvasir-landmarks,linear,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.052,0.026,0.0,True
 cls/hyperkvasir-landmarks,linear,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0631,0.0316,0.0,True
 cls/hyperkvasir-landmarks,linear,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0112,-0.0056,0.0023,False
 cls/hyperkvasir-landmarks,linear,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0068,0.0034,0.0017,False
 cls/hyperkvasir-landmarks,linear,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.018,0.009,0.0,True
+cls/hyperkvasir-landmarks,linear,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0546,0.0273,0.0,True
+cls/hyperkvasir-landmarks,linear,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0583,0.0291,0.0,True
+cls/hyperkvasir-landmarks,linear,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0515,0.0257,0.0,True
+cls/hyperkvasir-landmarks,linear,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0552,0.0276,0.0,True
+cls/hyperkvasir-landmarks,linear,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0477,0.0239,0.0,True
 cls/hyperkvasir-landmarks,linear,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0025,-0.0012,0.3355,False
 cls/hyperkvasir-landmarks,linear,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0019,-0.0009,0.2544,False
+cls/hyperkvasir-landmarks,linear,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0111,0.0055,0.1606,False
 cls/hyperkvasir-landmarks,linear,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0136,0.0068,0.0001,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.1887,0.1887,0.0,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2825,0.2825,0.0,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0938,-0.0938,0.0,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0742,0.0742,0.0,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.168,0.168,0.0,True
+cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2807,0.2807,0.0,True
+cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.301,0.301,0.0,True
+cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1428,0.1428,0.0,True
+cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2723,0.2723,0.0,True
+cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.3005,0.3005,0.0,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0536,-0.0536,0.0,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0983,-0.0983,0.0,True
+cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0509,0.0509,0.0,True
 cls/hyperkvasir-landmarks,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.1428,0.1428,0.0,True
 cls/kvasir-capsule,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.0358,0.0358,0.0,True
 cls/kvasir-capsule,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0426,0.0426,0.0,True
 cls/kvasir-capsule,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0069,-0.0069,0.0002,True
 cls/kvasir-capsule,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0056,0.0056,0.0103,False
 cls/kvasir-capsule,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0124,0.0124,0.0,True
+cls/kvasir-capsule,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.0212,-0.0212,0.0,True
+cls/kvasir-capsule,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.025,-0.025,0.0,True
+cls/kvasir-capsule,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0094,0.0094,0.0,True
+cls/kvasir-capsule,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0066,-0.0066,0.0207,False
+cls/kvasir-capsule,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.0257,-0.0257,0.0,True
 cls/kvasir-capsule,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0031,0.0031,0.1409,False
 cls/kvasir-capsule,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0019,-0.0019,0.3385,False
+cls/kvasir-capsule,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0508,0.0508,0.0,True
 cls/kvasir-capsule,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0062,-0.0062,0.0017,False
 cls/kvasir-capsule,knn,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.0221,0.0111,0.0003,True
 cls/kvasir-capsule,knn,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0413,0.0207,0.0,True
 cls/kvasir-capsule,knn,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0192,-0.0096,0.0,True
 cls/kvasir-capsule,knn,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0291,0.0145,0.0,True
 cls/kvasir-capsule,knn,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0482,0.0241,0.0,True
+cls/kvasir-capsule,knn,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0371,0.0185,0.0,True
+cls/kvasir-capsule,knn,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0569,0.0284,0.0,True
+cls/kvasir-capsule,knn,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0244,0.0122,0.0,True
+cls/kvasir-capsule,knn,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0312,0.0156,0.0,True
+cls/kvasir-capsule,knn,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0042,0.0021,0.4872,False
 cls/kvasir-capsule,knn,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0211,-0.0106,0.0,True
 cls/kvasir-capsule,knn,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0203,-0.0101,0.0,True
+cls/kvasir-capsule,knn,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0119,0.0059,0.0236,False
 cls/kvasir-capsule,knn,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0268,0.0134,0.0,True
 cls/kvasir-capsule,linear,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.0391,0.0196,0.0,True
 cls/kvasir-capsule,linear,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0756,0.0378,0.0,True
 cls/kvasir-capsule,linear,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0365,-0.0182,0.0,True
 cls/kvasir-capsule,linear,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.006,0.003,0.187,False
 cls/kvasir-capsule,linear,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0425,0.0213,0.0,True
+cls/kvasir-capsule,linear,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.0162,-0.0081,0.0085,False
+cls/kvasir-capsule,linear,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0159,0.008,0.0102,False
+cls/kvasir-capsule,linear,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0002,0.0001,0.974,False
+cls/kvasir-capsule,linear,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0126,-0.0063,0.0626,False
+cls/kvasir-capsule,linear,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0153,0.0077,0.015,False
 cls/kvasir-capsule,linear,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0192,0.0096,0.0001,True
 cls/kvasir-capsule,linear,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0242,-0.0121,0.0,True
+cls/kvasir-capsule,linear,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0723,0.0361,0.0,True
 cls/kvasir-capsule,linear,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.017,0.0085,0.0005,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,-0.0569,-0.0569,0.0,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.0521,-0.0521,0.0,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0049,-0.0049,0.0,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0921,0.0921,0.0,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.097,0.097,0.0,True
+cls/kvasir-capsule,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.043,-0.043,0.0,True
+cls/kvasir-capsule,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.0193,-0.0193,0.0,True
+cls/kvasir-capsule,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0367,-0.0367,0.0,True
+cls/kvasir-capsule,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0179,-0.0179,0.0,True
+cls/kvasir-capsule,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0289,0.0289,0.0,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0194,-0.0194,0.0,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0411,0.0411,0.0,True
+cls/kvasir-capsule,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0169,0.0169,0.0,True
 cls/kvasir-capsule,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0308,0.0308,0.0,True
 cls/kvasir-v2,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.1263,0.1263,0.0,True
 cls/kvasir-v2,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2438,0.2438,0.0,True
 cls/kvasir-v2,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.1175,-0.1175,0.0,True
 cls/kvasir-v2,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.131,0.131,0.0,True
 cls/kvasir-v2,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2486,0.2486,0.0,True
+cls/kvasir-v2,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1423,0.1423,0.0,True
+cls/kvasir-v2,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2695,0.2695,0.0,True
+cls/kvasir-v2,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0894,0.0894,0.0,True
+cls/kvasir-v2,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2114,0.2114,0.0,True
+cls/kvasir-v2,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2469,0.2469,0.0,True
 cls/kvasir-v2,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0267,-0.0267,0.0011,False
 cls/kvasir-v2,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0211,0.0211,0.0383,False
+cls/kvasir-v2,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0225,0.0225,0.0243,False
 cls/kvasir-v2,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0386,0.0386,0.0002,True
 cls/kvasir-v2,knn,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1784,0.0892,0.0,True
 cls/kvasir-v2,knn,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2161,0.1081,0.0,True
 cls/kvasir-v2,knn,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0377,-0.0189,0.0005,True
 cls/kvasir-v2,knn,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0842,0.0421,0.0,True
 cls/kvasir-v2,knn,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.122,0.061,0.0,True
+cls/kvasir-v2,knn,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1206,0.0603,0.0,True
+cls/kvasir-v2,knn,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1887,0.0943,0.0,True
+cls/kvasir-v2,knn,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0383,0.0191,0.0053,False
+cls/kvasir-v2,knn,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1697,0.0848,0.0,True
+cls/kvasir-v2,knn,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1817,0.0909,0.0,True
 cls/kvasir-v2,knn,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0295,0.0148,0.0221,False
 cls/kvasir-v2,knn,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0135,0.0067,0.1732,False
+cls/kvasir-v2,knn,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.031,0.0155,0.0446,False
 cls/kvasir-v2,knn,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0267,-0.0134,0.0223,False
 cls/kvasir-v2,linear,classification,mcc,rn50 labels,random-resnet50,imagenet-resnet50,0.1834,0.0917,0.0,True
 cls/kvasir-v2,linear,classification,mcc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2027,0.1013,0.0,True
 cls/kvasir-v2,linear,classification,mcc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0193,-0.0097,0.0311,False
 cls/kvasir-v2,linear,classification,mcc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0443,0.0222,0.0,True
 cls/kvasir-v2,linear,classification,mcc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0637,0.0318,0.0,True
+cls/kvasir-v2,linear,classification,mcc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1491,0.0746,0.0,True
+cls/kvasir-v2,linear,classification,mcc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.159,0.0795,0.0,True
+cls/kvasir-v2,linear,classification,mcc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1418,0.0709,0.0,True
+cls/kvasir-v2,linear,classification,mcc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.154,0.077,0.0,True
+cls/kvasir-v2,linear,classification,mcc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1497,0.0749,0.0,True
 cls/kvasir-v2,linear,classification,mcc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0215,-0.0107,0.0133,False
 cls/kvasir-v2,linear,classification,mcc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.003,-0.0015,0.7011,False
+cls/kvasir-v2,linear,classification,mcc,architecture untrained,random-resnet50,random-vitb16,0.0508,0.0254,0.0002,True
 cls/kvasir-v2,linear,classification,mcc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0166,0.0083,0.0907,False
 cls/kvasir-v2,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.0906,0.0906,0.0,True
 cls/kvasir-v2,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1428,0.1428,0.0,True
 cls/kvasir-v2,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0522,-0.0522,0.0,True
 cls/kvasir-v2,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1664,0.1664,0.0,True
 cls/kvasir-v2,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2186,0.2186,0.0,True
+cls/kvasir-v2,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0602,0.0602,0.0,True
+cls/kvasir-v2,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1257,0.1257,0.0,True
+cls/kvasir-v2,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0499,0.0499,0.0,True
+cls/kvasir-v2,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0963,0.0963,0.0,True
+cls/kvasir-v2,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1535,0.1535,0.0,True
 cls/kvasir-v2,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0159,-0.0159,0.0,True
 cls/kvasir-v2,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0466,0.0466,0.0,True
+cls/kvasir-v2,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0433,0.0433,0.0,True
 cls/kvasir-v2,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0129,0.0129,0.0,True
 cls/limuc-remission,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.0133,0.0133,0.0126,False
 cls/limuc-remission,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0437,0.0437,0.0,True
 cls/limuc-remission,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0305,-0.0305,0.0,True
 cls/limuc-remission,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0698,0.0698,0.0,True
 cls/limuc-remission,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1003,0.1003,0.0,True
+cls/limuc-remission,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.0095,-0.0095,0.0367,False
+cls/limuc-remission,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0214,0.0214,0.0119,False
+cls/limuc-remission,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0009,0.0009,0.8978,False
+cls/limuc-remission,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0271,0.0271,0.0026,True
+cls/limuc-remission,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1288,0.1288,0.0,True
 cls/limuc-remission,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.002,0.002,0.7912,False
 cls/limuc-remission,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0604,0.0604,0.0,True
+cls/limuc-remission,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0088,0.0088,0.0505,False
 cls/limuc-remission,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0139,-0.0139,0.0075,False
 cls/limuc-remission,knn,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.2137,0.2137,0.0,True
 cls/limuc-remission,knn,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2291,0.2291,0.0,True
 cls/limuc-remission,knn,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0153,-0.0153,0.0747,False
 cls/limuc-remission,knn,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0426,0.0426,0.0,True
 cls/limuc-remission,knn,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0579,0.0579,0.0,True
+cls/limuc-remission,knn,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2138,0.2138,0.0,True
+cls/limuc-remission,knn,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2342,0.2342,0.0,True
+cls/limuc-remission,knn,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1101,0.1101,0.0,True
+cls/limuc-remission,knn,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2325,0.2325,0.0,True
+cls/limuc-remission,knn,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2299,0.2299,0.0,True
 cls/limuc-remission,knn,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0353,0.0353,0.0042,False
 cls/limuc-remission,knn,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0235,0.0235,0.0,True
+cls/limuc-remission,knn,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,-0.0003,-0.0003,0.9869,False
 cls/limuc-remission,knn,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0003,-0.0003,0.9728,False
 cls/limuc-remission,linear,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.1788,0.1788,0.0,True
 cls/limuc-remission,linear,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1905,0.1905,0.0,True
 cls/limuc-remission,linear,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0118,-0.0118,0.0024,False
 cls/limuc-remission,linear,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0133,0.0133,0.0,True
 cls/limuc-remission,linear,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0251,0.0251,0.0,True
+cls/limuc-remission,linear,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1611,0.1611,0.0,True
+cls/limuc-remission,linear,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1686,0.1686,0.0,True
+cls/limuc-remission,linear,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1669,0.1669,0.0,True
+cls/limuc-remission,linear,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1651,0.1651,0.0,True
+cls/limuc-remission,linear,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1578,0.1578,0.0,True
 cls/limuc-remission,linear,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0029,-0.0029,0.4855,False
 cls/limuc-remission,linear,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0088,0.0088,0.0309,False
+cls/limuc-remission,linear,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,0.021,0.021,0.0789,False
 cls/limuc-remission,linear,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0033,0.0033,0.435,False
 cls/limuc-remission,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.0373,0.0373,0.0,True
 cls/limuc-remission,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0584,0.0584,0.0,True
 cls/limuc-remission,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0212,-0.0212,0.0,True
 cls/limuc-remission,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0505,0.0505,0.0,True
 cls/limuc-remission,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0716,0.0716,0.0,True
+cls/limuc-remission,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0412,0.0412,0.0,True
+cls/limuc-remission,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0411,0.0411,0.0,True
+cls/limuc-remission,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.001,-0.001,0.3625,False
+cls/limuc-remission,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0356,0.0356,0.0,True
+cls/limuc-remission,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0807,0.0807,0.0,True
 cls/limuc-remission,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0039,0.0039,0.0,True
 cls/limuc-remission,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0633,0.0633,0.0,True
+cls/limuc-remission,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0233,0.0233,0.0,True
 cls/limuc-remission,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0273,0.0273,0.0,True
 cls/wcebleedgen,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,-0.0068,-0.0068,0.6115,False
 cls/wcebleedgen,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.278,0.278,0.0,True
 cls/wcebleedgen,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.2848,-0.2848,0.0,True
 cls/wcebleedgen,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.2135,-0.2135,0.0,True
 cls/wcebleedgen,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0713,0.0713,0.0023,False
+cls/wcebleedgen,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0486,0.0486,0.0638,False
+cls/wcebleedgen,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.3537,0.3537,0.0,True
+cls/wcebleedgen,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.027,-0.027,0.0876,False
+cls/wcebleedgen,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.313,0.313,0.0,True
+cls/wcebleedgen,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.3073,0.3073,0.0,True
 cls/wcebleedgen,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0911,0.0911,0.0002,True
 cls/wcebleedgen,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.3615,-0.3615,0.0,True
+cls/wcebleedgen,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0159,0.0159,0.4007,False
 cls/wcebleedgen,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0713,0.0713,0.0004,True
 cls/wcebleedgen,knn,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.0317,0.0317,0.0,True
 cls/wcebleedgen,knn,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0318,0.0318,0.0,True
 cls/wcebleedgen,knn,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0001,-0.0001,0.7781,False
 cls/wcebleedgen,knn,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0004,-0.0004,0.2127,False
 cls/wcebleedgen,knn,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,-0.0003,-0.0003,0.393,False
+cls/wcebleedgen,knn,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0186,0.0186,0.0002,True
+cls/wcebleedgen,knn,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0199,0.0199,0.0001,True
+cls/wcebleedgen,knn,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0138,0.0138,0.0012,True
+cls/wcebleedgen,knn,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0184,0.0184,0.0003,True
+cls/wcebleedgen,knn,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0188,0.0188,0.0001,True
 cls/wcebleedgen,knn,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.006,0.006,0.0036,False
 cls/wcebleedgen,knn,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0004,0.0004,0.3724,False
+cls/wcebleedgen,knn,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,0.0119,0.0119,0.0747,False
 cls/wcebleedgen,knn,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0012,-0.0012,0.113,False
 cls/wcebleedgen,linear,classification binary,auroc,rn50 labels,random-resnet50,imagenet-resnet50,0.0165,0.0165,0.0001,True
 cls/wcebleedgen,linear,classification binary,auroc,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0166,0.0166,0.0001,True
 cls/wcebleedgen,linear,classification binary,auroc,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0001,-0.0001,0.4549,False
 cls/wcebleedgen,linear,classification binary,auroc,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0001,0.0001,0.4456,False
 cls/wcebleedgen,linear,classification binary,auroc,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0002,0.0002,0.2553,False
+cls/wcebleedgen,linear,classification binary,auroc,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0109,0.0109,0.0428,False
+cls/wcebleedgen,linear,classification binary,auroc,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0109,0.0109,0.0404,False
+cls/wcebleedgen,linear,classification binary,auroc,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0115,0.0115,0.0299,False
+cls/wcebleedgen,linear,classification binary,auroc,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0112,0.0112,0.0338,False
+cls/wcebleedgen,linear,classification binary,auroc,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0112,0.0112,0.0345,False
 cls/wcebleedgen,linear,classification binary,auroc,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0002,0.0002,0.2563,False
 cls/wcebleedgen,linear,classification binary,auroc,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0007,0.0007,0.3245,False
+cls/wcebleedgen,linear,classification binary,auroc,architecture untrained,random-resnet50,random-vitb16,0.005,0.005,0.4133,False
 cls/wcebleedgen,linear,classification binary,auroc,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0006,-0.0006,0.4413,False
 cls/wcebleedgen,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.0644,0.0644,0.0,True
 cls/wcebleedgen,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1104,0.1104,0.0,True
 cls/wcebleedgen,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.046,-0.046,0.0,True
 cls/wcebleedgen,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0216,-0.0216,0.0,True
 cls/wcebleedgen,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0244,0.0244,0.0,True
+cls/wcebleedgen,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0563,0.0563,0.0,True
+cls/wcebleedgen,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.1012,0.1012,0.0,True
+cls/wcebleedgen,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.005,0.005,0.1833,False
+cls/wcebleedgen,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1032,0.1032,0.0,True
+cls/wcebleedgen,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1185,0.1185,0.0,True
 cls/wcebleedgen,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0296,0.0296,0.0,True
 cls/wcebleedgen,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0216,0.0216,0.0,True
+cls/wcebleedgen,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0054,0.0054,0.3702,False
 cls/wcebleedgen,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0027,-0.0027,0.4493,False
 det/ead2020-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50,0.022,0.022,0.0001,True
 det/ead2020-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0254,0.0254,0.0,True
 det/ead2020-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0034,-0.0034,0.3871,False
-det/ead2020-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0048,-0.0048,0.1988,False
-det/ead2020-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,-0.0014,-0.0014,0.7426,False
+det/ead2020-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0052,-0.0052,0.1527,False
+det/ead2020-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,-0.0018,-0.0018,0.6555,False
+det/ead2020-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0353,0.0353,0.0,True
+det/ead2020-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16,0.043,0.043,0.0,True
+det/ead2020-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0543,0.0543,0.0,True
+det/ead2020-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16-448,0.041,0.041,0.0,True
+det/ead2020-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0421,0.0421,0.0,True
 det/ead2020-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0012,0.0012,0.7579,False
 det/ead2020-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.002,0.002,0.5935,False
+det/ead2020-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16,-0.0268,-0.0268,0.0,True
 det/ead2020-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0135,-0.0135,0.0063,False
 det/kvasir-capsule-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50,0.0069,0.0069,0.0903,False
 det/kvasir-capsule-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0153,0.0153,0.0001,True
 det/kvasir-capsule-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0084,-0.0084,0.039,False
-det/kvasir-capsule-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0014,-0.0014,0.7109,False
-det/kvasir-capsule-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.007,0.007,0.0724,False
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0014,-0.0014,0.7055,False
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.007,0.007,0.0716,False
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0398,0.0398,0.0,True
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16,0.029,0.029,0.0,True
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0407,0.0407,0.0,True
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0266,0.0266,0.0,True
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.05,0.05,0.0,True
 det/kvasir-capsule-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16-448,-0.0108,-0.0108,0.0263,False
 det/kvasir-capsule-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0164,0.0164,0.0015,False
+det/kvasir-capsule-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16,-0.0155,-0.0155,0.0,True
 det/kvasir-capsule-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0173,0.0173,0.0003,True
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50,0.1944,0.1944,0.0,True
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1743,0.1743,0.0001,True
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0201,0.0201,0.5182,False
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1953,0.1953,0.0,True
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1752,0.1752,0.0,True
+det/kvasir-instrument-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2001,0.2001,0.0,True
+det/kvasir-instrument-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16,0.3573,0.3573,0.0,True
+det/kvasir-instrument-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16,0.3554,0.3554,0.0,True
+det/kvasir-instrument-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.3437,0.3437,0.0,True
+det/kvasir-instrument-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2709,0.2709,0.0,True
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.1259,0.1259,0.0,True
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.1036,-0.1036,0.0327,False
+det/kvasir-instrument-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16,-0.1022,-0.1022,0.02,False
 det/kvasir-instrument-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0966,-0.0966,0.0131,False
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50,0.3177,0.3177,0.0,True
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.3168,0.3168,0.0,True
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0009,0.0009,0.9719,False
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1631,0.1631,0.0,True
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1622,0.1622,0.0,True
+det/kvasir-seg-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2994,0.2994,0.0,True
+det/kvasir-seg-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16,0.4073,0.4073,0.0,True
+det/kvasir-seg-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16,0.4057,0.4057,0.0,True
+det/kvasir-seg-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.3852,0.3852,0.0,True
+det/kvasir-seg-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.3325,0.3325,0.0,True
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0724,-0.0724,0.0031,False
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.033,0.033,0.1208,False
+det/kvasir-seg-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16,-0.0772,-0.0772,0.0001,True
 det/kvasir-seg-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0956,-0.0956,0.0001,True
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50-448,imagenet-resnet50,0.1342,0.1342,0.1157,False
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50-448,imagenet-dino-resnet50-448,0.1406,0.1406,0.3094,False
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50-448,imagenet-resnet50,-0.0064,-0.0064,0.973,False
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50-448,gastronet-resnet50,-0.0044,-0.0044,0.9787,False
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.002,0.002,0.9775,False
+det/polypdb-bli-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16-448,0.2505,0.2505,0.0659,False
+det/polypdb-bli-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16-448,0.0793,0.0793,0.3406,False
+det/polypdb-bli-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0802,0.0802,0.2473,False
+det/polypdb-bli-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16-448,0.1396,0.1396,0.187,False
+det/polypdb-bli-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16-448,0.1445,0.1445,0.0344,False
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16-448,-0.0284,-0.0284,0.5198,False
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16-448,endossl-colon-vitb16,0.0353,0.0353,0.5271,False
+det/polypdb-bli-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50-448,random-vitb16,-0.0005,-0.0005,0.9246,False
 det/polypdb-bli-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16-448,0.1158,0.1158,0.2313,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50-448,0.1724,0.1724,0.0368,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50-448,0.2237,0.2237,0.0062,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50-448,imagenet-resnet50-448,-0.0512,-0.0512,0.4808,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50-448,gastronet-resnet50-448,0.1901,0.1901,0.0177,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50-448,0.2413,0.2413,0.0125,False
+det/polypdb-fice-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16-448,imagenet-deit3-vitb16,0.2917,0.2917,0.0195,False
+det/polypdb-fice-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16-448,imagenet-dino-vitb16,0.1319,0.1319,0.1207,False
+det/polypdb-fice-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16-448,imagenet-mae-vitb16-448,0.2207,0.2207,0.0619,False
+det/polypdb-fice-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16-448,imagenet-mocov3-vitb16,0.124,0.124,0.21,False
+det/polypdb-fice-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16-448,biomedclip-vitb16,0.1529,0.1529,0.0819,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16-448,endovit-vitb16,-0.0812,-0.0812,0.4587,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.1779,0.1779,0.169,False
+det/polypdb-fice-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16-448,-0.0049,-0.0049,0.8988,False
 det/polypdb-fice-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16,0.1144,0.1144,0.2548,False
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50-448,imagenet-resnet50-448,0.1236,0.1236,0.4596,False
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50-448,imagenet-dino-resnet50,0.0948,0.0948,0.5772,False
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50-448,0.0287,0.0287,0.7563,False
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.2803,0.2803,0.0484,False
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50,0.2516,0.2516,0.0312,False
+det/polypdb-lci-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16-512,0.1378,0.1378,0.0109,False
+det/polypdb-lci-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2429,0.2429,0.0273,False
+det/polypdb-lci-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16-448,0.2145,0.2145,0.0726,False
+det/polypdb-lci-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.3419,0.3419,0.0007,True
+det/polypdb-lci-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2396,0.2396,0.0012,True
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16-448,endovit-vitb16-448,-0.14,-0.14,0.269,False
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16-448,0.1563,0.1563,0.0457,False
+det/polypdb-lci-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50-448,random-vitb16,-0.1536,-0.1536,0.2664,False
 det/polypdb-lci-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16-512,-0.1393,-0.1393,0.1271,False
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50-448,0.2757,0.2757,0.0003,True
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1391,0.1391,0.0792,False
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50-448,0.1365,0.1365,0.0967,False
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1656,0.1656,0.0295,False
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50,0.029,0.029,0.7069,False
+det/polypdb-nbi-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16-448,imagenet-deit3-vitb16-512,0.1855,0.1855,0.0019,True
+det/polypdb-nbi-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16-448,imagenet-dino-vitb16,0.2632,0.2632,0.0014,True
+det/polypdb-nbi-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16-448,imagenet-mae-vitb16,0.2397,0.2397,0.003,False
+det/polypdb-nbi-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16-448,imagenet-mocov3-vitb16-448,0.1692,0.1692,0.025,False
+det/polypdb-nbi-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16-448,biomedclip-vitb16,0.0698,0.0698,0.3721,False
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.1317,-0.1317,0.0436,False
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0701,-0.0701,0.2855,False
+det/polypdb-nbi-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16-448,0.0083,0.0083,0.8579,False
 det/polypdb-nbi-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16-512,-0.0818,-0.0818,0.3116,False
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50,0.2949,0.2949,0.0,True
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.3361,0.3361,0.0,True
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0412,-0.0412,0.0112,False
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1904,0.1904,0.0,True
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2316,0.2316,0.0,True
+det/polypdb-wli-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2698,0.2698,0.0,True
+det/polypdb-wli-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16,0.3808,0.3808,0.0,True
+det/polypdb-wli-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16,0.3726,0.3726,0.0,True
+det/polypdb-wli-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.3362,0.3362,0.0,True
+det/polypdb-wli-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2792,0.2792,0.0,True
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.1112,-0.1112,0.0,True
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0327,-0.0327,0.0619,False
+det/polypdb-wli-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16,-0.0278,-0.0278,0.0001,True
 det/polypdb-wli-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0529,-0.0529,0.0044,False
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,rn50 labels,random-resnet50,imagenet-resnet50,0.031,0.031,0.0122,False
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0325,0.0325,0.0107,False
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0014,-0.0014,0.8935,False
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0106,-0.0106,0.3288,False
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,-0.0092,-0.0092,0.3679,False
+det/wcebleedgen-boxes,linear_det,detection,box_ap50,vitb labels,random-vitb16,imagenet-deit3-vitb16-512,0.0874,0.0874,0.0,True
+det/wcebleedgen-boxes,linear_det,detection,box_ap50,vitb dino,random-vitb16,imagenet-dino-vitb16-448,0.0774,0.0774,0.0,True
+det/wcebleedgen-boxes,linear_det,detection,box_ap50,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1165,0.1165,0.0,True
+det/wcebleedgen-boxes,linear_det,detection,box_ap50,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1062,0.1062,0.0,True
+det/wcebleedgen-boxes,linear_det,detection,box_ap50,vitb biomedclip,random-vitb16,biomedclip-vitb16-448,0.1071,0.1071,0.0,True
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0123,-0.0123,0.2881,False
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,vitb dino to endossl,imagenet-dino-vitb16-448,endossl-colon-vitb16,0.0191,0.0191,0.053,False
+det/wcebleedgen-boxes,linear_det,detection,box_ap50,architecture untrained,random-resnet50,random-vitb16,-0.0226,-0.0226,0.0535,False
 det/wcebleedgen-boxes,linear_det,detection,box_ap50,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16-512,0.0338,0.0338,0.0041,False
 ordinal/ai-koda-ov,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,-0.2266,-0.2266,0.0,True
 ordinal/ai-koda-ov,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.1864,-0.1864,0.0,True
 ordinal/ai-koda-ov,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0401,-0.0401,0.0063,False
 ordinal/ai-koda-ov,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.068,0.068,0.005,False
 ordinal/ai-koda-ov,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1081,0.1081,0.0,True
+ordinal/ai-koda-ov,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.2372,-0.2372,0.0,True
+ordinal/ai-koda-ov,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.1178,-0.1178,0.0,True
+ordinal/ai-koda-ov,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0249,-0.0249,0.2664,False
+ordinal/ai-koda-ov,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.12,-0.12,0.0,True
+ordinal/ai-koda-ov,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.2172,-0.2172,0.0,True
 ordinal/ai-koda-ov,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0095,0.0095,0.6785,False
 ordinal/ai-koda-ov,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0173,0.0173,0.4219,False
+ordinal/ai-koda-ov,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,-0.012,-0.012,0.6078,False
 ordinal/ai-koda-ov,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0226,-0.0226,0.0227,False
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,-0.3088,-0.1544,0.0,True
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.2284,-0.1142,0.0,True
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0804,-0.0402,0.0008,True
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1329,0.0664,0.0,True
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2133,0.1066,0.0,True
+ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.3535,-0.1767,0.0,True
+ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.1955,-0.0977,0.0,True
+ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0201,-0.0101,0.2796,False
+ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0996,-0.0498,0.0002,True
+ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.2082,-0.1041,0.0,True
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0369,0.0185,0.0252,False
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0444,0.0222,0.0774,False
+ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,-0.0436,-0.0218,0.0264,False
 ordinal/ai-koda-ov,knn,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0883,-0.0441,0.0041,False
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,-0.1591,-0.0796,0.0,True
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.0741,-0.0371,0.0,True
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.085,-0.0425,0.0001,True
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0202,0.0101,0.2616,False
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1052,0.0526,0.0,True
+ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.1393,-0.0697,0.0,True
+ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.0276,-0.0138,0.208,False
+ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0123,-0.0061,0.5213,False
+ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0221,-0.0111,0.2813,False
+ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0036,0.0018,0.8575,False
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0293,0.0147,0.0552,False
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0008,0.0004,0.9656,False
+ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,-0.0538,-0.0269,0.0003,True
 ordinal/ai-koda-ov,linear,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.034,-0.017,0.2206,False
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,-0.0742,-0.0742,0.0,True
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.0644,-0.0644,0.0,True
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0097,-0.0097,0.0,True
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0282,0.0282,0.0,True
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0379,0.0379,0.0,True
+ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.0907,-0.0907,0.0,True
+ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.0676,-0.0676,0.0,True
+ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0244,-0.0244,0.0,True
+ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.06,-0.06,0.0,True
+ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.0796,-0.0796,0.0,True
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.005,-0.005,0.1573,False
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0063,0.0063,0.0003,True
+ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0098,0.0098,0.008,False
 ordinal/ai-koda-ov,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0067,-0.0067,0.0,True
 ordinal/ai-koda-vm,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,-0.0697,-0.0697,0.0109,False
 ordinal/ai-koda-vm,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.0617,-0.0617,0.0223,False
 ordinal/ai-koda-vm,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.008,-0.008,0.6159,False
 ordinal/ai-koda-vm,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0187,0.0187,0.2987,False
 ordinal/ai-koda-vm,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0267,0.0267,0.197,False
+ordinal/ai-koda-vm,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.1387,-0.1387,0.0,True
+ordinal/ai-koda-vm,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.1552,-0.1552,0.0,True
+ordinal/ai-koda-vm,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0038,0.0038,0.8808,False
+ordinal/ai-koda-vm,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.1029,-0.1029,0.0,True
+ordinal/ai-koda-vm,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.1103,-0.1103,0.0001,True
 ordinal/ai-koda-vm,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0616,-0.0616,0.0321,False
 ordinal/ai-koda-vm,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0628,0.0628,0.0002,True
+ordinal/ai-koda-vm,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.067,0.067,0.0096,False
 ordinal/ai-koda-vm,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.002,-0.002,0.8917,False
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,-0.1226,-0.0613,0.0003,True
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.1156,-0.0578,0.0002,True
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0069,-0.0035,0.8244,False
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1301,0.0651,0.0,True
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1371,0.0685,0.0,True
+ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.1902,-0.0951,0.0,True
+ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.0769,-0.0384,0.0119,False
+ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0246,-0.0123,0.2391,False
+ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.1306,-0.0653,0.0001,True
+ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.1496,-0.0748,0.0,True
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0196,-0.0098,0.3581,False
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0019,-0.001,0.9491,False
+ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,0.0091,0.0045,0.726,False
 ordinal/ai-koda-vm,knn,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0585,-0.0293,0.1363,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,-0.0746,-0.0373,0.0435,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.0425,-0.0213,0.2058,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.032,-0.016,0.2686,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0779,0.039,0.002,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.11,0.055,0.0002,True
+ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.0598,-0.0299,0.0281,False
+ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.0026,-0.0013,0.9181,False
+ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,-0.0018,-0.0009,0.9374,False
+ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0533,-0.0267,0.0325,False
+ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.0671,-0.0336,0.0086,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0113,0.0057,0.5852,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0094,-0.0047,0.6992,False
+ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,0.0161,0.0081,0.5561,False
 ordinal/ai-koda-vm,linear,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0309,0.0155,0.3508,False
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,-0.0693,-0.0693,0.0,True
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,-0.0547,-0.0547,0.0,True
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0146,-0.0146,0.0,True
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.016,0.016,0.0,True
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0305,0.0305,0.0,True
+ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,-0.0866,-0.0866,0.0,True
+ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,-0.0445,-0.0445,0.0,True
+ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0012,0.0012,0.7689,False
+ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0215,-0.0215,0.0001,True
+ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.0606,-0.0606,0.0,True
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0049,-0.0049,0.2794,False
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0137,0.0137,0.0,True
+ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0079,0.0079,0.0623,False
 ordinal/ai-koda-vm,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0094,-0.0094,0.0,True
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.0232,0.0232,0.0393,False
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0188,0.0188,0.0643,False
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0044,0.0044,0.6536,False
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0958,0.0958,0.0,True
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0914,0.0914,0.0,True
+ordinal/hyperkvasir-uc,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0208,0.0208,0.062,False
+ordinal/hyperkvasir-uc,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0186,0.0186,0.102,False
+ordinal/hyperkvasir-uc,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0066,0.0066,0.5309,False
+ordinal/hyperkvasir-uc,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0408,0.0408,0.0009,True
+ordinal/hyperkvasir-uc,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0817,0.0817,0.0,True
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0102,-0.0102,0.3274,False
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.046,0.046,0.0001,True
+ordinal/hyperkvasir-uc,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.0023,0.0023,0.8036,False
 ordinal/hyperkvasir-uc,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0001,-0.0001,0.9892,False
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,0.1334,0.0667,0.012,False
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1409,0.0705,0.0086,False
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0075,-0.0038,0.8409,False
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.2133,0.1067,0.0,True
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2209,0.1104,0.0,True
+ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2888,0.1444,0.0,True
+ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2726,0.1363,0.0,True
+ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0406,0.0203,0.3674,False
+ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.2261,0.1131,0.0,True
+ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.297,0.1485,0.0,True
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0683,0.0341,0.1795,False
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.1878,0.0939,0.0,True
+ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,-0.1437,-0.0719,0.0024,False
 ordinal/hyperkvasir-uc,knn,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0117,0.0059,0.7835,False
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,0.2084,0.1042,0.0016,True
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.3544,0.1772,0.0,True
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.146,-0.073,0.0033,False
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0842,0.0421,0.0435,False
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.2303,0.1151,0.0,True
+ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.2113,0.1057,0.0001,True
+ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2611,0.1306,0.0,True
+ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,0.2502,0.1251,0.0,True
+ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.1967,0.0984,0.0002,True
+ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2023,0.1012,0.0001,True
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0416,-0.0208,0.347,False
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0069,0.0035,0.8559,False
+ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,0.1099,0.055,0.07,False
 ordinal/hyperkvasir-uc,linear,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.1129,0.0564,0.0165,False
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.0303,0.0303,0.0,True
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0223,0.0223,0.0,True
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.008,0.008,0.0,True
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0745,0.0745,0.0,True
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0665,0.0665,0.0,True
+ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0187,0.0187,0.0,True
+ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0264,0.0264,0.0,True
+ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0079,0.0079,0.0001,True
+ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0186,0.0186,0.0,True
+ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0283,0.0283,0.0,True
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0048,-0.0048,0.007,False
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0182,0.0182,0.0,True
+ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0053,0.0053,0.0319,False
 ordinal/hyperkvasir-uc,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0063,-0.0063,0.0027,False
 ordinal/limuc-mayo,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,0.0106,0.0106,0.0646,False
 ordinal/limuc-mayo,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0268,0.0268,0.0,True
 ordinal/limuc-mayo,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0162,-0.0162,0.002,False
 ordinal/limuc-mayo,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1056,0.1056,0.0,True
 ordinal/limuc-mayo,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1218,0.1218,0.0,True
+ordinal/limuc-mayo,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0419,0.0419,0.0,True
+ordinal/limuc-mayo,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0154,0.0154,0.0124,False
+ordinal/limuc-mayo,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0277,0.0277,0.0006,True
+ordinal/limuc-mayo,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0159,0.0159,0.0186,False
+ordinal/limuc-mayo,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0706,0.0706,0.0,True
 ordinal/limuc-mayo,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0173,-0.0173,0.0276,False
 ordinal/limuc-mayo,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.1528,0.1528,0.0,True
+ordinal/limuc-mayo,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,0.009,0.009,0.0587,False
 ordinal/limuc-mayo,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0404,0.0404,0.0,True
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,0.4121,0.2061,0.0,True
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.4748,0.2374,0.0,True
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0627,-0.0313,0.003,False
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1357,0.0678,0.0,True
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1984,0.0992,0.0,True
+ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.4051,0.2026,0.0,True
+ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,0.4403,0.2201,0.0,True
+ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1459,0.0729,0.0,True
+ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.4074,0.2037,0.0,True
+ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.4656,0.2328,0.0,True
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0625,0.0312,0.0042,False
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0678,0.0339,0.0001,True
+ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,0.0313,0.0157,0.2508,False
 ordinal/limuc-mayo,knn,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0243,0.0122,0.2577,False
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,0.3824,0.1912,0.0,True
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.4395,0.2198,0.0,True
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0571,-0.0286,0.0,True
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0506,0.0253,0.0,True
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1077,0.0539,0.0,True
+ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.405,0.2025,0.0,True
+ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,0.4112,0.2056,0.0,True
+ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,0.4095,0.2048,0.0,True
+ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.395,0.1975,0.0,True
+ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.3917,0.1958,0.0,True
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0064,-0.0032,0.5433,False
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0125,0.0063,0.2226,False
+ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,0.0325,0.0162,0.2807,False
 ordinal/limuc-mayo,linear,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0551,0.0275,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.035,0.035,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.0568,0.0568,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0218,-0.0218,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0534,0.0534,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0752,0.0752,0.0,True
+ordinal/limuc-mayo,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0283,0.0283,0.0,True
+ordinal/limuc-mayo,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0271,0.0271,0.0,True
+ordinal/limuc-mayo,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0173,0.0173,0.0,True
+ordinal/limuc-mayo,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0255,0.0255,0.0,True
+ordinal/limuc-mayo,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.0566,0.0566,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.006,-0.006,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0431,0.0431,0.0,True
+ordinal/limuc-mayo,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0289,0.0289,0.0,True
 ordinal/limuc-mayo,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0222,0.0222,0.0,True
 ordinal/nerthus,kmeans,clustering,ami,rn50 labels,random-resnet50,imagenet-resnet50,-0.0316,-0.0316,0.0277,False
 ordinal/nerthus,kmeans,clustering,ami,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1196,0.1196,0.0,True
 ordinal/nerthus,kmeans,clustering,ami,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.1513,-0.1513,0.0,True
 ordinal/nerthus,kmeans,clustering,ami,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0071,0.0071,0.5501,False
 ordinal/nerthus,kmeans,clustering,ami,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1584,0.1584,0.0,True
+ordinal/nerthus,kmeans,clustering,ami,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.3876,0.3876,0.0,True
+ordinal/nerthus,kmeans,clustering,ami,vitb dino,random-vitb16,imagenet-dino-vitb16,0.3632,0.3632,0.0,True
+ordinal/nerthus,kmeans,clustering,ami,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0745,0.0745,0.0,True
+ordinal/nerthus,kmeans,clustering,ami,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.3402,0.3402,0.0,True
+ordinal/nerthus,kmeans,clustering,ami,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.2055,0.2055,0.0,True
 ordinal/nerthus,kmeans,clustering,ami,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.151,0.151,0.0,True
 ordinal/nerthus,kmeans,clustering,ami,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,-0.0881,-0.0881,0.0,True
+ordinal/nerthus,kmeans,clustering,ami,architecture untrained,random-resnet50,random-vitb16,-0.1992,-0.1992,0.0,True
 ordinal/nerthus,kmeans,clustering,ami,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.22,0.22,0.0,True
 ordinal/nerthus,knn,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,0.0832,0.0416,0.0001,True
 ordinal/nerthus,knn,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.3071,0.1536,0.0,True
 ordinal/nerthus,knn,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.2239,-0.112,0.0,True
 ordinal/nerthus,knn,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,-0.0307,-0.0154,0.0746,False
 ordinal/nerthus,knn,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.1932,0.0966,0.0,True
+ordinal/nerthus,knn,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.013,0.0065,0.5593,False
+ordinal/nerthus,knn,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,0.0425,0.0212,0.0426,False
+ordinal/nerthus,knn,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0441,0.022,0.0428,False
+ordinal/nerthus,knn,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,-0.0265,-0.0133,0.2872,False
+ordinal/nerthus,knn,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.1046,-0.0523,0.0,True
 ordinal/nerthus,knn,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.1086,-0.0543,0.0,True
 ordinal/nerthus,knn,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.1283,0.0642,0.0,True
+ordinal/nerthus,knn,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,0.2594,0.1297,0.0,True
 ordinal/nerthus,knn,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.1892,0.0946,0.0,True
 ordinal/nerthus,linear,ordinal,quadratic_kappa,rn50 labels,random-resnet50,imagenet-resnet50,0.0294,0.0147,0.1936,False
 ordinal/nerthus,linear,ordinal,quadratic_kappa,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.2736,0.1368,0.0,True
 ordinal/nerthus,linear,ordinal,quadratic_kappa,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.2442,-0.1221,0.0,True
 ordinal/nerthus,linear,ordinal,quadratic_kappa,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.1264,0.0632,0.0,True
 ordinal/nerthus,linear,ordinal,quadratic_kappa,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.3706,0.1853,0.0,True
+ordinal/nerthus,linear,ordinal,quadratic_kappa,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.1524,0.0762,0.0,True
+ordinal/nerthus,linear,ordinal,quadratic_kappa,vitb dino,random-vitb16,imagenet-dino-vitb16,0.2416,0.1208,0.0,True
+ordinal/nerthus,linear,ordinal,quadratic_kappa,vitb mae,random-vitb16,imagenet-mae-vitb16,0.2006,0.1003,0.0,True
+ordinal/nerthus,linear,ordinal,quadratic_kappa,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.289,0.1445,0.0,True
+ordinal/nerthus,linear,ordinal,quadratic_kappa,vitb biomedclip,random-vitb16,biomedclip-vitb16,-0.0125,-0.0063,0.4437,False
 ordinal/nerthus,linear,ordinal,quadratic_kappa,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0718,0.0359,0.0,True
 ordinal/nerthus,linear,ordinal,quadratic_kappa,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.1443,0.0722,0.0,True
+ordinal/nerthus,linear,ordinal,quadratic_kappa,architecture untrained,random-resnet50,random-vitb16,0.0712,0.0356,0.0002,True
 ordinal/nerthus,linear,ordinal,quadratic_kappa,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.1942,0.0971,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,rn50 labels,random-resnet50,imagenet-resnet50,0.1541,0.1541,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.1351,0.1351,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0189,0.0189,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0253,0.0253,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0064,0.0064,0.0805,False
+ordinal/nerthus,retrieval,retrieval,map_at_r,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.0632,0.0632,0.0,True
+ordinal/nerthus,retrieval,retrieval,map_at_r,vitb dino,random-vitb16,imagenet-dino-vitb16,0.081,0.081,0.0,True
+ordinal/nerthus,retrieval,retrieval,map_at_r,vitb mae,random-vitb16,imagenet-mae-vitb16,0.0688,0.0688,0.0,True
+ordinal/nerthus,retrieval,retrieval,map_at_r,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.0759,0.0759,0.0,True
+ordinal/nerthus,retrieval,retrieval,map_at_r,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.1057,0.1057,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,0.0354,0.0354,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0163,0.0163,0.0049,False
+ordinal/nerthus,retrieval,retrieval,map_at_r,architecture untrained,random-resnet50,random-vitb16,0.0541,0.0541,0.0,True
 ordinal/nerthus,retrieval,retrieval,map_at_r,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,-0.0367,-0.0367,0.0,True
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,rn50 labels,random-resnet50-448,imagenet-resnet50,0.1762,0.1762,0.0,True
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,rn50 dino,random-resnet50-448,imagenet-dino-resnet50-448,0.1758,0.1758,0.0,True
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50-448,imagenet-resnet50,0.0004,0.0004,0.9712,False
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50-448,gastronet-resnet50,0.024,0.024,0.0634,False
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.0236,0.0236,0.025,False
+seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,vitb labels,random-vitb16,imagenet-deit3-vitb16-448,0.1435,0.1435,0.0,True
+seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,vitb dino,random-vitb16,imagenet-dino-vitb16-512,0.1556,0.1556,0.0,True
+seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,vitb mae,random-vitb16,imagenet-mae-vitb16,0.1582,0.1582,0.0,True
+seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16-448,0.1764,0.1764,0.0,True
+seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,vitb biomedclip,random-vitb16,biomedclip-vitb16-448,0.1578,0.1578,0.0,True
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16-448,-0.0157,-0.0157,0.1977,False
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16-512,endossl-colon-vitb16-448,0.0207,0.0207,0.0263,False
+seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,architecture untrained,random-resnet50-448,random-vitb16,0.0458,0.0458,0.0,True
 seg/ead2020-masks,linear_seg,multilabel_segmentation,dice,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16-448,0.0132,0.0132,0.1873,False
 seg/kvasir-instrument,linear_seg,segmentation,dice,rn50 labels,random-resnet50-448,imagenet-resnet50-448,0.3177,0.3177,0.0,True
 seg/kvasir-instrument,linear_seg,segmentation,dice,rn50 dino,random-resnet50-448,imagenet-dino-resnet50-448,0.317,0.317,0.0,True
 seg/kvasir-instrument,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50-448,imagenet-resnet50-448,0.0007,0.0007,0.9075,False
 seg/kvasir-instrument,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50-448,gastronet-resnet50-448,0.0417,0.0417,0.0,True
 seg/kvasir-instrument,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50-448,0.0411,0.0411,0.0,True
+seg/kvasir-instrument,linear_seg,segmentation,dice,vitb labels,random-vitb16-448,imagenet-deit3-vitb16-448,0.2212,0.2212,0.0,True
+seg/kvasir-instrument,linear_seg,segmentation,dice,vitb dino,random-vitb16-448,imagenet-dino-vitb16-512,0.238,0.238,0.0,True
+seg/kvasir-instrument,linear_seg,segmentation,dice,vitb mae,random-vitb16-448,imagenet-mae-vitb16-448,0.2274,0.2274,0.0,True
+seg/kvasir-instrument,linear_seg,segmentation,dice,vitb mocov3,random-vitb16-448,imagenet-mocov3-vitb16-448,0.22,0.22,0.0,True
+seg/kvasir-instrument,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16-448,biomedclip-vitb16-448,0.2052,0.2052,0.0,True
 seg/kvasir-instrument,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16-448,endovit-vitb16-448,0.0077,0.0077,0.0877,False
 seg/kvasir-instrument,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16-512,endossl-colon-vitb16-448,-0.0167,-0.0167,0.0009,True
+seg/kvasir-instrument,linear_seg,segmentation,dice,architecture untrained,random-resnet50-448,random-vitb16-448,0.1146,0.1146,0.0003,True
 seg/kvasir-instrument,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16-448,0.0181,0.0181,0.0023,False
 seg/kvasir-seg,linear_seg,segmentation,dice,rn50 labels,random-resnet50,imagenet-resnet50,0.3719,0.3719,0.0,True
 seg/kvasir-seg,linear_seg,segmentation,dice,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.3957,0.3957,0.0,True
 seg/kvasir-seg,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,-0.0238,-0.0238,0.0004,True
 seg/kvasir-seg,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0802,0.0802,0.0,True
 seg/kvasir-seg,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,0.104,0.104,0.0,True
+seg/kvasir-seg,linear_seg,segmentation,dice,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.4847,0.4847,0.0,True
+seg/kvasir-seg,linear_seg,segmentation,dice,vitb dino,random-vitb16,imagenet-dino-vitb16,0.4947,0.4947,0.0,True
+seg/kvasir-seg,linear_seg,segmentation,dice,vitb mae,random-vitb16,imagenet-mae-vitb16,0.4639,0.4639,0.0,True
+seg/kvasir-seg,linear_seg,segmentation,dice,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.484,0.484,0.0,True
+seg/kvasir-seg,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.4396,0.4396,0.0,True
 seg/kvasir-seg,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0418,-0.0418,0.0,True
 seg/kvasir-seg,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16,0.0141,0.0141,0.0921,False
+seg/kvasir-seg,linear_seg,segmentation,dice,architecture untrained,random-resnet50,random-vitb16,-0.0706,-0.0706,0.0,True
 seg/kvasir-seg,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16,0.0421,0.0421,0.0,True
 seg/polypdb-bli,linear_seg,segmentation,dice,rn50 labels,random-resnet50-448,imagenet-resnet50-448,0.3998,0.3998,0.0,True
 seg/polypdb-bli,linear_seg,segmentation,dice,rn50 dino,random-resnet50-448,imagenet-dino-resnet50-448,0.481,0.481,0.0,True
 seg/polypdb-bli,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50-448,imagenet-resnet50-448,-0.0812,-0.0812,0.0692,False
 seg/polypdb-bli,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50-448,gastronet-resnet50-448,0.2,0.2,0.0166,False
 seg/polypdb-bli,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50-448,0.2812,0.2812,0.0002,True
+seg/polypdb-bli,linear_seg,segmentation,dice,vitb labels,random-vitb16-448,imagenet-deit3-vitb16-448,0.4175,0.4175,0.0,True
+seg/polypdb-bli,linear_seg,segmentation,dice,vitb dino,random-vitb16-448,imagenet-dino-vitb16,0.4339,0.4339,0.0001,True
+seg/polypdb-bli,linear_seg,segmentation,dice,vitb mae,random-vitb16-448,imagenet-mae-vitb16-448,0.4768,0.4768,0.0,True
+seg/polypdb-bli,linear_seg,segmentation,dice,vitb mocov3,random-vitb16-448,imagenet-mocov3-vitb16,0.4545,0.4545,0.0,True
+seg/polypdb-bli,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16-448,biomedclip-vitb16-448,0.3911,0.3911,0.0,True
 seg/polypdb-bli,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16-448,endovit-vitb16-448,-0.2476,-0.2476,0.0043,False
 seg/polypdb-bli,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16-448,0.087,0.087,0.224,False
+seg/polypdb-bli,linear_seg,segmentation,dice,architecture untrained,random-resnet50-448,random-vitb16-448,0.0049,0.0049,0.9624,False
 seg/polypdb-bli,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16-448,0.0225,0.0225,0.7689,False
 seg/polypdb-fice,linear_seg,segmentation,dice,rn50 labels,random-resnet50,imagenet-resnet50-448,0.4049,0.4049,0.0005,True
 seg/polypdb-fice,linear_seg,segmentation,dice,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.4342,0.4342,0.0,True
 seg/polypdb-fice,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50-448,-0.0293,-0.0293,0.576,False
 seg/polypdb-fice,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50-448,0.1633,0.1633,0.0332,False
 seg/polypdb-fice,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50-448,0.1926,0.1926,0.0102,False
+seg/polypdb-fice,linear_seg,segmentation,dice,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.4006,0.4006,0.0001,True
+seg/polypdb-fice,linear_seg,segmentation,dice,vitb dino,random-vitb16,imagenet-dino-vitb16-448,0.4155,0.4155,0.0005,True
+seg/polypdb-fice,linear_seg,segmentation,dice,vitb mae,random-vitb16,imagenet-mae-vitb16-448,0.3785,0.3785,0.0002,True
+seg/polypdb-fice,linear_seg,segmentation,dice,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.4164,0.4164,0.0004,True
+seg/polypdb-fice,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.3654,0.3654,0.0011,True
 seg/polypdb-fice,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16-448,endovit-vitb16,0.0221,0.0221,0.7039,False
 seg/polypdb-fice,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16-448,endossl-colon-vitb16-448,0.0131,0.0131,0.8918,False
+seg/polypdb-fice,linear_seg,segmentation,dice,architecture untrained,random-resnet50,random-vitb16,-0.0291,-0.0291,0.7687,False
 seg/polypdb-fice,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16,-0.0334,-0.0334,0.0245,False
 seg/polypdb-lci,linear_seg,segmentation,dice,rn50 labels,random-resnet50-448,imagenet-resnet50,0.4824,0.4824,0.0,True
 seg/polypdb-lci,linear_seg,segmentation,dice,rn50 dino,random-resnet50-448,imagenet-dino-resnet50-448,0.4748,0.4748,0.0,True
 seg/polypdb-lci,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50-448,imagenet-resnet50,0.0076,0.0076,0.7901,False
 seg/polypdb-lci,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50-448,gastronet-resnet50-448,0.0851,0.0851,0.0097,False
 seg/polypdb-lci,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50-448,0.0775,0.0775,0.0025,False
+seg/polypdb-lci,linear_seg,segmentation,dice,vitb labels,random-vitb16,imagenet-deit3-vitb16-448,0.7094,0.7094,0.0,True
+seg/polypdb-lci,linear_seg,segmentation,dice,vitb dino,random-vitb16,imagenet-dino-vitb16-448,0.6355,0.6355,0.0,True
+seg/polypdb-lci,linear_seg,segmentation,dice,vitb mae,random-vitb16,imagenet-mae-vitb16-448,0.6874,0.6874,0.0,True
+seg/polypdb-lci,linear_seg,segmentation,dice,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16-448,0.6843,0.6843,0.0,True
+seg/polypdb-lci,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.6222,0.6222,0.0,True
 seg/polypdb-lci,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16-448,endovit-vitb16-448,-0.1222,-0.1222,0.2366,False
 seg/polypdb-lci,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16-448,endossl-colon-vitb16,0.0433,0.0433,0.4537,False
+seg/polypdb-lci,linear_seg,segmentation,dice,architecture untrained,random-resnet50-448,random-vitb16,-0.1818,-0.1818,0.0394,False
 seg/polypdb-lci,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16-448,0.0452,0.0452,0.1289,False
 seg/polypdb-nbi,linear_seg,segmentation,dice,rn50 labels,random-resnet50,imagenet-resnet50-448,0.4547,0.4547,0.0,True
 seg/polypdb-nbi,linear_seg,segmentation,dice,rn50 dino,random-resnet50,imagenet-dino-resnet50-448,0.4482,0.4482,0.0,True
 seg/polypdb-nbi,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50-448,imagenet-resnet50-448,0.0065,0.0065,0.7424,False
 seg/polypdb-nbi,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50-448,gastronet-resnet50,0.0829,0.0829,0.0003,True
 seg/polypdb-nbi,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50,0.0765,0.0765,0.0117,False
+seg/polypdb-nbi,linear_seg,segmentation,dice,vitb labels,random-vitb16,imagenet-deit3-vitb16-448,0.5372,0.5372,0.0,True
+seg/polypdb-nbi,linear_seg,segmentation,dice,vitb dino,random-vitb16,imagenet-dino-vitb16,0.5334,0.5334,0.0,True
+seg/polypdb-nbi,linear_seg,segmentation,dice,vitb mae,random-vitb16,imagenet-mae-vitb16,0.5428,0.5428,0.0,True
+seg/polypdb-nbi,linear_seg,segmentation,dice,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16-448,0.5061,0.5061,0.0,True
+seg/polypdb-nbi,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16,biomedclip-vitb16-448,0.4066,0.4066,0.0,True
 seg/polypdb-nbi,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0938,-0.0938,0.1263,False
 seg/polypdb-nbi,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16-448,-0.0372,-0.0372,0.3177,False
+seg/polypdb-nbi,linear_seg,segmentation,dice,architecture untrained,random-resnet50,random-vitb16,-0.0743,-0.0743,0.2104,False
 seg/polypdb-nbi,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16-448,0.0083,0.0083,0.7819,False
 seg/polypdb-wli,linear_seg,segmentation,dice,rn50 labels,random-resnet50,imagenet-resnet50-448,0.5077,0.5077,0.0,True
 seg/polypdb-wli,linear_seg,segmentation,dice,rn50 dino,random-resnet50,imagenet-dino-resnet50,0.5284,0.5284,0.0,True
 seg/polypdb-wli,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50-448,-0.0206,-0.0206,0.009,False
 seg/polypdb-wli,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50-448,0.1373,0.1373,0.0,True
 seg/polypdb-wli,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50-448,gastronet-resnet50-448,0.158,0.158,0.0,True
+seg/polypdb-wli,linear_seg,segmentation,dice,vitb labels,random-vitb16,imagenet-deit3-vitb16,0.5821,0.5821,0.0,True
+seg/polypdb-wli,linear_seg,segmentation,dice,vitb dino,random-vitb16,imagenet-dino-vitb16,0.6049,0.6049,0.0,True
+seg/polypdb-wli,linear_seg,segmentation,dice,vitb mae,random-vitb16,imagenet-mae-vitb16,0.5728,0.5728,0.0,True
+seg/polypdb-wli,linear_seg,segmentation,dice,vitb mocov3,random-vitb16,imagenet-mocov3-vitb16,0.5914,0.5914,0.0,True
+seg/polypdb-wli,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16,biomedclip-vitb16,0.4939,0.4939,0.0,True
 seg/polypdb-wli,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16,endovit-vitb16,-0.0474,-0.0474,0.0,True
 seg/polypdb-wli,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16,endossl-colon-vitb16-448,0.0049,0.0049,0.6605,False
+seg/polypdb-wli,linear_seg,segmentation,dice,architecture untrained,random-resnet50,random-vitb16,-0.0604,-0.0604,0.0,True
 seg/polypdb-wli,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50-448,imagenet-deit3-vitb16,0.0139,0.0139,0.1301,False
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,rn50 labels,random-resnet50-448,imagenet-resnet50,0.1122,0.1122,0.0,True
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,rn50 dino,random-resnet50-448,imagenet-dino-resnet50,0.0889,0.0889,0.0,True
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,rn50 labels vs dino,imagenet-dino-resnet50,imagenet-resnet50,0.0233,0.0233,0.006,False
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,rn50 endoscopy dino,imagenet-dino-resnet50,gastronet-resnet50,0.0094,0.0094,0.2626,False
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,rn50 endoscopy vs labels,imagenet-resnet50,gastronet-resnet50,-0.0139,-0.0139,0.1324,False
+seg/wcebleedgen-mask,linear_seg,segmentation,dice,vitb labels,random-vitb16-448,imagenet-deit3-vitb16-512,0.1221,0.1221,0.0,True
+seg/wcebleedgen-mask,linear_seg,segmentation,dice,vitb dino,random-vitb16-448,imagenet-dino-vitb16-448,0.1503,0.1503,0.0,True
+seg/wcebleedgen-mask,linear_seg,segmentation,dice,vitb mae,random-vitb16-448,imagenet-mae-vitb16-448,0.1434,0.1434,0.0,True
+seg/wcebleedgen-mask,linear_seg,segmentation,dice,vitb mocov3,random-vitb16-448,imagenet-mocov3-vitb16-448,0.1542,0.1542,0.0,True
+seg/wcebleedgen-mask,linear_seg,segmentation,dice,vitb biomedclip,random-vitb16-448,biomedclip-vitb16-448,0.137,0.137,0.0,True
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,vitb mae to endovit,imagenet-mae-vitb16-448,endovit-vitb16-448,0.0003,0.0003,0.9649,False
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,vitb dino to endossl,imagenet-dino-vitb16-448,endossl-colon-vitb16-448,-0.0013,-0.0013,0.8641,False
+seg/wcebleedgen-mask,linear_seg,segmentation,dice,architecture untrained,random-resnet50-448,random-vitb16-448,0.0159,0.0159,0.1175,False
 seg/wcebleedgen-mask,linear_seg,segmentation,dice,architecture labels,imagenet-resnet50,imagenet-deit3-vitb16-512,0.0258,0.0258,0.0089,False
