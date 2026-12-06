@@ -1,9 +1,9 @@
-"""Supervised ImageNet vision transformers, DeiT III of Touvron et al. (2022).
+"""Supervised ImageNet DeiT III vision transformers of Touvron et al. (2022) and an untrained twin.
 
-The networks were trained with labels on ImageNet-1k alone, with the DeiT III recipe, a strong
-supervised training of plain vision transformers without distillation. The ViT-B/16 has the width,
-depth and heads of the DINOv2 ViT-B/14, so that comparing the two separates the training method
-from the architecture, and it was trained on the data of the supervised ResNet-50, so that
+The DeiT III networks were trained with labels on ImageNet-1k alone, with the DeiT III recipe, a
+strong supervised training of plain vision transformers without distillation. The ViT-B/16 has the
+width, depth and heads of the DINOv2 ViT-B/14, so that comparing the two separates the training
+method from the architecture, and it was trained on the data of the supervised ResNet-50, so that
 comparing those two separates the architecture from the data. The patches are of sixteen pixels
 rather than fourteen, so that a 224 pixel input gives a 14 by 14 grid where DINOv2 gives 16 by 16.
 The ViT-H alone was released with patches of fourteen pixels, which give the grid of DINOv2.
@@ -12,6 +12,8 @@ Weights come from timm, which resamples the position embeddings to the input siz
 `fb_in1k` tag converted from the official release of facebookresearch/deit. The code and the
 weights are released under the Apache License 2.0. The global feature is the class token and the
 dense feature the patch tokens, both after the final normalization and before the classifier.
+`RandomViT` builds the ViT-B/16 without layer scale and leaves its weights random, as the lower
+bound of the vision transformers.
 """
 
 from typing import ClassVar, Literal
