@@ -14,7 +14,6 @@ and escape the check.
 
 import gzip
 import io
-import json
 import zlib
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Sequence
@@ -39,6 +38,7 @@ from find_those_polyps.utils.perceptual import (
     Signature,
     SignatureIndex,
     signature,
+    signature_cache,
     similar,
     thumbnail,
 )
@@ -92,8 +92,7 @@ def task_manifest(spec: TaskSpec, data_root: Path, registry: Registry) -> pd.Dat
     loader = task.loader
     if not isinstance(loader, FileLoader):
         raise TypeError(f"{spec.id} does not read its samples from files")
-    cache_path = data_root / ".signatures" / f"{spec.dataset}.json"
-    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+    _, cache = signature_cache(data_root, spec.dataset)
     rows = []
     for sample_id in tqdm(task.split.test, desc=spec.id, leave=False):
         image = loader.members(sample_id)[0]
