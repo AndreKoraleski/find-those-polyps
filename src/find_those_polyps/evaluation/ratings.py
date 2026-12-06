@@ -224,6 +224,9 @@ class Setting:
         hard_share: Share of images that every model gets wrong with every seed, NaN when the
             records do not say whether an image is right.
         version: Registry versions of the leaderboard rows.
+        wrong: Whether every seed of each model gets each image wrong, of shape `(M, N)`, None
+            when the records do not say whether an image is right.
+        sample_ids: Identifiers of the shared images, in the order of the measurements.
     """
 
     task: str
@@ -237,6 +240,8 @@ class Setting:
     metrics: dict[str, Measured] = field(default_factory=dict)
     hard_share: float = float("nan")
     version: str = ""
+    wrong: NDArray[np.bool_] | None = None
+    sample_ids: tuple[str, ...] = ()
 
     @property
     def family(self) -> str:
@@ -472,7 +477,7 @@ def measure_model(
 
 def combine(
     parts: Sequence[Part], metrics: Sequence[str], n: int
-) -> tuple[dict[str, Measured], float]:
+) -> tuple[dict[str, Measured], float, NDArray[np.bool_] | None]:
     """Measurements of every model of a setting from their parts, in the order of `parts`.
 
     Args:
@@ -481,8 +486,9 @@ def combine(
         n: Number of shared images.
 
     Returns:
-        The measurement of every metric, the primary one first, and the share of images that
-        every model gets wrong with every seed, NaN when the records do not tell.
+        The measurement of every metric, the primary one first, the share of images that every
+        model gets wrong with every seed, NaN when the records do not tell, and whether each
+        model gets each image wrong with every seed, None unless the records of every model tell.
     """
     widest = max(len(part.points[metrics[0]]) for part in parts)
     measured = {}
@@ -498,9 +504,10 @@ def combine(
         measured[m] = Measured(np.nanmean(points, axis=1), stacked, points, images)
     judged = [part.wrong for part in parts if part.wrong is not None]
     if not judged:
-        return measured, float("nan")
+        return measured, float("nan"), None
     wrong = np.logical_and.reduce(judged) if len(judged) > 1 else judged[0]
-    return measured, float(np.mean(wrong)) if n else float("nan")
+    every = np.array(judged) if len(judged) == len(parts) else None
+    return measured, float(np.mean(wrong)) if n else float("nan"), every
 
 
 def measure(
@@ -533,7 +540,8 @@ def measure(
         for model in records
     ]
     n = len(next(iter(records[0].values())))
-    return combine(parts, _metrics(spec, protocol, primary, records[0]), n)
+    measured, hard, _ = combine(parts, _metrics(spec, protocol, primary, records[0]), n)
+    return measured, hard
 
 
 def _grouped(
@@ -1638,7 +1646,7 @@ def jobs(
 
 def _setting(job: Job, parts: Sequence[Part]) -> Setting:
     """Measured setting of a job from the parts of its models."""
-    metrics, hard = combine(
+    metrics, hard, wrong = combine(
         parts, _metrics(job.spec, job.protocol, job.primary, job.records[0]), job.n
     )
     log.info("measured setting", task=job.spec.id, protocol=job.protocol, images=job.n)
@@ -1654,6 +1662,8 @@ def _setting(job: Job, parts: Sequence[Part]) -> Setting:
         metrics=metrics,
         hard_share=hard,
         version=job.version,
+        wrong=wrong,
+        sample_ids=tuple(next(iter(job.records[0].values()))["sample_id"].astype(str)),
     )
 
 
@@ -1816,6 +1826,41 @@ def write(
     return [*paths, summary]
 
 
+SETTINGS = "settings.pkl.gz"
+"""File of the measured settings in the output folder, which the image analyses read."""
+
+
+def save_settings(settings: Sequence[Setting], directory: Path) -> Path:
+    """Keep the measured settings, so that later analyses need not measure them again.
+
+    Args:
+        settings: Measured settings.
+        directory: Destination folder, created when missing.
+
+    Returns:
+        The written path.
+    """
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / SETTINGS
+    with gzip.open(path, "wb", compresslevel=1) as stream:
+        pickle.dump(list(settings), stream, protocol=pickle.HIGHEST_PROTOCOL)
+    return path
+
+
+def load_settings(path: Path) -> list[Setting]:
+    """Measured settings kept by `save_settings`.
+
+    Args:
+        path: File written by `save_settings`.
+
+    Returns:
+        The settings in their measured order.
+    """
+    with gzip.open(path, "rb") as stream:
+        settings: list[Setting] = pickle.load(stream)
+    return settings
+
+
 def main(argv: list[str] | None = None) -> int:
     """Rate the tasks and metrics of the leaderboard from the per image records.
 
@@ -1874,10 +1919,15 @@ def main(argv: list[str] | None = None) -> int:
     settings = measure_all(work, args.workers)
     tasks = rate_tasks(settings, args.rope_fraction)
     metrics, agreement = rate_metrics(settings)
-    for path in write(tasks, metrics, agreement, args.output):
+    written = write(tasks, metrics, agreement, args.output)
+    for path in [*written, save_settings(settings, args.output)]:
         print(f"wrote {path}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # The imported module runs the ratings, so that the saved settings name their classes by
+    # the module path and load from any other entry point.
+    from find_those_polyps.evaluation import ratings
+
+    sys.exit(ratings.main())
