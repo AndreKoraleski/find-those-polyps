@@ -25,13 +25,14 @@ from pathlib import Path
 import numpy as np
 import torch
 from numpy.typing import NDArray
-from safetensors.torch import load_file, save_file
+from safetensors.torch import load_file
 from timm.layers.pos_embed import resample_abs_pos_embed
 from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines import TokenEncoder
 from find_those_polyps.data.paths import default_data_root
 from find_those_polyps.models.transforms import normalize, resize
+from find_those_polyps.models.weights import save_converted
 
 PATCH = 16
 """Side in pixels of the patches."""
@@ -150,17 +151,5 @@ def build_448() -> EndoViT:
     return EndoViT(image_size=448)
 
 
-def main(argv: list[str]) -> None:
-    """Convert the release checkpoint to safetensors.
-
-    Args:
-        argv: Path of the release checkpoint, then path of the converted weights.
-    """
-    source, target = Path(argv[0]), Path(argv[1])
-    target.parent.mkdir(parents=True, exist_ok=True)
-    save_file(convert(source), target)
-    print(f"converted {source} to {target}")
-
-
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    save_converted(sys.argv[1:], convert)
