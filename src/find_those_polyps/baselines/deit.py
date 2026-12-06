@@ -90,3 +90,63 @@ class ImageNetViT(TokenEncoder):
         """
         tokens = output[:, self.backbone.num_prefix_tokens :]
         return patch_grid(tokens, self.image_size // self.patch)
+
+
+class RandomViT(TokenEncoder):
+    """Plain ViT-B/16 with frozen random weights drawn from a fixed seed.
+
+    It is the zero of the ViT-B/16 encoders, whose pretraining it lacks: DeiT III, DINO, MAE,
+    MoCo v3 and BiomedCLIP on natural or biomedical data, and the endoscopy models continued from
+    some of them. The untrained ResNet-50 cannot stand in for it, since convolutions carry an
+    inductive bias toward local structure that a transformer lacks. The network is the timm
+    `vit_base_patch16_224`, without the layer scale of DeiT III, initialized as timm does, in a
+    forked random state so that the global generator is left untouched. The name is
+    `random-vitb16` under seed zero and `random-vitb16-s<seed>` otherwise, followed by the input
+    size when it is not 224 pixels.
+
+    Attributes:
+        pretrained_on: Empty, since the network saw no data.
+        patch: Side in pixels of the patches.
+    """
+
+    pretrained_on = ()
+
+    def __init__(self, seed: int = 0, image_size: int = DEFAULT_SIZE) -> None:
+        """Draw the random weights.
+
+        Args:
+            seed: Seed of the initialization, 0 by default.
+            image_size: Side in pixels of the square input, 224 by default.
+
+        Raises:
+            ValueError: If the input side is not a multiple of the patch.
+            TypeError: If timm does not build a vision transformer.
+        """
+        if image_size % PATCH:
+            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(seed)
+            backbone = timm.create_model(
+                "vit_base_patch16_224", pretrained=False, num_classes=0, img_size=image_size
+            )
+        if not isinstance(backbone, VisionTransformer):
+            raise TypeError("vit_base_patch16_224 is not a vision transformer")
+        super().__init__(
+            backbone,
+            name=sized("random-vitb16" if seed == 0 else f"random-vitb16-s{seed}", image_size),
+            description=f"Untrained ViT-B/16 with the timm initialization under seed {seed}.",
+            image_size=image_size,
+        )
+        self.patch = PATCH
+
+    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
+        """Dense feature map of a batch.
+
+        Args:
+            output: Tokens returned by `forward`.
+
+        Returns:
+            The patch tokens as a map of shape (B, 768, S/16, S/16).
+        """
+        tokens = output[:, self.backbone.num_prefix_tokens :]
+        return patch_grid(tokens, self.image_size // self.patch)

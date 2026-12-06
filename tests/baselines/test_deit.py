@@ -4,7 +4,7 @@ import timm
 import torch
 from timm.models.vision_transformer import VisionTransformer
 
-from find_those_polyps.baselines import ImageNetViT
+from find_those_polyps.baselines import ImageNetViT, RandomViT
 from find_those_polyps.models import run
 
 
@@ -102,3 +102,23 @@ def test_imagenet_vit_huge_has_patches_of_fourteen(
     assert requested == ["deit3_huge_patch14_224.fb_in1k"] * 2
     with pytest.raises(ValueError, match="multiple of 14"):
         ImageNetViT("huge", image_size=32)
+
+
+def test_random_vit_is_seeded_and_shaped() -> None:
+    images = [np.full((40, 30, 3), 120, dtype=np.uint8)] * 2
+    device = torch.device("cpu")
+    first, second, other = RandomViT(0), RandomViT(0), RandomViT(1)
+    with torch.inference_mode():
+        global_features = run(first, images, device)
+        dense = run(first, images, device, dense=True)
+        assert torch.equal(global_features, run(second, images, device))
+        assert not torch.equal(global_features, run(other, images, device))
+    assert global_features.shape == (2, 768)
+    assert dense.shape == (2, 768, 14, 14)
+    assert first.card.name == "random-vitb16"
+    assert other.card.name == "random-vitb16-s1"
+    assert first.pretrained_on == ()
+    assert not any(p.requires_grad for p in first.parameters())
+    assert RandomViT(image_size=448).card.name == "random-vitb16-448"
+    with pytest.raises(ValueError, match="multiple of 16"):
+        RandomViT(image_size=230)
