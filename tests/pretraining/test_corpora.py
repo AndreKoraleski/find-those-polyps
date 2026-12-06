@@ -119,3 +119,13 @@ def test_real_colon_holds_out_its_official_test_videos() -> None:
     assert sum(archive.frames or 0 for archive in selected) == 2166076
     assert card.frame_index("001-001_frames/001-001_8903.jpg") == 8903
     assert card.licence == "CC BY 4.0"
+
+
+def test_natural_control_reads_every_image_of_both_archives() -> None:
+    card = corpus("natural-control")
+    assert [archive.unit for archive in card.selected()] == ["places365-val", "imagenette2"]
+    assert sum(archive.frames or 0 for archive in card.archives) == 49894
+    assert all(archive.stride(1.0) == 1 for archive in card.archives)
+    assert card.frame_index("val_large/Places365_val_00000007.jpg") == 7
+    assert card.frame_index("imagenette2/train/n01440764/n01440764_10026.JPEG") == 10026
+    assert card.frame_index("imagenette2/val/n01440764/ILSVRC2012_val_00009111.JPEG") == 9111
