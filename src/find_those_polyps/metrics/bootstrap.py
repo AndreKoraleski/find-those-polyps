@@ -36,7 +36,7 @@ from sklearn.metrics.cluster._expected_mutual_info_fast import (
     expected_mutual_information,
 )
 
-from find_those_polyps.metrics import score
+from find_those_polyps.metrics import BINARY, score
 from find_those_polyps.metrics.classification import (
     ECE_BINS,
     lrap,
@@ -436,7 +436,7 @@ def _single(
             )
         return statistic
     counted = _COUNTED.get(metric)
-    if counted is not None and (n_classes == 2 or metric not in _BINARY):
+    if counted is not None and (n_classes == 2 or metric not in BINARY):
         return _batched(
             lambda index: counted(_confusions(labels[index], predictions[index], n_classes))
         )
@@ -718,9 +718,6 @@ def _fp(c: NDArray[np.float64]) -> NDArray[np.float64]:
 def _fn(c: NDArray[np.float64]) -> NDArray[np.float64]:
     return c[:, 1, 0]
 
-
-_BINARY = ("sensitivity", "specificity", "ppv", "npv", "f1")
-"""Metrics of class 1 as the positive class, defined for binary tasks only."""
 
 _COUNTED: dict[str, Callable[[NDArray[np.float64]], NDArray[np.float64]]] = {
     "balanced_accuracy": _balanced_accuracy_batch,
