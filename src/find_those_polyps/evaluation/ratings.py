@@ -40,7 +40,9 @@ more are clustered together.
 """
 
 import argparse
+import gzip
 import math
+import pickle
 import sys
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -1162,6 +1164,130 @@ def backbone(model: str, input_size: int) -> str:
     return model.removesuffix(f"-{input_size}")
 
 
+RECORDS_CACHE = ".ratings-cache"
+"""Folder in the root of the per image results that keeps the full budget rows of each file."""
+
+_cache_root: Path | None = None
+
+WARM_WORKERS = 6
+"""Most processes parsing records files at once, as the largest takes over 2 GB to parse."""
+
+
+def cache_records_in(folder: Path | None) -> None:
+    """Keep the cached full budget rows in one folder instead of the root of each records file.
+
+    Args:
+        folder: Folder of the cache, None for `RECORDS_CACHE` in the root of each file.
+    """
+    global _cache_root
+    _cache_root = folder
+
+
+def _cache_path(path: Path) -> Path:
+    """Where the full budget rows of a records file are kept."""
+    name = path.name.removesuffix(".gz").removesuffix(".csv")
+    root = _cache_root if _cache_root is not None else path.parent.parent / RECORDS_CACHE
+    return root / path.parent.name / f"{name}.pkl.gz"
+
+
+def _stamp(path: Path) -> tuple[int, int]:
+    """Size and modification time of a file, which change whenever it is rewritten."""
+    status = path.stat()
+    return status.st_size, status.st_mtime_ns
+
+
+def full_budget(path: Path) -> pd.DataFrame:
+    """Full budget rows of a records file, kept in a binary cache beside the per image results.
+
+    The text file holds every budget and seed of every protocol, and detection rows list each
+    predicted box, so parsing it is slow while the ratings need only its full budget rows. These
+    are kept under `RECORDS_CACHE` in the root of the file with its size and modification time,
+    and read back while both still match. The cache is written only by this function on the
+    machine that reads it.
+
+    Args:
+        path: Records file, plain or compressed with gzip.
+
+    Returns:
+        The rows of the full budget, as parsed from the text file.
+    """
+    cached = _cache_path(path)
+    stamp = _stamp(path)
+    if cached.exists():
+        try:
+            with gzip.open(cached, "rb") as handle:
+                saved = pickle.load(handle)
+                kept = pickle.load(handle) if saved == stamp else None
+            if isinstance(kept, pd.DataFrame):
+                return kept
+        except (OSError, EOFError, ValueError, TypeError, pickle.UnpicklingError):
+            pass  # A cache that cannot be read is rebuilt from the text file.
+    frame = pd.read_csv(path, dtype={"sample_id": str}, low_memory=False)
+    frame = frame[frame["budget"].astype(str) == "full"]
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    partial_file = cached.with_suffix(".tmp")
+    with gzip.open(partial_file, "wb", compresslevel=1) as handle:
+        pickle.dump(stamp, handle, protocol=pickle.HIGHEST_PROTOCOL)
+        pickle.dump(frame, handle, protocol=pickle.HIGHEST_PROTOCOL)
+    partial_file.replace(cached)
+    return frame
+
+
+def _fresh(path: Path) -> bool:
+    """Whether the cache of a records file still matches it, from the stamp it starts with."""
+    cached = _cache_path(path)
+    if not cached.exists():
+        return False
+    try:
+        with gzip.open(cached, "rb") as handle:
+            saved = pickle.load(handle)
+    except (OSError, EOFError, ValueError, TypeError, pickle.UnpicklingError):
+        return False
+    return bool(saved == _stamp(path))
+
+
+def _warm(path: Path, folder: Path | None) -> str:
+    """Fill the cache of one records file in a worker, returning its path for the log."""
+    cache_records_in(folder)
+    full_budget(path)
+    return str(path)
+
+
+def warm_records(roots: Sequence[Path], workers: int) -> int:
+    """Fill the cache of every records file under the roots that lacks a fresh one.
+
+    The file read for a model is the plain one when both a plain and a compressed file exist, as
+    in `read_records`, so only that one is cached.
+
+    Args:
+        roots: Folders of per image results.
+        workers: Processes that parse the files, at most `WARM_WORKERS`, the files are parsed in
+            this process when 0.
+
+    Returns:
+        The number of files whose cache was filled.
+    """
+    chosen: dict[Path, Path] = {}
+    for root in roots:
+        for path in sorted(root.glob("*/*.csv*")):
+            if path.name.endswith((".csv", ".csv.gz")):
+                key = path.parent / path.name.removesuffix(".gz")
+                if key not in chosen or path.suffix == ".csv":
+                    chosen[key] = path
+    stale = [path for path in chosen.values() if not _fresh(path)]
+    stale.sort(key=lambda path: path.stat().st_size, reverse=True)
+    if workers <= 0:
+        for path in stale:
+            full_budget(path)
+    else:
+        with ProcessPoolExecutor(min(workers, WARM_WORKERS)) as pool:
+            futures = [pool.submit(_warm, path, _cache_root) for path in stale]
+            for done, _ in enumerate(as_completed(futures), 1):
+                if done % 100 == 0 or done == len(stale):
+                    log.info("cached records", files=done, of=len(stale))
+    return len(stale)
+
+
 def read_records(
     roots: Sequence[Path],
     task: str,
@@ -1198,8 +1324,7 @@ def read_records(
         if cache is not None and path in cache:
             full = cache[path]
         else:
-            full = pd.read_csv(path, dtype={"sample_id": str}, low_memory=False)
-            full = full[full["budget"].astype(str) == "full"]
+            full = full_budget(path)
             if cache is not None:
                 cache[path] = full
         frame = full[full["protocol"] == protocol]
@@ -1591,6 +1716,12 @@ def main(argv: list[str] | None = None) -> int:
         default=[Path("results/per_image")],
         help="folders of per image results, searched in order, default results/per_image",
     )
+    parser.add_argument(
+        "--records-cache",
+        type=Path,
+        default=None,
+        help=f"folder of the cached full budget records, default {RECORDS_CACHE} in each folder",
+    )
     parser.add_argument("--output", type=Path, default=Path("results/ratings"))
     parser.add_argument("--resamples", type=int, default=RESAMPLES)
     parser.add_argument("--metric-resamples", type=int, default=METRIC_RESAMPLES)
@@ -1602,6 +1733,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.leaderboard.exists():
         parser.error(f"no leaderboard at {args.leaderboard}")
     specs = {spec.id: spec for spec in load_registry(check=False).tasks}
+    cache_records_in(args.records_cache)
+    warm_records(args.per_image_dir, args.workers)
     work = jobs(
         pd.read_csv(args.leaderboard),
         specs,

@@ -14,11 +14,14 @@ from sklearn.metrics import matthews_corrcoef
 
 from find_those_polyps.evaluation.ratings import (
     FLIPS,
+    RECORDS_CACHE,
     Measured,
     Setting,
     agrees,
+    cache_records_in,
     flags,
     forget_tests,
+    full_budget,
     holm,
     icc,
     jobs,
@@ -30,6 +33,7 @@ from find_those_polyps.evaluation.ratings import (
     read_records,
     sign_flip,
     sign_flips,
+    warm_records,
 )
 from find_those_polyps.evaluation.records import (
     agnostic_from_records,
@@ -436,6 +440,51 @@ def test_a_shared_cache_reads_each_records_file_once(
     assert first is not None and again is not None
     assert first[0].equals(again[0])
     assert len(reads) == 1
+
+
+def test_full_budget_rows_come_from_the_cache_until_the_file_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    spec = _spec()
+    _write(tmp_path, spec, "good", 0.9, seeds=2)
+    path = tmp_path / "cls__toy" / "good.csv"
+    reads = []
+    original = pd.read_csv
+
+    def counting(*args: Any, **kwargs: Any) -> pd.DataFrame:
+        reads.append(args[0])
+        frame: pd.DataFrame = original(*args, **kwargs)
+        return frame
+
+    monkeypatch.setattr(pd, "read_csv", counting)
+    first = full_budget(path)
+    assert (tmp_path / RECORDS_CACHE / "cls__toy" / "good.pkl.gz").exists()
+    again = full_budget(path)
+    assert again.equals(first)
+    assert list(again.dtypes) == list(first.dtypes)
+    assert len(reads) == 1
+    _write(tmp_path, spec, "good", 0.4, seeds=3)
+    changed = full_budget(path)
+    assert len(reads) == 2
+    assert set(changed["seed"]) == {0, 1, 2}
+
+
+def test_warming_caches_each_records_file_once_in_the_given_folder(tmp_path: Path) -> None:
+    spec = _spec()
+    roots = tmp_path / "records"
+    for model in ("good", "fair"):
+        _write(roots, spec, model, 0.8, seeds=1)
+    cache_records_in(tmp_path / "cache")
+    try:
+        assert warm_records([roots], workers=0) == 2
+        assert warm_records([roots], workers=0) == 0
+        assert sorted(p.name for p in (tmp_path / "cache" / "cls__toy").iterdir()) == [
+            "fair.pkl.gz",
+            "good.pkl.gz",
+        ]
+        assert not (roots / RECORDS_CACHE).exists()
+    finally:
+        cache_records_in(None)
 
 
 def test_command_writes_the_ratings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
