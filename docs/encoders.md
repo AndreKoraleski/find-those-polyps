@@ -25,6 +25,7 @@ starting weights: labels, images only, or none.
 | Encoder | Architecture | Method | Supervision | Pretraining data | Initialization | ImageNet exposure | Schedule | Compute reported | Parameters | MACs at 224 px | Weights licence | Citation |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `random-resnet50` | ResNet-50 | none | none | none | He initialization, seed 0 | none | none | none | 23.5 M | 4.09 G | none | `he2016` |
+| `random-vitb16` | ViT-B/16 | none | none | none | timm initialization, seed 0 | none | none | none | 85.8 M | 17.56 G | none | `dosovitskiy2021` |
 | `colour-texture` | colour histograms and statistics, gradient orientation, local binary patterns | no learning | none | none | none | none | none | none | 0 | 0.002 G | none | none |
 | `imagenet-resnet18` | ResNet-18 | classification, cross entropy | labels | ImageNet-1k, 1.28 M | random | labels | 90 epochs at 224 px, batch 256, step decay | not reported | 11.2 M | 1.81 G | none stated, BSD 3-Clause code | `he2016`, `torchvision2016` |
 | `imagenet-resnet34` | ResNet-34 | classification, cross entropy | labels | ImageNet-1k, 1.28 M | random | labels | 90 epochs at 224 px, batch 256, step decay | not reported | 21.3 M | 3.66 G | none stated, BSD 3-Clause code | `he2016`, `torchvision2016` |
@@ -182,6 +183,9 @@ ImageNet checkpoints, computed locally from checkpoints already on disk.
 
 - `he2016`: He et al. (2016), [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385),
   CVPR 2016, for the ResNet architecture.
+- `dosovitskiy2021`: Dosovitskiy et al. (2021),
+  [An Image is Worth 16x16 Words](https://arxiv.org/abs/2010.11929), ICLR 2021, for the vision
+  transformer architecture.
 - `torchvision2016`: TorchVision maintainers and contributors,
   [TorchVision](https://github.com/pytorch/vision), the weights documentation and the
   [classification references](https://github.com/pytorch/vision/tree/main/references/classification)
