@@ -58,6 +58,7 @@ import sklearn
 from numpy.typing import NDArray
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
+from scipy.stats import skew
 
 from find_those_polyps.evaluation.records import DETECTION_COLUMNS, matches_from_records
 from find_those_polyps.logging import get_logger
@@ -139,6 +140,10 @@ TASK_COLUMNS = [
     "best",
     "pairs",
     "resolved_pairs",
+    "resolved_pairs_bh",
+    "p_checked",
+    "p_agreement",
+    "skewness",
     "mde",
     "status",
     "saturation",
@@ -577,18 +582,115 @@ def holm(p_values: Sequence[float], alpha: float = ALPHA) -> NDArray[np.bool_]:
     return rejected
 
 
+def benjamini_hochberg(p_values: Sequence[float], alpha: float = ALPHA) -> NDArray[np.bool_]:
+    """Rejections of the step up procedure of Benjamini and Hochberg.
+
+    It bounds the false discovery rate rather than the family wise error rate, and is reported
+    beside Holm's correction as a sensitivity analysis.
+
+    Args:
+        p_values: P value of every hypothesis, NaN never rejected.
+        alpha: False discovery rate.
+
+    Returns:
+        Whether each hypothesis is rejected.
+    """
+    p = np.asarray(p_values, dtype=float)
+    rejected = np.zeros(len(p), dtype=bool)
+    finite = np.flatnonzero(np.isfinite(p))
+    if len(finite) == 0:
+        return rejected
+    order = finite[np.argsort(p[finite], kind="stable")]
+    passing = np.flatnonzero(p[order] <= alpha * np.arange(1, len(p) + 1)[: len(order)] / len(p))
+    if len(passing):
+        rejected[order[: passing[-1] + 1]] = True
+    return rejected
+
+
+def _normal_check(
+    differences: Sequence[NDArray[np.float64]], p_values: Sequence[float]
+) -> dict[str, object]:
+    """How well the normal p values of the paired bootstrap match the counted ones.
+
+    Where at least one resample falls on the far side of zero, the counted p value is above its
+    floor and can be compared with the normal one. The share of these pairs on which both agree
+    about significance at `ALPHA`, and the median absolute skewness of the paired differences,
+    show how far the normal approximation can be trusted in a setting.
+
+    Args:
+        differences: Paired resampled differences of every pair.
+        p_values: Normal p value of every pair.
+
+    Returns:
+        The number of pairs compared, their agreement and the median absolute skewness.
+    """
+    agree = []
+    for d, p in zip(differences, p_values, strict=True):
+        if len(d) and min(int((d <= 0).sum()), int((d >= 0).sum())) > 0 and math.isfinite(p):
+            agree.append((p <= ALPHA) == (_counted_p(d) <= ALPHA))
+    skews = [abs(float(skew(d))) for d in differences if len(d) > 2 and np.std(d) > 0]
+    return {
+        "p_checked": len(agree),
+        "p_agreement": float(np.mean(agree)) if agree else float("nan"),
+        "skewness": float(np.median(skews)) if skews else float("nan"),
+    }
+
+
 def _difference(a: NDArray[np.float64], b: NDArray[np.float64]) -> NDArray[np.float64]:
     """Paired resampled difference, keeping the resamples where both values are finite."""
     d = a - b
     return d[np.isfinite(d)]
 
 
-def _p_value(d: NDArray[np.float64]) -> float:
-    """Two sided bootstrap p value of a zero difference, never below one over the resamples."""
+def _normal_p(estimate: float, error: float, *, one_sided: bool = False) -> float:
+    """P value of a zero difference from a normal estimate and its standard error.
+
+    Args:
+        estimate: Estimated difference.
+        error: Standard error of the estimate.
+        one_sided: Whether to test only for a positive difference.
+
+    Returns:
+        The p value, NaN when either input is undefined.
+    """
+    if not (math.isfinite(estimate) and math.isfinite(error)):
+        return float("nan")
+    if error <= 0:
+        if one_sided:
+            return 0.0 if estimate > 0 else 1.0
+        return 1.0 if estimate == 0 else 0.0
+    z = estimate / error
+    if one_sided:
+        return 0.5 * math.erfc(z / math.sqrt(2))
+    return math.erfc(abs(z) / math.sqrt(2))
+
+
+def _counted_p(d: NDArray[np.float64]) -> float:
+    """Two sided percentile bootstrap p value of a zero difference, never below 2 / (B + 1)."""
     if len(d) == 0:
         return float("nan")
     tail = min(int((d <= 0).sum()), int((d >= 0).sum()))
     return min(1.0, 2 * (tail + 1) / (len(d) + 1))
+
+
+def _p_value(d: NDArray[np.float64], estimate: float) -> float:
+    """Two sided p value of a zero difference from its paired bootstrap standard error.
+
+    Counting the resamples on either side of zero cannot give a p value below 2 / (B + 1), which
+    with B = 1000 is above what Holm's correction asks of the first of a few hundred pairs, so no
+    pair could ever be resolved. The difference on all images over the standard deviation of its
+    paired resamples is read on the normal distribution instead, which has no such floor.
+
+    Args:
+        d: Paired resampled differences.
+        estimate: Difference on all images.
+
+    Returns:
+        The p value, NaN without resamples.
+    """
+    if len(d) < 2:
+        return float("nan")
+    return _normal_p(estimate, float(np.std(d, ddof=1)))
 
 
 def _patterns(n: int, flips: int) -> NDArray[np.int8]:
@@ -681,6 +783,13 @@ def sign_flips(
             for start in range(0, flips, rows):
                 count += extreme((2.0 * signs[start : start + rows] - 1.0) @ matrix)
             p_values = (count + 1) / (flips + 1)
+            # No drawn pattern reaches the observed sum, so the p value is only known to lie below
+            # 1 / (flips + 1). The sum under random signs has variance sum(d**2) and is close to
+            # normal at these sizes, whose tail places it below that floor.
+            for column in np.flatnonzero(count == 0):
+                spread = math.sqrt(float(np.square(matrix[:, column]).sum()))
+                tail = _normal_p(float(observed[column]), spread, one_sided=one_sided)
+                p_values[column] = min(p_values[column], tail)
         for (index, _, key), p in zip(group, p_values, strict=True):
             out[index] = _P_VALUES[key] = float(p)
     return out
@@ -704,13 +813,17 @@ def sign_flip(
 
 def _p_values(
     pairs: Sequence[tuple[int, int]],
+    points: NDArray[np.float64],
     sampled: NDArray[np.float64],
     images: NDArray[np.float64] | None,
 ) -> list[float]:
     """Two sided p value of every pair, by sign flips over images or by the paired bootstrap."""
     if images is not None:
         return sign_flips([images[i] - images[j] for i, j in pairs])
-    return [_p_value(_difference(sampled[i], sampled[j])) for i, j in pairs]
+    return [
+        _p_value(_difference(sampled[i], sampled[j]), float(points[i] - points[j]))
+        for i, j in pairs
+    ]
 
 
 def flags(
@@ -741,6 +854,10 @@ def flags(
         "best_index": -1,
         "pairs": 0,
         "resolved_pairs": 0,
+        "resolved_pairs_bh": 0,
+        "p_checked": 0,
+        "p_agreement": float("nan"),
+        "skewness": float("nan"),
         "mde": float("nan"),
         "status": "",
         "saturation": float("nan"),
@@ -766,7 +883,11 @@ def flags(
         pairs = [(int(i), int(j)) for i, j in combinations(pool, 2)]
         differences = [_difference(sampled[i], sampled[j]) for i, j in pairs]
         errors = np.array([np.std(d, ddof=1) for d in differences])
-        rejected = holm(_p_values(pairs, sampled, images))
+        p_values = _p_values(pairs, points, sampled, images)
+        rejected = holm(p_values)
+        out["resolved_pairs_bh"] = int(benjamini_hochberg(p_values).sum())
+        if images is None:
+            out.update(_normal_check(differences, p_values))
         inside = all(
             np.all(np.abs(np.percentile(d, [100 * ALPHA, 100 * (1 - ALPHA)])) <= rope)
             for d in differences
@@ -880,6 +1001,10 @@ def rate_setting(setting: Setting, rope_fraction: float = ROPE_FRACTION) -> dict
         "best": float(measured.points[top]) if top >= 0 else float("nan"),
         "pairs": values["pairs"],
         "resolved_pairs": values["resolved_pairs"],
+        "resolved_pairs_bh": values["resolved_pairs_bh"],
+        "p_checked": values["p_checked"],
+        "p_agreement": values["p_agreement"],
+        "skewness": values["skewness"],
         "mde": values["mde"],
         "status": values["status"],
         "saturation": saturation,
@@ -1057,7 +1182,9 @@ def _tally(
     tally.settings += 1
     tally.pairs += len(pairs)
     differences = [_difference(measured.draws[i], measured.draws[j]) for i, j in pairs]
-    tally.resolved += int(holm(_p_values(pairs, measured.draws, measured.images)).sum())
+    tally.resolved += int(
+        holm(_p_values(pairs, measured.points, measured.draws, measured.images)).sum()
+    )
     for (i, j), d in zip(pairs, differences, strict=True):
         gap = float(np.sign(measured.points[i] - measured.points[j]))
         if gap != 0 and len(d):

@@ -1,3 +1,4 @@
+import math
 import zlib
 from collections.abc import Hashable
 from dataclasses import replace
@@ -9,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from conftest import make_spec
-from scipy.stats import permutation_test
+from scipy.stats import false_discovery_control, permutation_test
 from sklearn.metrics import matthews_corrcoef
 
 from find_those_polyps.evaluation.ratings import (
@@ -18,6 +19,7 @@ from find_those_polyps.evaluation.ratings import (
     Measured,
     Setting,
     agrees,
+    benjamini_hochberg,
     cache_records_in,
     flags,
     forget_tests,
@@ -167,7 +169,10 @@ def test_sign_flip_test_is_exact_on_few_images_and_sampled_on_many() -> None:
         alternative="two-sided",
     )
     assert sign_flip(differences) == pytest.approx(exhaustive.pvalue)
-    assert sign_flip(RNG.normal(1, 1, 200)) == pytest.approx(1 / (FLIPS + 1))
+    strong = RNG.normal(1, 1, 200)
+    z = abs(strong.sum()) / np.sqrt(np.square(strong).sum())
+    assert sign_flip(strong) == pytest.approx(math.erfc(z / math.sqrt(2)))
+    assert sign_flip(strong) < 1 / (FLIPS + 1)
     assert 0.2 < sign_flip(RNG.normal(0, 1, 200)) <= 1
 
 
@@ -227,6 +232,24 @@ def test_flags_separate_resolved_equivalent_and_underpowered_settings() -> None:
     shortcut = _flags([0.60, 0.59, 0.62], 0.02, [True, True, False])
     assert shortcut["floor_level"] is True
     assert shortcut["above_floor"] == 0
+
+
+def test_bootstrap_pairs_resolve_in_a_pool_too_large_for_counted_p_values() -> None:
+    means = [float(m) for m in np.linspace(0.40, 0.90, 25)]
+    values = _flags(means, 0.02, [True] * 25)
+    assert values["pairs"] == 300
+    assert int(str(values["resolved_pairs"])) > 250
+    assert int(str(values["resolved_pairs_bh"])) >= int(str(values["resolved_pairs"]))
+    assert int(str(values["p_checked"])) > 0
+    assert float(str(values["p_agreement"])) > 0.9
+    assert float(str(values["skewness"])) < 0.5
+
+
+def test_benjamini_hochberg_matches_scipy() -> None:
+    p_values = [0.001, 0.008, 0.039, 0.041, 0.042, 0.06, 0.074, 0.205, float("nan")]
+    adjusted = false_discovery_control(np.array(p_values[:-1]))
+    expected = [*(adjusted <= 0.05).tolist(), False]
+    assert benjamini_hochberg(p_values).tolist() == expected
 
 
 def test_flags_mark_a_best_encoder_at_the_ideal_value() -> None:
