@@ -18,6 +18,7 @@ from find_those_polyps.evaluation.ratings import (
     Setting,
     agrees,
     flags,
+    forget_tests,
     holm,
     icc,
     jobs,
@@ -28,6 +29,7 @@ from find_those_polyps.evaluation.ratings import (
     rate_tasks,
     read_records,
     sign_flip,
+    sign_flips,
 )
 from find_those_polyps.evaluation.records import (
     agnostic_from_records,
@@ -163,6 +165,20 @@ def test_sign_flip_test_is_exact_on_few_images_and_sampled_on_many() -> None:
     assert sign_flip(differences) == pytest.approx(exhaustive.pvalue)
     assert sign_flip(RNG.normal(1, 1, 200)) == pytest.approx(1 / (FLIPS + 1))
     assert 0.2 < sign_flip(RNG.normal(0, 1, 200)) <= 1
+
+
+def test_sign_flips_of_many_pairs_match_one_at_a_time() -> None:
+    differences = [RNG.normal(shift, 1, n) for n in (9, 300, 300, 301) for shift in (0, 0.2)]
+    differences[3][[5, 17]] = np.nan
+    differences.append(np.full(4, np.nan))
+    for one_sided in (False, True):
+        forget_tests()
+        single = [sign_flip(d, one_sided=one_sided) for d in differences]
+        forget_tests()
+        batched = sign_flips(differences, one_sided=one_sided)
+        assert batched[:-1] == single[:-1]
+        assert np.isnan(batched[-1]) and np.isnan(single[-1])
+        assert sign_flips(differences, one_sided=one_sided)[:-1] == single[:-1]
 
 
 def test_flags_use_sign_flips_over_images_when_given() -> None:
@@ -398,6 +414,28 @@ def test_records_are_read_plain_or_compressed(tmp_path: Path) -> None:
     assert len(packed[0]) == 90
     assert read_records(roots, spec.id, "fair", "linear") is not None
     assert read_records(roots, spec.id, "absent", "linear") is None
+
+
+def test_a_shared_cache_reads_each_records_file_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    spec = _spec()
+    _write(tmp_path, spec, "good", 0.9, seeds=2)
+    reads = []
+    original = pd.read_csv
+
+    def counting(*args: Any, **kwargs: Any) -> pd.DataFrame:
+        reads.append(args[0])
+        frame: pd.DataFrame = original(*args, **kwargs)
+        return frame
+
+    monkeypatch.setattr(pd, "read_csv", counting)
+    cache: dict[Path, pd.DataFrame] = {}
+    first = read_records([tmp_path], spec.id, "good", "linear", cache=cache)
+    again = read_records([tmp_path], spec.id, "good", "linear", cache=cache)
+    assert first is not None and again is not None
+    assert first[0].equals(again[0])
+    assert len(reads) == 1
 
 
 def test_command_writes_the_ratings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

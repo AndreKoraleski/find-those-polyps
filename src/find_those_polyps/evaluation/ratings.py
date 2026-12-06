@@ -44,7 +44,7 @@ import math
 import sys
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from functools import partial
 from itertools import combinations
@@ -52,6 +52,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import sklearn
 from numpy.typing import NDArray
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
@@ -63,6 +64,7 @@ from find_those_polyps.metrics.bootstrap import (
     RESAMPLES,
     SLOW_RESAMPLES,
     Statistic,
+    clustering_statistic,
     draws,
     index_rows,
     matched_statistic,
@@ -70,7 +72,7 @@ from find_those_polyps.metrics.bootstrap import (
     prediction_statistic,
 )
 from find_those_polyps.metrics.detection import DETECTION, IOU_THRESHOLDS
-from find_those_polyps.metrics.retrieval import CLUSTERING, RETRIEVAL, clustering
+from find_those_polyps.metrics.retrieval import CLUSTERING, RETRIEVAL
 from find_those_polyps.tasks.schema import Target, TaskKind, TaskSpec
 
 log = get_logger(__name__)
@@ -339,7 +341,7 @@ def statistics(
     if protocol == "kmeans":
         labels = np.array([spec.classes.index(t) for t in frame["target"]], dtype=np.int64)
         clusters = frame["cluster"].to_numpy(dtype=np.int64)
-        return {}, (list(metrics), lambda index: clustering(labels[index], clusters[index]))
+        return {m: clustering_statistic(m, labels, clusters) for m in metrics}, ([], dict)
     if protocol == "retrieval" or spec.kind in MASKED:
         return {m: mean_statistic(frame[m].to_numpy(dtype=float)) for m in metrics}, ([], dict)
     if spec.kind is TaskKind.DETECTION:
@@ -375,6 +377,125 @@ def _targets(spec: TaskSpec, column: pd.Series) -> tuple[Target, ...]:
     return tuple(spec.classes.index(str(v)) for v in column)
 
 
+@dataclass
+class Part:
+    """Measurements of one model on one setting, which `combine` gathers over the models.
+
+    Attributes:
+        points: Value of every metric on all images, one per seed.
+        sampled: Values of every metric on the shared resamples, one array per seed.
+        images: Value of every metric on every image, averaged over seeds, for metrics that are
+            a mean over images.
+        wrong: Whether every seed gets each image wrong, None when the records do not tell.
+    """
+
+    points: dict[str, list[float]]
+    sampled: dict[str, list[NDArray[np.float64]]]
+    images: dict[str, NDArray[np.float64]]
+    wrong: NDArray[np.bool_] | None
+
+
+def _metrics(spec: TaskSpec, protocol: str, primary: str, records: Records) -> list[str]:
+    """Metrics measured on a setting, the primary one first."""
+    columns = next(iter(records.values())).columns
+    return [primary] + [m for m in candidates(spec, protocol, columns) if m != primary]
+
+
+def measure_model(
+    spec: TaskSpec,
+    protocol: str,
+    primary: str,
+    model: Records,
+    *,
+    resamples: int = RESAMPLES,
+    metric_resamples: int = METRIC_RESAMPLES,
+) -> Part:
+    """Every metric of one model on the shared resamples of the test images.
+
+    The resamples depend on the number of images only, so the parts of the models of a setting
+    measured apart, in any order or process, pair as if they were measured together. The records
+    were checked when they were read, so scikit-learn skips validating its inputs on every
+    resample, which changes no value.
+
+    Args:
+        spec: Task of the records.
+        protocol: Protocol of the records.
+        primary: Primary metric, which receives `resamples` resamples.
+        model: Records of the model, aligned on the images of the setting.
+        resamples: Resamples of the primary metric.
+        metric_resamples: Resamples of the other metrics.
+
+    Returns:
+        The measurements of the model.
+    """
+    metrics = _metrics(spec, protocol, primary, model)
+    count = {m: resamples if m == primary else metric_resamples for m in metrics}
+    n = len(next(iter(model.values())))
+    points: dict[str, list[float]] = {m: [] for m in metrics}
+    sampled: dict[str, list[NDArray[np.float64]]] = {m: [] for m in metrics}
+    wrong: NDArray[np.bool_] | None = None
+    everything = np.arange(n)
+    with sklearn.config_context(skip_parameter_validation=True, assume_finite=True):
+        for frame in model.values():
+            singles, (grouped, suite) = statistics(spec, protocol, frame, metrics)
+            for m, statistic in singles.items():
+                points[m].append(statistic(everything))
+                sampled[m].append(draws(statistic, n, resamples=count[m]))
+            if grouped:
+                whole = suite(everything)
+                values = _grouped(
+                    suite, grouped, n, min(max(count[m] for m in grouped), SLOW_RESAMPLES)
+                )
+                for m in grouped:
+                    points[m].append(whole[m])
+                    sampled[m].append(values[m][: count[m]])
+            failed = _failed(frame)
+            if failed is not None:
+                wrong = failed if wrong is None else wrong & failed
+    images = {}
+    if protocol == "retrieval" or spec.kind in MASKED:
+        for m in metrics:
+            seeded = np.array([f[m].to_numpy(dtype=float) for f in model.values()])
+            finite = np.isfinite(seeded)
+            total = np.where(finite, seeded, 0.0).sum(axis=0)
+            defined = finite.sum(axis=0)
+            images[m] = np.where(defined > 0, total / np.maximum(defined, 1), np.nan)
+    return Part(points, sampled, images, wrong)
+
+
+def combine(
+    parts: Sequence[Part], metrics: Sequence[str], n: int
+) -> tuple[dict[str, Measured], float]:
+    """Measurements of every model of a setting from their parts, in the order of `parts`.
+
+    Args:
+        parts: Part of every model.
+        metrics: Metrics of the setting, the primary one first.
+        n: Number of shared images.
+
+    Returns:
+        The measurement of every metric, the primary one first, and the share of images that
+        every model gets wrong with every seed, NaN when the records do not tell.
+    """
+    widest = max(len(part.points[metrics[0]]) for part in parts)
+    measured = {}
+    for m in metrics:
+        points = np.full((len(parts), widest), np.nan)
+        for row, part in enumerate(parts):
+            points[row, : len(part.points[m])] = part.points[m]
+        length = min(len(d) for part in parts for d in part.sampled[m])
+        stacked = np.array(
+            [np.mean([d[:length] for d in part.sampled[m]], axis=0) for part in parts]
+        )
+        images = np.array([part.images[m] for part in parts]) if m in parts[0].images else None
+        measured[m] = Measured(np.nanmean(points, axis=1), stacked, points, images)
+    judged = [part.wrong for part in parts if part.wrong is not None]
+    if not judged:
+        return measured, float("nan")
+    wrong = np.logical_and.reduce(judged) if len(judged) > 1 else judged[0]
+    return measured, float(np.mean(wrong)) if n else float("nan")
+
+
 def measure(
     spec: TaskSpec,
     protocol: str,
@@ -398,50 +519,14 @@ def measure(
         The measurement of every metric, the primary one first, and the share of images that
         every model gets wrong with every seed, NaN when the records do not tell.
     """
-    first = next(iter(records[0].values()))
-    n = len(first)
-    metrics = [primary] + [m for m in candidates(spec, protocol, first.columns) if m != primary]
-    count = {m: resamples if m == primary else metric_resamples for m in metrics}
-    widest = max(len(r) for r in records)
-    averaged = protocol == "retrieval" or spec.kind in MASKED
-    images = {m: np.full((len(records), n), np.nan) for m in metrics} if averaged else {}
-    points = {m: np.full((len(records), widest), np.nan) for m in metrics}
-    sampled: dict[str, list[list[NDArray[np.float64]]]] = {m: [] for m in metrics}
-    wrong = np.ones(n, dtype=bool)
-    judged = False
-    for row, model in enumerate(records):
-        for m in metrics:
-            sampled[m].append([])
-        for column, frame in enumerate(model.values()):
-            singles, (grouped, suite) = statistics(spec, protocol, frame, metrics)
-            everything = np.arange(n)
-            for m, statistic in singles.items():
-                points[m][row, column] = statistic(everything)
-                sampled[m][row].append(draws(statistic, n, resamples=count[m]))
-            if grouped:
-                whole = suite(everything)
-                values = _grouped(
-                    suite, grouped, n, min(max(count[m] for m in grouped), SLOW_RESAMPLES)
-                )
-                for m in grouped:
-                    points[m][row, column] = whole[m]
-                    sampled[m][row].append(values[m][: count[m]])
-            failed = _failed(frame)
-            if failed is not None:
-                wrong &= failed
-                judged = True
-        for m in images:
-            seeded = np.array([f[m].to_numpy(dtype=float) for f in model.values()])
-            finite = np.isfinite(seeded)
-            total = np.where(finite, seeded, 0.0).sum(axis=0)
-            defined = finite.sum(axis=0)
-            images[m][row] = np.where(defined > 0, total / np.maximum(defined, 1), np.nan)
-    measured = {}
-    for m in metrics:
-        length = min(len(d) for model in sampled[m] for d in model)
-        stacked = np.array([np.mean([d[:length] for d in model], axis=0) for model in sampled[m]])
-        measured[m] = Measured(np.nanmean(points[m], axis=1), stacked, points[m], images.get(m))
-    return measured, float(wrong.mean()) if judged else float("nan")
+    parts = [
+        measure_model(
+            spec, protocol, primary, model, resamples=resamples, metric_resamples=metric_resamples
+        )
+        for model in records
+    ]
+    n = len(next(iter(records[0].values())))
+    return combine(parts, _metrics(spec, protocol, primary, records[0]), n)
 
 
 def _grouped(
@@ -504,15 +589,105 @@ def _p_value(d: NDArray[np.float64]) -> float:
     return min(1.0, 2 * (tail + 1) / (len(d) + 1))
 
 
-def sign_flip(
-    differences: NDArray[np.float64], *, one_sided: bool = False, flips: int = FLIPS
-) -> float:
-    """P value of the paired sign flip permutation test of a zero mean difference.
+def _patterns(n: int, flips: int) -> NDArray[np.int8]:
+    """Random sign patterns of `n` differences, drawn in the blocks `sign_flip` has always used.
+
+    The generator restarts from the same seed for every test, so every test of `n` differences
+    sees the same patterns. They are kept for the last few sizes, which lets every pair of models
+    of a setting share them.
+    """
+    key = (n, flips)
+    if key not in _PATTERNS:
+        rng = np.random.default_rng(0)
+        rows = max(1, 4_000_000 // n)
+        blocks, drawn = [], 0
+        while drawn < flips:
+            block = min(rows, flips - drawn)
+            blocks.append(rng.integers(0, 2, (block, n), dtype=np.int8))
+            drawn += block
+        if len(_PATTERNS) >= 2:
+            _PATTERNS.pop(next(iter(_PATTERNS)))
+        _PATTERNS[key] = np.concatenate(blocks)
+    return _PATTERNS[key]
+
+
+_PATTERNS: dict[tuple[int, int], NDArray[np.int8]] = {}
+"""Sign patterns by number of differences and of patterns, the last two sizes only."""
+
+_P_VALUES: dict[tuple[bytes, bool, int], float] = {}
+"""P values of the sign flip tests already run, by differences, sidedness and patterns."""
+
+
+def forget_tests() -> None:
+    """Drop the remembered sign flip p values and patterns."""
+    _P_VALUES.clear()
+    _PATTERNS.clear()
+
+
+def sign_flips(
+    differences: Sequence[NDArray[np.float64]], *, one_sided: bool = False, flips: int = FLIPS
+) -> list[float]:
+    """P values of the paired sign flip permutation test of a zero mean difference, for many pairs.
 
     Under the null hypothesis each paired difference is as likely to have either sign, so the
     observed sum is compared with the sums under every pattern of signs. Every pattern is
     enumerated up to `EXACT_FLIPS` differences, which makes the test exact, and `flips` patterns
     are drawn beyond, the observed one counting as one of them. Undefined differences are left out.
+
+    Pairs with as many defined differences share the same patterns, so their sums come from one
+    matrix product, and a test already run on the same differences is not run again until
+    `forget_tests` is called. Neither changes any p value.
+
+    Args:
+        differences: Difference of two models on every image, one array per pair.
+        one_sided: Whether to test only for a positive mean difference.
+        flips: Sign patterns drawn when they are too many to enumerate.
+
+    Returns:
+        The p value of every pair, NaN for a pair without any defined difference.
+    """
+    out = [float("nan")] * len(differences)
+    pending: dict[int, list[tuple[int, NDArray[np.float64], tuple[bytes, bool, int]]]] = {}
+    for index, values in enumerate(differences):
+        d = np.ascontiguousarray(values[np.isfinite(values)], dtype=np.float64)
+        if len(d) == 0:
+            continue
+        key = (d.tobytes(), one_sided, flips)
+        if key in _P_VALUES:
+            out[index] = _P_VALUES[key]
+        else:
+            pending.setdefault(len(d), []).append((index, d, key))
+    for n, group in pending.items():
+        matrix = np.stack([d for _, d, _ in group], axis=1)
+        observed = matrix.sum(axis=0)
+        tolerance = 1e-9 * np.maximum(1.0, np.abs(matrix).sum(axis=0))
+        threshold = observed - tolerance if one_sided else np.abs(observed) - tolerance
+
+        def extreme(
+            sums: NDArray[np.float64], threshold: NDArray[np.float64] = threshold
+        ) -> NDArray[np.int64]:
+            values = sums if one_sided else np.abs(sums)
+            return (values >= threshold).sum(axis=0)
+
+        if n <= EXACT_FLIPS:
+            patterns = (np.arange(2**n)[:, None] >> np.arange(n)) & 1
+            p_values = extreme((2.0 * patterns - 1.0) @ matrix) / 2**n
+        else:
+            signs = _patterns(n, flips)
+            rows = max(1, 4_000_000 // n)
+            count = np.zeros(len(group), dtype=np.int64)
+            for start in range(0, flips, rows):
+                count += extreme((2.0 * signs[start : start + rows] - 1.0) @ matrix)
+            p_values = (count + 1) / (flips + 1)
+        for (index, _, key), p in zip(group, p_values, strict=True):
+            out[index] = _P_VALUES[key] = float(p)
+    return out
+
+
+def sign_flip(
+    differences: NDArray[np.float64], *, one_sided: bool = False, flips: int = FLIPS
+) -> float:
+    """P value of the paired sign flip permutation test of a zero mean difference.
 
     Args:
         differences: Difference of two models on every image.
@@ -520,32 +695,9 @@ def sign_flip(
         flips: Sign patterns drawn when they are too many to enumerate.
 
     Returns:
-        The p value, NaN without any defined difference.
+        The p value, NaN without any defined difference, as `sign_flips` gives it.
     """
-    d = differences[np.isfinite(differences)]
-    n = len(d)
-    if n == 0:
-        return float("nan")
-    observed = float(d.sum())
-    tolerance = 1e-9 * max(1.0, float(np.abs(d).sum()))
-
-    def extreme(sums: NDArray[np.float64]) -> int:
-        if one_sided:
-            return int((sums >= observed - tolerance).sum())
-        return int((np.abs(sums) >= abs(observed) - tolerance).sum())
-
-    if n <= EXACT_FLIPS:
-        patterns = (np.arange(2**n)[:, None] >> np.arange(n)) & 1
-        return float(extreme((2.0 * patterns - 1.0) @ d) / 2**n)
-    rng = np.random.default_rng(0)
-    rows = max(1, 4_000_000 // n)
-    count, drawn = 0, 0
-    while drawn < flips:
-        block = min(rows, flips - drawn)
-        signs = 2.0 * rng.integers(0, 2, (block, n), dtype=np.int8) - 1.0
-        count += extreme(signs @ d)
-        drawn += block
-    return (count + 1) / (flips + 1)
+    return sign_flips([differences], one_sided=one_sided, flips=flips)[0]
 
 
 def _p_values(
@@ -555,7 +707,7 @@ def _p_values(
 ) -> list[float]:
     """Two sided p value of every pair, by sign flips over images or by the paired bootstrap."""
     if images is not None:
-        return [sign_flip(images[i] - images[j]) for i, j in pairs]
+        return sign_flips([images[i] - images[j] for i, j in pairs])
     return [_p_value(_difference(sampled[i], sampled[j])) for i, j in pairs]
 
 
@@ -651,8 +803,9 @@ def flags(
         if images is None:
             above = np.array(lower) > 0
         else:
-            above = np.array(
-                [sign_flip(images[i] - images[floor], one_sided=True) <= ALPHA for i in pool]
+            above = (
+                np.array(sign_flips([images[i] - images[floor] for i in pool], one_sided=True))
+                <= ALPHA
             )
         out["floor_level"] = not bool(above[int(np.flatnonzero(pool == top)[0])])
         out["above_floor"] = int(above.sum())
@@ -758,7 +911,10 @@ def rate_tasks(settings: Sequence[Setting], rope_fraction: float = ROPE_FRACTION
     Returns:
         One row per setting with the columns of `TASK_COLUMNS`, sorted by task and protocol.
     """
-    rows = [rate_setting(s, rope_fraction) for s in settings]
+    rows = []
+    for setting in settings:
+        rows.append(rate_setting(setting, rope_fraction))
+        forget_tests()
     table = pd.DataFrame(
         rows, columns=[c for c in TASK_COLUMNS if c not in ("snr_rank", "main", "core")]
     )
@@ -1012,11 +1168,13 @@ def read_records(
     model: str,
     protocol: str,
     accept: Callable[[Records], bool] | None = None,
+    cache: dict[Path, pd.DataFrame] | None = None,
 ) -> Records | None:
     """Full budget records of a model under a protocol, from the first root that holds them.
 
     A root may hold the file of a model plain or compressed with gzip, as the evaluation jobs leave
-    it, and the plain file is read when both exist.
+    it, and the plain file is read when both exist. One file holds every protocol of a model on a
+    task, so a cache shared by the calls of one task lets each file be read once.
 
     Args:
         roots: Folders of per image results, searched in order.
@@ -1025,6 +1183,7 @@ def read_records(
         protocol: Protocol whose rows are kept.
         accept: Test the records must pass, which lets a root holding records of an older run
             be passed over for one further down.
+        cache: Full budget rows of the files already read, by path, filled as files are read.
 
     Returns:
         The records of every seed sorted by image, or None when no root holds accepted ones.
@@ -1036,8 +1195,14 @@ def read_records(
         )
         if path is None:
             continue
-        frame = pd.read_csv(path, dtype={"sample_id": str})
-        frame = frame[(frame["protocol"] == protocol) & (frame["budget"].astype(str) == "full")]
+        if cache is not None and path in cache:
+            full = cache[path]
+        else:
+            full = pd.read_csv(path, dtype={"sample_id": str}, low_memory=False)
+            full = full[full["budget"].astype(str) == "full"]
+            if cache is not None:
+                cache[path] = full
+        frame = full[full["protocol"] == protocol]
         if len(frame):
             records = {
                 int(str(seed)): group.sort_values("sample_id", ignore_index=True)
@@ -1164,7 +1329,12 @@ def jobs(
         board = board[board["current"].astype(bool)]
     rows = board[(board["budget"].astype(str) == "full") & board["score"].notna()]
     found = []
+    cache: dict[Path, pd.DataFrame] = {}
+    current = None
     for (task, protocol), group in rows.groupby(["task", "protocol"], sort=True):
+        if task != current:
+            cache.clear()
+            current = task
         if task not in specs:
             log.warning("skipping unregistered task", task=task)
             continue
@@ -1183,7 +1353,7 @@ def jobs(
         records = {}
         for model, expected in zip(kept["model"], kept["score"], strict=True):
             check = partial(agrees, specs[str(task)], str(protocol), primary, float(expected))
-            read = read_records(roots, str(task), str(model), str(protocol), check)
+            read = read_records(roots, str(task), str(model), str(protocol), check, cache)
             if read is None:
                 log.warning("no matching records", task=task, protocol=protocol, model=model)
             else:
@@ -1214,22 +1384,10 @@ def jobs(
     return found
 
 
-def run(job: Job) -> Setting:
-    """Measure the setting of a job.
-
-    Args:
-        job: Setting to measure.
-
-    Returns:
-        The measured setting.
-    """
-    metrics, hard = measure(
-        job.spec,
-        job.protocol,
-        job.primary,
-        job.records,
-        resamples=job.resamples,
-        metric_resamples=job.metric_resamples,
+def _setting(job: Job, parts: Sequence[Part]) -> Setting:
+    """Measured setting of a job from the parts of its models."""
+    metrics, hard = combine(
+        parts, _metrics(job.spec, job.protocol, job.primary, job.records[0]), job.n
     )
     log.info("measured setting", task=job.spec.id, protocol=job.protocol, images=job.n)
     return Setting(
@@ -1247,8 +1405,44 @@ def run(job: Job) -> Setting:
     )
 
 
+def _part(job: Job, row: int) -> Part:
+    """Part of one model of a job."""
+    return measure_model(
+        job.spec,
+        job.protocol,
+        job.primary,
+        job.records[row],
+        resamples=job.resamples,
+        metric_resamples=job.metric_resamples,
+    )
+
+
+def run(job: Job) -> Setting:
+    """Measure the setting of a job.
+
+    Args:
+        job: Setting to measure.
+
+    Returns:
+        The measured setting.
+    """
+    return _setting(job, [_part(job, row) for row in range(len(job.models))])
+
+
+def _piece(task: tuple[TaskSpec, str, str, Records, int, int]) -> Part:
+    """Part of one model sent to a worker process, with only the records of that model."""
+    spec, protocol, primary, model, resamples, metric_resamples = task
+    return measure_model(
+        spec, protocol, primary, model, resamples=resamples, metric_resamples=metric_resamples
+    )
+
+
 def measure_all(work: Sequence[Job], workers: int = 0) -> list[Setting]:
     """Measure every job, in `workers` processes or in this one when zero.
+
+    Every model of every job is a separate piece of work, so that a setting with a large test set
+    spreads over the processes instead of keeping one busy after the others are done. The largest
+    test sets start first, and the results do not depend on the number of processes.
 
     Args:
         work: Settings to measure.
@@ -1259,8 +1453,34 @@ def measure_all(work: Sequence[Job], workers: int = 0) -> list[Setting]:
     """
     if workers <= 0:
         return [run(job) for job in work]
+    pieces = sorted(
+        ((j, row) for j, job in enumerate(work) for row in range(len(job.models))),
+        key=lambda key: -work[key[0]].n,
+    )
+    parts: dict[tuple[int, int], Part] = {}
+    settings: dict[int, Setting] = {}
     with ProcessPoolExecutor(workers) as pool:
-        return list(pool.map(run, work))
+        futures = {
+            pool.submit(
+                _piece,
+                (
+                    work[j].spec,
+                    work[j].protocol,
+                    work[j].primary,
+                    work[j].records[row],
+                    work[j].resamples,
+                    work[j].metric_resamples,
+                ),
+            ): (j, row)
+            for j, row in pieces
+        }
+        for future in as_completed(futures):
+            j, row = futures[future]
+            parts[j, row] = future.result()
+            job = work[j]
+            if all((j, r) in parts for r in range(len(job.models))):
+                settings[j] = _setting(job, [parts.pop((j, r)) for r in range(len(job.models))])
+    return [settings[j] for j in range(len(work))]
 
 
 def render(tasks: pd.DataFrame, metrics: pd.DataFrame) -> str:
