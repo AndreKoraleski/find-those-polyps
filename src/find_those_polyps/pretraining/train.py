@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     add("method", choices=sorted(METHODS), help="self supervised method")
     add("--corpora", nargs="+", default=["real-colon-train"], help="corpus keys")
     add("--init", choices=["dinov2", "random"], default="dinov2", help="starting weights")
-    add("--name", default=None, help="name of the encoder, vitb14-METHOD by default")
+    add("--name", default=None, help="default vitb14-METHOD, with -scratch after a random init")
     add("--output", type=Path, default=None, help="default runs/pretraining/NAME")
     add("--epochs", type=int, default=None, help="default of the recipe")
     add("--batch-size", type=int, default=None, help="default of the recipe")
