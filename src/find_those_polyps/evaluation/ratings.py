@@ -62,7 +62,7 @@ from scipy.stats import skew
 
 from find_those_polyps.evaluation.records import DETECTION_COLUMNS, matches_from_records
 from find_those_polyps.logging import get_logger
-from find_those_polyps.metrics import MASKED, METRIC_INFO, metric_names, score
+from find_those_polyps.metrics import MASKED, metric_names, prefers_higher, score
 from find_those_polyps.metrics.bootstrap import (
     RESAMPLES,
     SLOW_RESAMPLES,
@@ -296,12 +296,7 @@ def ideal(metric: str) -> float:
     """Best attainable value of a metric, 1 for scores and 0 for losses, NaN when it varies."""
     if metric == "coverage_error":
         return float("nan")
-    return 1.0 if _higher(metric) else 0.0
-
-
-def _higher(metric: str) -> bool:
-    """Whether larger values of a metric are better, True for unknown metrics."""
-    return METRIC_INFO[metric].higher_is_better if metric in METRIC_INFO else True
+    return 1.0 if prefers_higher(metric) else 0.0
 
 
 def candidates(spec: TaskSpec, protocol: str, columns: Iterable[str]) -> list[str]:
@@ -650,7 +645,7 @@ def _difference(a: NDArray[np.float64], b: NDArray[np.float64]) -> NDArray[np.fl
     return d[np.isfinite(d)]
 
 
-def _normal_p(estimate: float, error: float, *, one_sided: bool = False) -> float:
+def normal_p(estimate: float, error: float, *, one_sided: bool = False) -> float:
     """P value of a zero difference from a normal estimate and its standard error.
 
     Args:
@@ -698,7 +693,7 @@ def _p_value(d: NDArray[np.float64], estimate: float) -> float:
     """
     if len(d) < 2:
         return float("nan")
-    return _normal_p(estimate, float(np.std(d, ddof=1)))
+    return normal_p(estimate, float(np.std(d, ddof=1)))
 
 
 def _patterns(n: int, flips: int) -> NDArray[np.int8]:
@@ -796,7 +791,7 @@ def sign_flips(
             # normal at these sizes, whose tail places it below that floor.
             for column in np.flatnonzero(count == 0):
                 spread = math.sqrt(float(np.square(matrix[:, column]).sum()))
-                tail = _normal_p(float(observed[column]), spread, one_sided=one_sided)
+                tail = normal_p(float(observed[column]), spread, one_sided=one_sided)
                 p_values[column] = min(p_values[column], tail)
         for (index, _, key), p in zip(group, p_values, strict=True):
             out[index] = _P_VALUES[key] = float(p)
@@ -972,7 +967,7 @@ def rate_setting(setting: Setting, rope_fraction: float = ROPE_FRACTION) -> dict
         One row of the task ratings, without the columns set across settings.
     """
     measured = setting.metrics[setting.primary]
-    sign = 1.0 if _higher(setting.primary) else -1.0
+    sign = 1.0 if prefers_higher(setting.primary) else -1.0
     rope = rope_fraction * metric_range(setting.primary, setting.kind, setting.n_classes)
     best = sign * ideal(setting.primary)
     points, sampled = sign * measured.points, sign * measured.draws
@@ -1141,7 +1136,7 @@ def rate_metrics(
                 if not np.isfinite(measured.points[pool]).all():
                     continue
                 _tally(tallies.setdefault(metric, _Tally()), measured, pool, pairs)
-                oriented = (1.0 if _higher(metric) else -1.0) * measured.points
+                oriented = (1.0 if prefers_higher(metric) else -1.0) * measured.points
                 signs[metric] = np.array([np.sign(oriented[i] - oriented[j]) for i, j in pairs])
             verdicts.append((len(pairs), signs))
         metrics = sorted(tallies, key=lambda m: (m != primary, m))
@@ -1599,7 +1594,7 @@ def jobs(
             log.warning("skipping unregistered task", task=task)
             continue
         primary = str(group["primary_metric"].iloc[0])
-        sign = 1.0 if _higher(primary) else -1.0
+        sign = 1.0 if prefers_higher(primary) else -1.0
         group = group.assign(
             key=[
                 backbone(m, int(s))

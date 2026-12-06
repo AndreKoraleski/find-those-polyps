@@ -199,6 +199,18 @@ def higher_is_better(name: str) -> bool:
     return METRIC_INFO[name].higher_is_better
 
 
+def prefers_higher(name: str) -> bool:
+    """Whether larger values of a metric are better, assuming so for a metric of unknown name.
+
+    Args:
+        name: Name of the metric, possibly outside `METRIC_INFO`.
+
+    Returns:
+        False for the losses and errors of `METRIC_INFO` and True otherwise.
+    """
+    return METRIC_INFO[name].higher_is_better if name in METRIC_INFO else True
+
+
 def score(
     kind: TaskKind,
     predictions: Predictions,

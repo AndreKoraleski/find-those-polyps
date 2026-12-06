@@ -20,7 +20,7 @@ from pydantic import BaseModel, ConfigDict
 
 from find_those_polyps.evaluation.report import write_report
 from find_those_polyps.evaluation.workbook import configuration_name, write_workbook
-from find_those_polyps.metrics import METRIC_INFO
+from find_those_polyps.metrics import METRIC_INFO, prefers_higher
 from find_those_polyps.models.cost import COSTS_FILE, read_costs
 from find_those_polyps.utils.tables import write_csv
 
@@ -151,9 +151,7 @@ def rank(frame: pd.DataFrame) -> pd.DataFrame:
         A copy with a nullable integer `rank` column, sorted by task, protocol, budget, rank and
         model, with unranked rows last and a fresh index.
     """
-    higher = frame["primary_metric"].map(
-        lambda m: METRIC_INFO[m].higher_is_better if m in METRIC_INFO else True
-    )
+    higher = frame["primary_metric"].map(prefers_higher)
     signed = frame["score"].where(higher, -frame["score"])
     ranks = signed.groupby([frame[c] for c in SETTING]).rank(method="min", ascending=False)
     ranked = frame.assign(rank=ranks.astype("Int64"))
