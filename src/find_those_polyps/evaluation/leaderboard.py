@@ -22,6 +22,7 @@ from find_those_polyps.evaluation.report import write_report
 from find_those_polyps.evaluation.workbook import configuration_name, write_workbook
 from find_those_polyps.metrics import METRIC_INFO
 from find_those_polyps.models.cost import COSTS_FILE, read_costs
+from find_those_polyps.utils.tables import write_csv
 
 SETTING = ["task", "task_hash", "protocol", "protocol_hash", "budget"]
 KEY = ["model", "task", "protocol", "budget"]
@@ -270,10 +271,7 @@ class Leaderboard:
     def _write(self, merged: pd.DataFrame) -> None:
         """Rank `merged`, flag stale rows and write the CSV file, the workbook and the summary."""
         merged = merged.assign(current=_current(merged))
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.path.with_suffix(".tmp")
         ranked = rank(merged)[_columns(merged)]
-        ranked.to_csv(temporary, index=False, lineterminator="\n")
-        temporary.replace(self.path)
+        write_csv(ranked, self.path)
         write_workbook(ranked, self.workbook)
         write_report(ranked, self.report, read_costs(self.path.with_name(COSTS_FILE)))

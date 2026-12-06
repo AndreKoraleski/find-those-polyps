@@ -19,6 +19,7 @@ from torch.nn.attention import SDPBackend, sdpa_kernel
 from torch.utils.flop_counter import FlopCounterMode
 
 from find_those_polyps.models.encoder import Encoder
+from find_those_polyps.utils.tables import write_csv
 
 COSTS_FILE = "costs.csv"
 """Name of the cost file, in the folder of the leaderboard."""
@@ -127,8 +128,5 @@ def write_costs(costs: list[Cost], path: Path) -> pd.DataFrame:
     old = read_costs(path)
     merged = pd.concat([old[~old["model"].isin(new["model"])], new], ignore_index=True)
     merged = merged.sort_values("model", ignore_index=True)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".tmp")
-    merged.to_csv(temporary, index=False, lineterminator="\n")
-    temporary.replace(path)
+    write_csv(merged, path)
     return merged
