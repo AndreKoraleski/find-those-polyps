@@ -1,8 +1,8 @@
 """Other sizes of the DINOv2, DeiT III and ImageNet ResNet references, for the size sweeps.
 
 The reference encoders take their size and input size as arguments, which the command line cannot
-pass, so these factories fix them. Each size is evaluated on every task at 224 pixels and on the
-dense tasks at 448 pixels, as the ViT-B are.
+pass, so these factories fix them. Each size but the DINOv2 ViT-g/14, which has no results yet, is
+evaluated on every task at 224 pixels and on the dense tasks at 448 pixels, as the ViT-B are.
 
 ```bash
 uv run polyps-evaluate encoders/sizes.py:dinov2_s encoders/sizes.py:dinov2_l
