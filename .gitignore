@@ -19,6 +19,10 @@ results/per_image/
 results/smoke/
 results/notebook/
 
+# Resampled settings cached by the ratings, and their log
+results/ratings/settings.pkl.gz
+results/ratings/run.log
+
 # Coverage data
 .coverage
 
