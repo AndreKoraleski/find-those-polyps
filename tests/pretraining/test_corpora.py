@@ -118,4 +118,7 @@ def test_real_colon_holds_out_its_official_test_videos() -> None:
     assert sum(archive.frames or 0 for archive in card.archives) == 2757723
     assert sum(archive.frames or 0 for archive in selected) == 2166076
     assert card.frame_index("001-001_frames/001-001_8903.jpg") == 8903
+    # Unit 001-012 names its frames with a trailing .0, which must still be read.
+    assert card.frame_index("001-012_frames/001-012_5010.0.jpg") == 5010
+    assert card.frame_index("001-012_frames/001-012_5010.5.jpg") is None
     assert card.licence == "CC BY 4.0"

@@ -8,7 +8,7 @@
     "citation": "Biffi et al., REAL-Colon: A dataset for developing real-world AI applications in colonoscopy, Scientific Data 11, 539 (2024), https://doi.org/10.1038/s41597-024-03359-0, data at https://doi.org/10.25452/figshare.plus.22202866.v2",
     "provenance": "Sixty full colonoscopy recordings, one per patient, from four clinical studies of fifteen videos each, three centres in the United States (001), one in Italy (002), the University Hospital of St. Poelten in Austria (003) and Sano Hospital in Japan (004), recorded with Olympus and Fujifilm endoscopes, studies 001 and 002 between February 2020 and July 2021. The frames are white light video at 25, 29.97 or 60 frames per second, 2,757,723 in all, of which the 48 training and validation videos hold 2,166,076.",
     "family": "real-colon",
-    "frame_pattern": "\\d{3}-\\d{3}_(\\d+)\\.jpg",
+    "frame_pattern": "\\d{3}-\\d{3}_(\\d+)(?:\\.0)?\\.jpg",
     "archives": [
       {
         "unit": "001-001",
