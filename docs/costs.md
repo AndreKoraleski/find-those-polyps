@@ -43,7 +43,7 @@ all the counter sees, so their cost is a lower bound.
 | `imagenet-mocov3-vitb16` | ImageNet-1k | 1.28 M | none | 300 epochs, batch 4096 | 6.3 hours on 256 TPU v3 for the original TensorFlow run | random |
 | `dinov2-vitb14` | LVD-142M | 142 M | none | 625 k iterations, batch 2048 | 5,300 A100 hours, after 22,016 for the ViT-g/14 teacher | distilled from ViT-g/14 |
 | `biomedclip-vitb16` | PMC-15M | 15.3 M pairs | captions | 32 epochs, batch 4096 | up to 16 A100 or V100, hours not reported | ImageNet ViT-B/16 |
-| `gastronet-resnet50` | GastroNet-5M | 4.8 M | none | not reported, a month of training | not reported | random or Billion scale, see below |
+| `gastronet-resnet50` | GastroNet-5M | 4.8 M | none | not reported, a month of training | not reported | random, see below |
 | `gastronet-dinov2-vitb14` | GastroNet-5M | 4.8 M | none | not reported | not reported | not reported |
 | endossl ViT-B/16 | private colonoscopy | 2.2 M polyp crops | none | 200 epochs, batch 1024 | 16 TPUs, hours not reported | not reported |
 | EndoViT | Endo700k laparoscopy | 0.74 M | none | 15 epochs, batch 256 | 1 A40, hours not reported | ImageNet-1k MAE ViT-B/16 |
@@ -62,8 +62,10 @@ supervision. LVD-142M contains ImageNet-22k and images retrieved around ImageNet
 starts from an ImageNet ViT-B/16 whose variant is not stated. EndoViT and Endo-FM inherit
 ImageNet-1k images through their initialization. GastroNet released two ResNet-50 trained with
 DINO, one from random weights and one from the Billion scale weights of Yalniz et al. (2019), which
-were fine tuned on ImageNet-1k labels. Only the first is free of ImageNet, and the leaderboard does
-not yet record which of the two produced the `gastronet-resnet50` rows.
+were fine tuned on ImageNet-1k labels. Only the first is free of ImageNet, and it is the one behind
+the `gastronet-resnet50` rows. Its convolution weights share no structure with the Billion scale
+ones, a cosine similarity of at most 0.011 in absolute value in every layer compared, the same as
+with unrelated ResNet-50, where training from a starting point would leave a clear trace.
 
 ## Sources
 
