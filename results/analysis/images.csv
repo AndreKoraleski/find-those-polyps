@@ -1,0 +1,74 @@
+task,protocol,family,images,models,missed_by_all,solved_by_all,pretraining_only,pretrained_disagree,difficulty_spread
+cls/cad-sel,kmeans,clustering,540,27,0.0,0.0,0.0333,1.0,1.3065
+cls/cad-sel,knn,classification,540,27,0.1389,0.3648,0.0333,0.4889,3.0625
+cls/cad-sel,linear,classification,540,27,0.1037,0.3037,0.1111,0.5611,2.7979
+cls/cad-sel,retrieval,retrieval,540,27,0.0,1.0,0.0,0.0,0.0
+cls/gastrohun,kmeans,clustering,1145,27,0.0035,0.0017,0.1301,0.9948,1.1299
+cls/gastrohun,knn,classification,1145,27,0.0314,0.0245,0.117,0.924,1.7819
+cls/gastrohun,linear,classification,1145,27,0.0201,0.1266,0.131,0.8079,2.0756
+cls/gastrohun,retrieval,retrieval,1145,27,0.0,1.0,0.0,0.0,0.0
+cls/gastrovision,kmeans,clustering,1586,27,0.0214,0.0063,0.174,0.9641,1.4073
+cls/gastrovision,knn,classification,1586,27,0.0643,0.1633,0.162,0.7264,2.5435
+cls/gastrovision,linear,classification,1586,27,0.0347,0.2711,0.1248,0.599,2.4805
+cls/gastrovision,retrieval,retrieval,1586,27,0.0,1.0,0.0,0.0,0.0
+cls/hyperkvasir,kmeans,clustering,5338,26,0.0043,0.0103,0.1761,0.9783,1.3742
+cls/hyperkvasir,knn,classification,5338,26,0.0322,0.3531,0.0847,0.5326,2.4073
+cls/hyperkvasir,linear,classification,5338,26,0.0247,0.5356,0.0573,0.3543,2.3567
+cls/hyperkvasir,retrieval,retrieval,5338,26,0.0,1.0,0.0,0.0,0.0
+cls/hyperkvasir-bbps,kmeans,clustering,897,26,0.0,0.0212,0.0123,0.9732,1.4667
+cls/hyperkvasir-bbps,knn,classification binary,897,26,0.0022,0.7681,0.0156,0.1382,1.5012
+cls/hyperkvasir-bbps,linear,classification binary,897,26,0.0033,0.8673,0.0011,0.0981,1.5515
+cls/hyperkvasir-bbps,retrieval,retrieval,897,26,0.0,1.0,0.0,0.0,0.0
+cls/hyperkvasir-esophagitis,kmeans,clustering,332,26,0.0,0.0271,0.0633,0.8976,1.6868
+cls/hyperkvasir-esophagitis,knn,classification binary,332,26,0.0181,0.2741,0.0994,0.6747,2.2244
+cls/hyperkvasir-esophagitis,linear,classification binary,332,26,0.0271,0.2952,0.0934,0.6235,2.2481
+cls/hyperkvasir-esophagitis,retrieval,retrieval,332,26,0.0,1.0,0.0,0.0,0.0
+cls/hyperkvasir-landmarks,kmeans,clustering,2054,26,0.0,0.11,0.1767,0.8335,1.575
+cls/hyperkvasir-landmarks,knn,classification,2054,26,0.0024,0.686,0.0351,0.2269,1.5947
+cls/hyperkvasir-landmarks,linear,classification,2054,26,0.0005,0.8729,0.0107,0.0628,1.2688
+cls/hyperkvasir-landmarks,retrieval,retrieval,2054,26,0.0,1.0,0.0,0.0,0.0
+cls/kvasir-capsule,kmeans,clustering,24084,26,0.0777,0.0001,0.0398,0.9055,1.4963
+cls/kvasir-capsule,knn,classification,24084,26,0.1216,0.4057,0.0184,0.4288,2.9615
+cls/kvasir-capsule,linear,classification,24084,26,0.127,0.4565,0.0282,0.3648,3.0515
+cls/kvasir-capsule,retrieval,retrieval,24084,26,0.0,1.0,0.0,0.0,0.0
+cls/kvasir-v2,kmeans,clustering,1600,27,0.0006,0.04,0.1412,0.9481,1.3947
+cls/kvasir-v2,knn,classification,1600,27,0.0031,0.2988,0.1138,0.6394,2.0233
+cls/kvasir-v2,linear,classification,1600,27,0.0044,0.47,0.0775,0.4044,2.0028
+cls/kvasir-v2,retrieval,retrieval,1600,27,0.0,1.0,0.0,0.0,0.0
+cls/limuc-remission,kmeans,clustering,1682,27,0.0,0.0,0.0874,1.0,1.0362
+cls/limuc-remission,knn,classification binary,1682,27,0.0065,0.6641,0.0612,0.2949,2.2421
+cls/limuc-remission,linear,classification binary,1682,27,0.0042,0.679,0.0654,0.2354,1.9711
+cls/limuc-remission,retrieval,retrieval,1682,27,0.0,1.0,0.0,0.0,0.0
+cls/wcebleedgen,kmeans,clustering,524,27,0.0,0.0,0.2156,1.0,0.8227
+cls/wcebleedgen,knn,classification binary,524,27,0.0,0.792,0.0134,0.1679,1.4001
+cls/wcebleedgen,linear,classification binary,524,27,0.0,0.8053,0.0095,0.1393,1.1699
+cls/wcebleedgen,retrieval,retrieval,524,27,0.0,1.0,0.0,0.0,0.0
+ordinal/ai-koda-ov,kmeans,clustering,424,27,0.0024,0.0,0.0425,0.9788,1.4919
+ordinal/ai-koda-ov,knn,ordinal,424,27,0.0212,0.0283,0.0425,0.9245,1.871
+ordinal/ai-koda-ov,linear,ordinal,424,27,0.0307,0.0448,0.0542,0.9127,1.853
+ordinal/ai-koda-ov,retrieval,retrieval,424,27,0.0,1.0,0.0,0.0,0.0
+ordinal/ai-koda-vm,kmeans,clustering,422,27,0.0024,0.0071,0.0853,0.9858,1.4082
+ordinal/ai-koda-vm,knn,ordinal,422,27,0.0853,0.346,0.0355,0.5545,2.9743
+ordinal/ai-koda-vm,linear,ordinal,422,27,0.0379,0.2844,0.0284,0.6398,2.6714
+ordinal/ai-koda-vm,retrieval,retrieval,422,27,0.0,1.0,0.0,0.0,0.0
+ordinal/hyperkvasir-uc,kmeans,clustering,428,26,0.0,0.0,0.2173,1.0,0.7497
+ordinal/hyperkvasir-uc,knn,ordinal,428,26,0.1308,0.1215,0.0701,0.7266,2.6132
+ordinal/hyperkvasir-uc,linear,ordinal,428,26,0.0654,0.0444,0.0981,0.8598,2.0352
+ordinal/hyperkvasir-uc,retrieval,retrieval,428,26,0.0,1.0,0.0,0.0,0.0
+ordinal/limuc-mayo,kmeans,clustering,1682,27,0.0071,0.0,0.1254,0.9893,1.1669
+ordinal/limuc-mayo,knn,ordinal,1682,27,0.0166,0.2033,0.0922,0.7503,2.2407
+ordinal/limuc-mayo,linear,ordinal,1682,27,0.0172,0.286,0.0951,0.6433,2.3558
+ordinal/limuc-mayo,retrieval,retrieval,1682,27,0.0,1.0,0.0,0.0,0.0
+ordinal/nerthus,kmeans,clustering,1200,27,0.02,0.2542,0.0433,0.71,2.5724
+ordinal/nerthus,knn,ordinal,1200,27,0.01,0.1917,0.0192,0.7742,2.2563
+ordinal/nerthus,linear,ordinal,1200,27,0.0083,0.295,0.0192,0.6375,2.6318
+ordinal/nerthus,retrieval,retrieval,1200,27,0.0,1.0,0.0,0.0,0.0
+seg/ead2020-masks,linear_seg,multilabel_segmentation,119,27,0.7143,0.0,0.0672,0.2857,1.9065
+seg/kvasir-instrument,linear_seg,segmentation,118,27,0.0,0.2119,0.2712,0.0847,1.6009
+seg/kvasir-seg,linear_seg,segmentation,200,26,0.015,0.01,0.63,0.33,2.3975
+seg/polypdb-bli,linear_seg,segmentation,7,27,0.0,0.0,0.5714,1.0,1.6063
+seg/polypdb-fice,linear_seg,segmentation,7,27,0.0,0.0,0.5714,0.5714,3.2333
+seg/polypdb-lci,linear_seg,segmentation,6,27,0.0,0.0,0.8333,0.6667,2.631
+seg/polypdb-nbi,linear_seg,segmentation,14,27,0.0714,0.0,0.7143,0.5714,2.6299
+seg/polypdb-wli,linear_seg,segmentation,358,27,0.0112,0.0112,0.7374,0.5866,2.633
+seg/wcebleedgen-mask,linear_seg,segmentation,262,27,0.1298,0.3511,0.1679,0.5,3.1559
