@@ -581,5 +581,39 @@
       }
     ],
     "notes": "Every video is one patient, so holding out videos holds out patients. No benchmark dataset comes from these centres. The annotation archives of the release are not read, since pretraining uses no labels."
+  },
+  {
+    "key": "natural-control",
+    "name": "Natural images control: Places365 validation and Imagenette",
+    "modality": "natural images",
+    "licence": "non-commercial research",
+    "url": "https://places2.csail.mit.edu/download.html",
+    "citation": "Zhou et al., Places: A 10 million Image Database for Scene Recognition, TPAMI 2017; Howard, Imagenette, https://github.com/fastai/imagenette",
+    "provenance": "Generic natural photographs with no medical content, the 36,500 Places365 validation images of 365 scene classes and the 13,394 Imagenette images of 10 ImageNet classes. It serves as a control, continuing DINOv2 with the same recipe and number of steps as on REAL-Colon, so that the effect of endoscopy data can be told apart from the effect of training longer.",
+    "family": "natural-control",
+    "frame_pattern": "(?:Places365_val_|ILSVRC2012_val_|n\\d+_)(\\d+)\\.(?:jpg|JPEG)",
+    "archives": [
+      {
+        "unit": "places365-val",
+        "url": "https://data.csail.mit.edu/places/places365/val_large.tar",
+        "filename": "places365-val-large.tar",
+        "checksum": "md5:9b71c4993ad89d2d8bcbdc4aef38042f",
+        "size": 2270320640,
+        "frames": 36500,
+        "fps": 1.0
+      },
+      {
+        "unit": "imagenette2",
+        "url": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2.tgz",
+        "filename": "imagenette2.tgz",
+        "checksum": "md5:fe2fc210e6bb7c5664d602c3cd71e612",
+        "size": 1557161267,
+        "frames": 13394,
+        "fps": 1.0
+      }
+    ],
+    "held_out": [],
+    "overlaps": [],
+    "notes": "The control differs from REAL-Colon in more than the domain. It holds 49,894 images against the 79,139 frames of REAL-Colon at one frame per second, so its epochs are run with the steps of the REAL-Colon runs. The Imagenette images come from ImageNet-1k, whose training images are in the LVD-142M corpus of DINOv2, so part of the control was already seen by the starting weights. Consecutive colonoscopy frames are near duplicates of each other, while these photographs are not, so the two corpora differ in diversity as well as in size. The images stay under the non-commercial research terms of Places and ImageNet, although Imagenette is distributed under Apache 2.0. The hosts publish no checksum, so the archives are pinned by the MD5 computed after download on 2026-12-05. The fps of 1.0 is nominal, since these are still images and reading at one frame per second keeps every one of them."
   }
 ]
