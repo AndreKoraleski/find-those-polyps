@@ -42,7 +42,6 @@ from torch import nn
 
 from find_those_polyps.baselines import TokenEncoder
 from find_those_polyps.data.paths import default_data_root
-from find_those_polyps.models.encoder import patch_grid
 from find_those_polyps.models.transforms import normalize, resize
 
 PATCH = 16
@@ -202,6 +201,7 @@ class EndoFM(TokenEncoder):
             name="endofm-vitb16" + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
             description="Endo-FM video ViT-B/16 on endoscopy video, run on single frames.",
             image_size=image_size,
+            patch=PATCH,
         )
 
     def preprocess(self, image: NDArray[np.uint8]) -> torch.Tensor:
@@ -214,17 +214,6 @@ class EndoFM(TokenEncoder):
             A float tensor of shape (3, `image_size`, `image_size`).
         """
         return normalize(resize(image, self.image_size, device=self.preprocess_device), MEAN, STD)
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
 
 
 def build() -> EndoFM:

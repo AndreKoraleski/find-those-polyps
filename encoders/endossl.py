@@ -45,7 +45,6 @@ from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines import TokenEncoder
 from find_those_polyps.data.paths import default_data_root
-from find_those_polyps.models.encoder import patch_grid
 
 Size = Literal["small", "base", "large"]
 
@@ -237,18 +236,8 @@ class EndoSSL(TokenEncoder):
             + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
             description=f"Endossl MSN ViT-{letter.upper()}/16 on private colonoscopy video.",
             image_size=image_size,
+            patch=PATCH,
         )
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
 
 
 def vits() -> EndoSSL:

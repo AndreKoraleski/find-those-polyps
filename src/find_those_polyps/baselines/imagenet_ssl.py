@@ -35,7 +35,6 @@ from find_those_polyps.baselines.deit import PATCH
 from find_those_polyps.baselines.dinov2 import TokenEncoder
 from find_those_polyps.baselines.gastronet_resnet import load_backbone
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, ResNet50Encoder, sized
-from find_those_polyps.models.encoder import patch_grid
 
 DINO_RESNET50 = (
     "https://dl.fbaipublicfiles.com/dino/dino_resnet50_pretrain/dino_resnet50_pretrain.pth",
@@ -141,6 +140,7 @@ class SelfSupervisedViT(TokenEncoder):
             name=sized(f"imagenet-{self.method}-vitb16", image_size),
             description=f"{self.summary} on ImageNet-1k, {self.origin} {self.weights}.",
             image_size=image_size,
+            patch=PATCH,
         )
 
     def network(self, image_size: int) -> torch.nn.Module:
@@ -156,17 +156,6 @@ class SelfSupervisedViT(TokenEncoder):
             self.weights, pretrained=True, img_size=image_size
         )
         return network
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
 
 
 class DINOViT(SelfSupervisedViT):

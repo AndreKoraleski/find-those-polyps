@@ -47,12 +47,18 @@ class TokenEncoder(Encoder):
     Attributes:
         name: Identifier keying the leaderboard.
         description: One sentence summary of the encoder.
-        image_size: Side in pixels of the square input, a multiple of fourteen.
+        image_size: Side in pixels of the square input, a multiple of `patch`.
+        patch: Side in pixels of the patches.
         backbone: Timm network in evaluation mode with gradients disabled.
     """
 
     def __init__(
-        self, backbone: VisionTransformer, name: str, description: str, image_size: int
+        self,
+        backbone: VisionTransformer,
+        name: str,
+        description: str,
+        image_size: int,
+        patch: int = PATCH,
     ) -> None:
         """Freeze a timm vision transformer.
 
@@ -61,9 +67,11 @@ class TokenEncoder(Encoder):
             name: Identifier keying the leaderboard.
             description: One sentence summary of the encoder.
             image_size: Side in pixels of the square input.
+            patch: Side in pixels of the patches, fourteen as in DINOv2 by default.
         """
         super().__init__()
         self.image_size = image_size
+        self.patch = patch
         self.name = name
         self.description = description
         self.backbone: VisionTransformer = backbone.eval().requires_grad_(False)
@@ -110,9 +118,11 @@ class TokenEncoder(Encoder):
             output: Tokens returned by `forward`.
 
         Returns:
-            The patch tokens as a map of shape (B, D, S/14, S/14).
+            The patch tokens, without the class token and any registers, as a map of shape
+            (B, D, S/P, S/P) for patches of side P.
         """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
+        tokens = output[:, self.backbone.num_prefix_tokens :]
+        return patch_grid(tokens, self.image_size // self.patch)
 
 
 sized_preprocessing(TokenEncoder)

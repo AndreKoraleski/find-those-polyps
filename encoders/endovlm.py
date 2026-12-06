@@ -34,7 +34,6 @@ from timm.models.eva import checkpoint_filter_fn
 
 from find_those_polyps.baselines import TokenEncoder
 from find_those_polyps.data.paths import default_data_root
-from find_those_polyps.models.encoder import patch_grid
 
 PATCH = 16
 """Side in pixels of the patches."""
@@ -116,18 +115,8 @@ class EndoVLM(TokenEncoder):
             name="endovlm-vitb16" + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
             description="EndoVLM DINOv3 ViT-B/16 trained with reports of private GI endoscopy.",
             image_size=image_size,
+            patch=PATCH,
         )
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens without the registers as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
 
 
 def build() -> EndoVLM:

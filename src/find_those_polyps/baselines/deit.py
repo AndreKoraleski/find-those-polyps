@@ -24,7 +24,6 @@ from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines.dinov2 import TokenEncoder
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, sized
-from find_those_polyps.models.encoder import patch_grid
 
 PATCH = 16
 """Side in pixels of the patches of every DeiT III network served here but the ViT-H."""
@@ -78,20 +77,8 @@ class ImageNetViT(TokenEncoder):
             name=sized(f"imagenet-deit3-vit{self.letters[size]}{patch}", image_size),
             description=f"Supervised DeiT III ViT on ImageNet-1k, timm weights {weights}.",
             image_size=image_size,
+            patch=patch,
         )
-        self.patch = patch
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/P, S/P) for patches of P pixels.
-        """
-        tokens = output[:, self.backbone.num_prefix_tokens :]
-        return patch_grid(tokens, self.image_size // self.patch)
 
 
 class RandomViT(TokenEncoder):
@@ -138,17 +125,5 @@ class RandomViT(TokenEncoder):
             name=sized("random-vitb16" if seed == 0 else f"random-vitb16-s{seed}", image_size),
             description=f"Untrained ViT-B/16 with the timm initialization under seed {seed}.",
             image_size=image_size,
+            patch=PATCH,
         )
-        self.patch = PATCH
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, 768, S/16, S/16).
-        """
-        tokens = output[:, self.backbone.num_prefix_tokens :]
-        return patch_grid(tokens, self.image_size // self.patch)

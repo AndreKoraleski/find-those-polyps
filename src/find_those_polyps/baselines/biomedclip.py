@@ -27,7 +27,6 @@ from timm.models.vision_transformer import VisionTransformer, checkpoint_filter_
 
 from find_those_polyps.baselines.dinov2 import TokenEncoder
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, sized
-from find_those_polyps.models.encoder import patch_grid
 from find_those_polyps.models.transforms import normalize, resize
 
 REPO = "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
@@ -131,6 +130,7 @@ class BiomedCLIP(TokenEncoder):
             name=sized("biomedclip-vitb16", image_size),
             description=f"BiomedCLIP ViT-B/16 image encoder on PMC-15M, {REPO} at {REVISION[:7]}.",
             image_size=image_size,
+            patch=PATCH,
         )
 
     def preprocess(self, image: NDArray[np.uint8]) -> torch.Tensor:
@@ -144,14 +144,3 @@ class BiomedCLIP(TokenEncoder):
         """
         resized = resize(image, self.image_size, device=self.preprocess_device)
         return normalize(resized, CLIP_MEAN, CLIP_STD)
-
-    def postprocess_dense(self, output: torch.Tensor) -> torch.Tensor:
-        """Dense feature map of a batch.
-
-        Args:
-            output: Tokens returned by `forward`.
-
-        Returns:
-            The patch tokens as a map of shape (B, D, S/16, S/16).
-        """
-        return patch_grid(output[:, self.backbone.num_prefix_tokens :], self.image_size // PATCH)
