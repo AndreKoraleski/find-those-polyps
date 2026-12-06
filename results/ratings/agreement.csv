@@ -1,0 +1,621 @@
+family,metric_a,metric_b,tau,pairs
+classification,mcc,accuracy,0.8582,4056
+classification,mcc,auprc,0.6815,4056
+classification,mcc,auroc,0.5902,4056
+classification,mcc,balanced_accuracy,0.7781,4056
+classification,mcc,brier,0.7303,4056
+classification,mcc,cohen_kappa,0.9596,4056
+classification,mcc,ece,0.0656,4056
+classification,mcc,log_loss,0.5784,4056
+classification,mcc,macro_f1,0.788,4056
+classification,mcc,macro_precision,0.6992,4056
+classification,mcc,macro_recall,0.7781,4056
+classification,mcc,top3_accuracy,0.5653,4056
+classification,mcc,top5_accuracy,0.4473,3456
+classification,mcc,weighted_f1,0.9147,4056
+classification,accuracy,auprc,0.6378,4056
+classification,accuracy,auroc,0.5683,4056
+classification,accuracy,balanced_accuracy,0.6847,4056
+classification,accuracy,brier,0.7922,4056
+classification,accuracy,cohen_kappa,0.8267,4056
+classification,accuracy,ece,0.1013,4056
+classification,accuracy,log_loss,0.592,4056
+classification,accuracy,macro_f1,0.7083,4056
+classification,accuracy,macro_precision,0.6881,4056
+classification,accuracy,macro_recall,0.6847,4056
+classification,accuracy,top3_accuracy,0.5533,4056
+classification,accuracy,top5_accuracy,0.4595,3456
+classification,accuracy,weighted_f1,0.8582,4056
+classification,auprc,auroc,0.7135,4056
+classification,auprc,balanced_accuracy,0.6972,4056
+classification,auprc,brier,0.6405,4056
+classification,auprc,cohen_kappa,0.6893,4056
+classification,auprc,ece,0.0971,4056
+classification,auprc,log_loss,0.5577,4056
+classification,auprc,macro_f1,0.715,4056
+classification,auprc,macro_precision,0.6341,4056
+classification,auprc,macro_recall,0.6972,4056
+classification,auprc,top3_accuracy,0.5747,4056
+classification,auprc,top5_accuracy,0.474,3456
+classification,auprc,weighted_f1,0.6948,4056
+classification,auroc,balanced_accuracy,0.5888,4056
+classification,auroc,brier,0.5671,4056
+classification,auroc,cohen_kappa,0.5848,4056
+classification,auroc,ece,0.0572,4056
+classification,auroc,log_loss,0.573,4056
+classification,auroc,macro_f1,0.609,4056
+classification,auroc,macro_precision,0.5537,4056
+classification,auroc,macro_recall,0.5888,4056
+classification,auroc,top3_accuracy,0.5629,4056
+classification,auroc,top5_accuracy,0.4873,3456
+classification,auroc,weighted_f1,0.5966,4056
+classification,balanced_accuracy,brier,0.6252,4056
+classification,balanced_accuracy,cohen_kappa,0.8057,4056
+classification,balanced_accuracy,ece,0.0641,4056
+classification,balanced_accuracy,log_loss,0.5325,4056
+classification,balanced_accuracy,macro_f1,0.9206,4056
+classification,balanced_accuracy,macro_precision,0.6746,4056
+classification,balanced_accuracy,macro_recall,0.999,4056
+classification,balanced_accuracy,top3_accuracy,0.5382,4056
+classification,balanced_accuracy,top5_accuracy,0.4239,3456
+classification,balanced_accuracy,weighted_f1,0.7761,4056
+classification,brier,cohen_kappa,0.711,4056
+classification,brier,ece,0.2673,4056
+classification,brier,log_loss,0.7209,4056
+classification,brier,macro_f1,0.6346,4056
+classification,brier,macro_precision,0.6257,4056
+classification,brier,macro_recall,0.6252,4056
+classification,brier,top3_accuracy,0.5856,4056
+classification,brier,top5_accuracy,0.4873,3456
+classification,brier,weighted_f1,0.7456,4056
+classification,cohen_kappa,ece,0.0651,4056
+classification,cohen_kappa,log_loss,0.571,4056
+classification,cohen_kappa,macro_f1,0.8102,4056
+classification,cohen_kappa,macro_precision,0.6765,4056
+classification,cohen_kappa,macro_recall,0.8057,4056
+classification,cohen_kappa,top3_accuracy,0.5668,4056
+classification,cohen_kappa,top5_accuracy,0.4424,3456
+classification,cohen_kappa,weighted_f1,0.9024,4056
+classification,ece,log_loss,0.2564,4056
+classification,ece,macro_f1,0.0597,4056
+classification,ece,macro_precision,0.0863,4056
+classification,ece,macro_recall,0.0641,4056
+classification,ece,top3_accuracy,0.1033,4056
+classification,ece,top5_accuracy,0.1806,3456
+classification,ece,weighted_f1,0.0651,4056
+classification,log_loss,macro_f1,0.535,4056
+classification,log_loss,macro_precision,0.4985,4056
+classification,log_loss,macro_recall,0.5325,4056
+classification,log_loss,top3_accuracy,0.6097,4056
+classification,log_loss,top5_accuracy,0.5666,3456
+classification,log_loss,weighted_f1,0.5858,4056
+classification,macro_f1,macro_precision,0.7308,4056
+classification,macro_f1,macro_recall,0.9206,4056
+classification,macro_f1,top3_accuracy,0.5599,4056
+classification,macro_f1,top5_accuracy,0.4323,3456
+classification,macro_f1,weighted_f1,0.8092,4056
+classification,macro_precision,macro_recall,0.6746,4056
+classification,macro_precision,top3_accuracy,0.5269,4056
+classification,macro_precision,top5_accuracy,0.4086,3456
+classification,macro_precision,weighted_f1,0.7155,4056
+classification,macro_recall,top3_accuracy,0.5382,4056
+classification,macro_recall,top5_accuracy,0.4239,3456
+classification,macro_recall,weighted_f1,0.7761,4056
+classification,top3_accuracy,top5_accuracy,0.6094,3456
+classification,top3_accuracy,weighted_f1,0.5806,4056
+classification,top5_accuracy,weighted_f1,0.4514,3456
+classification binary,auroc,accuracy,0.6319,2304
+classification binary,auroc,auprc,0.9275,2304
+classification binary,auroc,balanced_accuracy,0.6115,2304
+classification binary,auroc,brier,0.6766,2304
+classification binary,auroc,cohen_kappa,0.6306,2304
+classification binary,auroc,ece,0.1619,2304
+classification binary,auroc,f1,0.6285,2304
+classification binary,auroc,log_loss,0.6654,2304
+classification binary,auroc,macro_f1,0.6254,2304
+classification binary,auroc,macro_precision,0.5525,2304
+classification binary,auroc,macro_recall,0.6115,2304
+classification binary,auroc,mcc,0.635,2304
+classification binary,auroc,npv,0.5543,2304
+classification binary,auroc,ppv,0.411,2304
+classification binary,auroc,sensitivity,0.5109,2304
+classification binary,auroc,specificity,0.2439,2304
+classification binary,auroc,weighted_f1,0.6306,2304
+classification binary,accuracy,auprc,0.628,2304
+classification binary,accuracy,balanced_accuracy,0.9136,2304
+classification binary,accuracy,brier,0.7678,2304
+classification binary,accuracy,cohen_kappa,0.9484,2304
+classification binary,accuracy,ece,0.24,2304
+classification binary,accuracy,f1,0.9266,2304
+classification binary,accuracy,log_loss,0.5516,2304
+classification binary,accuracy,macro_f1,0.9405,2304
+classification binary,accuracy,macro_precision,0.839,2304
+classification binary,accuracy,macro_recall,0.9136,2304
+classification binary,accuracy,mcc,0.9605,2304
+classification binary,accuracy,npv,0.6406,2304
+classification binary,accuracy,ppv,0.6684,2304
+classification binary,accuracy,sensitivity,0.5243,2304
+classification binary,accuracy,specificity,0.477,2304
+classification binary,accuracy,weighted_f1,0.9579,2304
+classification binary,auprc,balanced_accuracy,0.6033,2304
+classification binary,auprc,brier,0.6684,2304
+classification binary,auprc,cohen_kappa,0.6241,2304
+classification binary,auprc,ece,0.1675,2304
+classification binary,auprc,f1,0.622,2304
+classification binary,auprc,log_loss,0.6554,2304
+classification binary,auprc,macro_f1,0.6172,2304
+classification binary,auprc,macro_precision,0.5582,2304
+classification binary,auprc,macro_recall,0.6033,2304
+classification binary,auprc,mcc,0.6302,2304
+classification binary,auprc,npv,0.5373,2304
+classification binary,auprc,ppv,0.4175,2304
+classification binary,auprc,sensitivity,0.4948,2304
+classification binary,auprc,specificity,0.2556,2304
+classification binary,auprc,weighted_f1,0.6224,2304
+classification binary,balanced_accuracy,brier,0.77,2304
+classification binary,balanced_accuracy,cohen_kappa,0.9479,2304
+classification binary,balanced_accuracy,ece,0.2569,2304
+classification binary,balanced_accuracy,f1,0.9479,2304
+classification binary,balanced_accuracy,log_loss,0.5538,2304
+classification binary,balanced_accuracy,macro_f1,0.9549,2304
+classification binary,balanced_accuracy,macro_precision,0.7708,2304
+classification binary,balanced_accuracy,macro_recall,0.9835,2304
+classification binary,balanced_accuracy,mcc,0.9227,2304
+classification binary,balanced_accuracy,npv,0.6862,2304
+classification binary,balanced_accuracy,ppv,0.6228,2304
+classification binary,balanced_accuracy,sensitivity,0.5699,2304
+classification binary,balanced_accuracy,specificity,0.4314,2304
+classification binary,balanced_accuracy,weighted_f1,0.9375,2304
+classification binary,brier,cohen_kappa,0.7726,2304
+classification binary,brier,ece,0.3776,2304
+classification binary,brier,f1,0.7739,2304
+classification binary,brier,log_loss,0.7092,2304
+classification binary,brier,macro_f1,0.7708,2304
+classification binary,brier,macro_precision,0.6736,2304
+classification binary,brier,macro_recall,0.77,2304
+classification binary,brier,mcc,0.7717,2304
+classification binary,brier,npv,0.559,2304
+classification binary,brier,ppv,0.546,2304
+classification binary,brier,sensitivity,0.4835,2304
+classification binary,brier,specificity,0.3746,2304
+classification binary,brier,weighted_f1,0.7691,2304
+classification binary,cohen_kappa,ece,0.2439,2304
+classification binary,cohen_kappa,f1,0.9505,2304
+classification binary,cohen_kappa,log_loss,0.5573,2304
+classification binary,cohen_kappa,macro_f1,0.9748,2304
+classification binary,cohen_kappa,macro_precision,0.8047,2304
+classification binary,cohen_kappa,macro_recall,0.9479,2304
+classification binary,cohen_kappa,mcc,0.9566,2304
+classification binary,cohen_kappa,npv,0.6645,2304
+classification binary,cohen_kappa,ppv,0.6445,2304
+classification binary,cohen_kappa,sensitivity,0.5482,2304
+classification binary,cohen_kappa,specificity,0.4531,2304
+classification binary,cohen_kappa,weighted_f1,0.9714,2304
+classification binary,ece,f1,0.2504,2304
+classification binary,ece,log_loss,0.3073,2304
+classification binary,ece,macro_f1,0.2474,2304
+classification binary,ece,macro_precision,0.2092,2304
+classification binary,ece,macro_recall,0.2569,2304
+classification binary,ece,mcc,0.2413,2304
+classification binary,ece,npv,0.1667,2304
+classification binary,ece,ppv,0.184,2304
+classification binary,ece,sensitivity,0.1337,2304
+classification binary,ece,specificity,0.1749,2304
+classification binary,ece,weighted_f1,0.2405,2304
+classification binary,f1,log_loss,0.5595,2304
+classification binary,f1,macro_f1,0.9583,2304
+classification binary,f1,macro_precision,0.7934,2304
+classification binary,f1,macro_recall,0.9479,2304
+classification binary,f1,mcc,0.9453,2304
+classification binary,f1,npv,0.704,2304
+classification binary,f1,ppv,0.605,2304
+classification binary,f1,sensitivity,0.5877,2304
+classification binary,f1,specificity,0.4136,2304
+classification binary,f1,weighted_f1,0.941,2304
+classification binary,log_loss,macro_f1,0.5512,2304
+classification binary,log_loss,macro_precision,0.4852,2304
+classification binary,log_loss,macro_recall,0.5538,2304
+classification binary,log_loss,mcc,0.5573,2304
+classification binary,log_loss,npv,0.421,2304
+classification binary,log_loss,ppv,0.4175,2304
+classification binary,log_loss,sensitivity,0.3767,2304
+classification binary,log_loss,specificity,0.2973,2304
+classification binary,log_loss,weighted_f1,0.553,2304
+classification binary,macro_f1,macro_precision,0.7899,2304
+classification binary,macro_f1,macro_recall,0.9549,2304
+classification binary,macro_f1,mcc,0.9418,2304
+classification binary,macro_f1,npv,0.6723,2304
+classification binary,macro_f1,ppv,0.6367,2304
+classification binary,macro_f1,sensitivity,0.556,2304
+classification binary,macro_f1,specificity,0.4453,2304
+classification binary,macro_f1,weighted_f1,0.9722,2304
+classification binary,macro_precision,macro_recall,0.7708,2304
+classification binary,macro_precision,mcc,0.8377,2304
+classification binary,macro_precision,npv,0.5438,2304
+classification binary,macro_precision,ppv,0.7652,2304
+classification binary,macro_precision,sensitivity,0.4275,2304
+classification binary,macro_precision,specificity,0.5738,2304
+classification binary,macro_precision,weighted_f1,0.8073,2304
+classification binary,macro_recall,mcc,0.9227,2304
+classification binary,macro_recall,npv,0.6862,2304
+classification binary,macro_recall,ppv,0.6228,2304
+classification binary,macro_recall,sensitivity,0.5699,2304
+classification binary,macro_recall,specificity,0.4314,2304
+classification binary,macro_recall,weighted_f1,0.9375,2304
+classification binary,mcc,npv,0.6593,2304
+classification binary,mcc,ppv,0.6497,2304
+classification binary,mcc,sensitivity,0.543,2304
+classification binary,mcc,specificity,0.4583,2304
+classification binary,mcc,weighted_f1,0.9557,2304
+classification binary,npv,ppv,0.319,2304
+classification binary,npv,sensitivity,0.8733,2304
+classification binary,npv,specificity,0.1276,2304
+classification binary,npv,weighted_f1,0.6549,2304
+classification binary,ppv,sensitivity,0.2027,2304
+classification binary,ppv,specificity,0.7938,2304
+classification binary,ppv,weighted_f1,0.6541,2304
+classification binary,sensitivity,specificity,0.0113,2304
+classification binary,sensitivity,weighted_f1,0.5386,2304
+classification binary,specificity,weighted_f1,0.4627,2304
+clustering,ami,ari,0.759,4656
+clustering,ami,cluster_accuracy,0.6772,4656
+clustering,ami,nmi,0.9953,4656
+clustering,ari,cluster_accuracy,0.7777,4656
+clustering,ari,nmi,0.759,4656
+clustering,cluster_accuracy,nmi,0.6789,4656
+detection,box_ap50,box_ap75,0.4997,2952
+detection,box_ap50,box_ar100,0.3347,2952
+detection,box_ap50,box_map,0.8171,2952
+detection,box_ap75,box_ar100,0.3106,2952
+detection,box_ap75,box_map,0.6175,2952
+detection,box_ar100,box_map,0.353,2952
+multilabel_segmentation,dice,f2,0.9467,300
+multilabel_segmentation,dice,iou,0.94,300
+multilabel_segmentation,dice,nassd,0.7067,300
+multilabel_segmentation,dice,nhd95,0.78,300
+multilabel_segmentation,dice,nsd,0.8733,300
+multilabel_segmentation,dice,nsd_strict,0.82,300
+multilabel_segmentation,dice,precision,0.82,300
+multilabel_segmentation,dice,recall,0.2267,300
+multilabel_segmentation,dice,specificity,-0.42,300
+multilabel_segmentation,f2,iou,0.9133,300
+multilabel_segmentation,f2,nassd,0.7467,300
+multilabel_segmentation,f2,nhd95,0.7933,300
+multilabel_segmentation,f2,nsd,0.8467,300
+multilabel_segmentation,f2,nsd_strict,0.82,300
+multilabel_segmentation,f2,precision,0.8067,300
+multilabel_segmentation,f2,recall,0.2267,300
+multilabel_segmentation,f2,specificity,-0.4067,300
+multilabel_segmentation,iou,nassd,0.6867,300
+multilabel_segmentation,iou,nhd95,0.7333,300
+multilabel_segmentation,iou,nsd,0.84,300
+multilabel_segmentation,iou,nsd_strict,0.8133,300
+multilabel_segmentation,iou,precision,0.8133,300
+multilabel_segmentation,iou,recall,0.2067,300
+multilabel_segmentation,iou,specificity,-0.4133,300
+multilabel_segmentation,nassd,nhd95,0.8867,300
+multilabel_segmentation,nassd,nsd,0.7267,300
+multilabel_segmentation,nassd,nsd_strict,0.7,300
+multilabel_segmentation,nassd,precision,0.6467,300
+multilabel_segmentation,nassd,recall,0.3467,300
+multilabel_segmentation,nassd,specificity,-0.3533,300
+multilabel_segmentation,nhd95,nsd,0.7733,300
+multilabel_segmentation,nhd95,nsd_strict,0.72,300
+multilabel_segmentation,nhd95,precision,0.6933,300
+multilabel_segmentation,nhd95,recall,0.2733,300
+multilabel_segmentation,nhd95,specificity,-0.4133,300
+multilabel_segmentation,nsd,nsd_strict,0.9467,300
+multilabel_segmentation,nsd,precision,0.88,300
+multilabel_segmentation,nsd,recall,0.3133,300
+multilabel_segmentation,nsd,specificity,-0.3867,300
+multilabel_segmentation,nsd_strict,precision,0.8667,300
+multilabel_segmentation,nsd_strict,recall,0.34,300
+multilabel_segmentation,nsd_strict,specificity,-0.36,300
+multilabel_segmentation,precision,recall,0.22,300
+multilabel_segmentation,precision,specificity,-0.3467,300
+multilabel_segmentation,recall,specificity,-0.1133,300
+ordinal,quadratic_kappa,accuracy,0.6934,2952
+ordinal,quadratic_kappa,auprc,0.622,2952
+ordinal,quadratic_kappa,auroc,0.6633,2952
+ordinal,quadratic_kappa,balanced_accuracy,0.6924,2952
+ordinal,quadratic_kappa,brier,0.6443,2952
+ordinal,quadratic_kappa,cohen_kappa,0.7371,2952
+ordinal,quadratic_kappa,ece,0.2398,2952
+ordinal,quadratic_kappa,linear_kappa,0.8984,2952
+ordinal,quadratic_kappa,log_loss,0.5251,2952
+ordinal,quadratic_kappa,macro_f1,0.6585,2952
+ordinal,quadratic_kappa,macro_precision,0.5041,2952
+ordinal,quadratic_kappa,macro_recall,0.6924,2952
+ordinal,quadratic_kappa,mae,0.8194,2952
+ordinal,quadratic_kappa,mcc,0.7141,2952
+ordinal,quadratic_kappa,spearman,0.8259,2952
+ordinal,quadratic_kappa,top3_accuracy,0.5318,2952
+ordinal,quadratic_kappa,top5_accuracy,0.3152,552
+ordinal,quadratic_kappa,weighted_f1,0.7175,2952
+ordinal,quadratic_kappa,within_one_accuracy,0.7944,2952
+ordinal,accuracy,auprc,0.6907,2952
+ordinal,accuracy,auroc,0.6677,2952
+ordinal,accuracy,balanced_accuracy,0.7375,2952
+ordinal,accuracy,brier,0.7388,2952
+ordinal,accuracy,cohen_kappa,0.8886,2952
+ordinal,accuracy,ece,0.3486,2952
+ordinal,accuracy,linear_kappa,0.7822,2952
+ordinal,accuracy,log_loss,0.541,2952
+ordinal,accuracy,macro_f1,0.7395,2952
+ordinal,accuracy,macro_precision,0.6535,2952
+ordinal,accuracy,macro_recall,0.7375,2952
+ordinal,accuracy,mae,0.8408,2952
+ordinal,accuracy,mcc,0.9306,2952
+ordinal,accuracy,spearman,0.6975,2952
+ordinal,accuracy,top3_accuracy,0.5203,2952
+ordinal,accuracy,top5_accuracy,0.3351,552
+ordinal,accuracy,weighted_f1,0.8493,2952
+ordinal,accuracy,within_one_accuracy,0.6399,2952
+ordinal,auprc,auroc,0.8232,2952
+ordinal,auprc,balanced_accuracy,0.645,2952
+ordinal,auprc,brier,0.7432,2952
+ordinal,auprc,cohen_kappa,0.687,2952
+ordinal,auprc,ece,0.3198,2952
+ordinal,auprc,linear_kappa,0.668,2952
+ordinal,auprc,log_loss,0.5888,2952
+ordinal,auprc,macro_f1,0.6558,2952
+ordinal,auprc,macro_precision,0.6192,2952
+ordinal,auprc,macro_recall,0.645,2952
+ordinal,auprc,mae,0.69,2952
+ordinal,auprc,mcc,0.6911,2952
+ordinal,auprc,spearman,0.6226,2952
+ordinal,auprc,top3_accuracy,0.5549,2952
+ordinal,auprc,top5_accuracy,0.4529,552
+ordinal,auprc,weighted_f1,0.685,2952
+ordinal,auprc,within_one_accuracy,0.5762,2952
+ordinal,auroc,balanced_accuracy,0.6172,2952
+ordinal,auroc,brier,0.7588,2952
+ordinal,auroc,cohen_kappa,0.6863,2952
+ordinal,auroc,ece,0.3232,2952
+ordinal,auroc,linear_kappa,0.6944,2952
+ordinal,auroc,log_loss,0.6233,2952
+ordinal,auroc,macro_f1,0.6226,2952
+ordinal,auroc,macro_precision,0.5738,2952
+ordinal,auroc,macro_recall,0.6172,2952
+ordinal,auroc,mae,0.7049,2952
+ordinal,auroc,mcc,0.6741,2952
+ordinal,auroc,spearman,0.6829,2952
+ordinal,auroc,top3_accuracy,0.582,2952
+ordinal,auroc,top5_accuracy,0.4312,552
+ordinal,auroc,weighted_f1,0.6748,2952
+ordinal,auroc,within_one_accuracy,0.6081,2952
+ordinal,balanced_accuracy,brier,0.624,2952
+ordinal,balanced_accuracy,cohen_kappa,0.8008,2952
+ordinal,balanced_accuracy,ece,0.2385,2952
+ordinal,balanced_accuracy,linear_kappa,0.7642,2952
+ordinal,balanced_accuracy,log_loss,0.4478,2952
+ordinal,balanced_accuracy,macro_f1,0.893,2952
+ordinal,balanced_accuracy,macro_precision,0.6491,2952
+ordinal,balanced_accuracy,macro_recall,1.0,2952
+ordinal,balanced_accuracy,mae,0.7124,2952
+ordinal,balanced_accuracy,mcc,0.771,2952
+ordinal,balanced_accuracy,spearman,0.6335,2952
+ordinal,balanced_accuracy,top3_accuracy,0.4499,2952
+ordinal,balanced_accuracy,top5_accuracy,0.221,552
+ordinal,balanced_accuracy,weighted_f1,0.7866,2952
+ordinal,balanced_accuracy,within_one_accuracy,0.5986,2952
+ordinal,brier,cohen_kappa,0.7134,2952
+ordinal,brier,ece,0.498,2952
+ordinal,brier,linear_kappa,0.6795,2952
+ordinal,brier,log_loss,0.6951,2952
+ordinal,brier,macro_f1,0.6104,2952
+ordinal,brier,macro_precision,0.54,2952
+ordinal,brier,macro_recall,0.624,2952
+ordinal,brier,mae,0.7253,2952
+ordinal,brier,mcc,0.7148,2952
+ordinal,brier,spearman,0.6504,2952
+ordinal,brier,top3_accuracy,0.54,2952
+ordinal,brier,top5_accuracy,0.3877,552
+ordinal,brier,weighted_f1,0.6897,2952
+ordinal,brier,within_one_accuracy,0.5871,2952
+ordinal,cohen_kappa,ece,0.3252,2952
+ordinal,cohen_kappa,linear_kappa,0.8333,2952
+ordinal,cohen_kappa,log_loss,0.5224,2952
+ordinal,cohen_kappa,macro_f1,0.7913,2952
+ordinal,cohen_kappa,macro_precision,0.6382,2952
+ordinal,cohen_kappa,macro_recall,0.8008,2952
+ordinal,cohen_kappa,mae,0.835,2952
+ordinal,cohen_kappa,mcc,0.9404,2952
+ordinal,cohen_kappa,spearman,0.7364,2952
+ordinal,cohen_kappa,top3_accuracy,0.5108,2952
+ordinal,cohen_kappa,top5_accuracy,0.3659,552
+ordinal,cohen_kappa,weighted_f1,0.914,2952
+ordinal,cohen_kappa,within_one_accuracy,0.6623,2952
+ordinal,ece,linear_kappa,0.2818,2952
+ordinal,ece,log_loss,0.4058,2952
+ordinal,ece,macro_f1,0.2385,2952
+ordinal,ece,macro_precision,0.206,2952
+ordinal,ece,macro_recall,0.2385,2952
+ordinal,ece,mae,0.3161,2952
+ordinal,ece,mcc,0.3279,2952
+ordinal,ece,spearman,0.2554,2952
+ordinal,ece,top3_accuracy,0.2154,2952
+ordinal,ece,top5_accuracy,0.2754,552
+ordinal,ece,weighted_f1,0.3069,2952
+ordinal,ece,within_one_accuracy,0.1988,2952
+ordinal,linear_kappa,log_loss,0.5305,2952
+ordinal,linear_kappa,macro_f1,0.7371,2952
+ordinal,linear_kappa,macro_precision,0.565,2952
+ordinal,linear_kappa,macro_recall,0.7642,2952
+ordinal,linear_kappa,mae,0.8892,2952
+ordinal,linear_kappa,mcc,0.8062,2952
+ordinal,linear_kappa,spearman,0.8272,2952
+ordinal,linear_kappa,top3_accuracy,0.5196,2952
+ordinal,linear_kappa,top5_accuracy,0.3551,552
+ordinal,linear_kappa,weighted_f1,0.8083,2952
+ordinal,linear_kappa,within_one_accuracy,0.768,2952
+ordinal,log_loss,macro_f1,0.4478,2952
+ordinal,log_loss,macro_precision,0.4221,2952
+ordinal,log_loss,macro_recall,0.4478,2952
+ordinal,log_loss,mae,0.5532,2952
+ordinal,log_loss,mcc,0.5169,2952
+ordinal,log_loss,spearman,0.5122,2952
+ordinal,log_loss,top3_accuracy,0.477,2952
+ordinal,log_loss,top5_accuracy,0.4058,552
+ordinal,log_loss,weighted_f1,0.5122,2952
+ordinal,log_loss,within_one_accuracy,0.5051,2952
+ordinal,macro_f1,macro_precision,0.7005,2952
+ordinal,macro_f1,macro_recall,0.893,2952
+ordinal,macro_f1,mae,0.7131,2952
+ordinal,macro_f1,mcc,0.7629,2952
+ordinal,macro_f1,spearman,0.6118,2952
+ordinal,macro_f1,top3_accuracy,0.4397,2952
+ordinal,macro_f1,top5_accuracy,0.2572,552
+ordinal,macro_f1,weighted_f1,0.8299,2952
+ordinal,macro_f1,within_one_accuracy,0.5918,2952
+ordinal,macro_precision,macro_recall,0.6491,2952
+ordinal,macro_precision,mae,0.6175,2952
+ordinal,macro_precision,mcc,0.6599,2952
+ordinal,macro_precision,spearman,0.498,2952
+ordinal,macro_precision,top3_accuracy,0.4201,2952
+ordinal,macro_precision,top5_accuracy,0.1486,552
+ordinal,macro_precision,weighted_f1,0.6511,2952
+ordinal,macro_precision,within_one_accuracy,0.4942,2952
+ordinal,macro_recall,mae,0.7124,2952
+ordinal,macro_recall,mcc,0.771,2952
+ordinal,macro_recall,spearman,0.6335,2952
+ordinal,macro_recall,top3_accuracy,0.4499,2952
+ordinal,macro_recall,top5_accuracy,0.221,552
+ordinal,macro_recall,weighted_f1,0.7866,2952
+ordinal,macro_recall,within_one_accuracy,0.5986,2952
+ordinal,mae,mcc,0.8371,2952
+ordinal,mae,spearman,0.8052,2952
+ordinal,mae,top3_accuracy,0.5305,2952
+ordinal,mae,top5_accuracy,0.3424,552
+ordinal,mae,weighted_f1,0.8228,2952
+ordinal,mae,within_one_accuracy,0.7818,2952
+ordinal,mcc,spearman,0.7202,2952
+ordinal,mcc,top3_accuracy,0.5176,2952
+ordinal,mcc,top5_accuracy,0.3297,552
+ordinal,mcc,weighted_f1,0.8814,2952
+ordinal,mcc,within_one_accuracy,0.6501,2952
+ordinal,spearman,top3_accuracy,0.523,2952
+ordinal,spearman,top5_accuracy,0.2935,552
+ordinal,spearman,weighted_f1,0.7154,2952
+ordinal,spearman,within_one_accuracy,0.7307,2952
+ordinal,top3_accuracy,top5_accuracy,0.4583,552
+ordinal,top3_accuracy,weighted_f1,0.4939,2952
+ordinal,top3_accuracy,within_one_accuracy,0.5058,2952
+ordinal,top5_accuracy,weighted_f1,0.3877,552
+ordinal,top5_accuracy,within_one_accuracy,0.346,552
+ordinal,weighted_f1,within_one_accuracy,0.6697,2952
+retrieval,map_at_r,map,0.9085,4656
+retrieval,map_at_r,precision_at_1,0.4951,4656
+retrieval,map_at_r,precision_at_5,0.5644,4656
+retrieval,map_at_r,r_precision,0.8449,4656
+retrieval,map,precision_at_1,0.4955,4656
+retrieval,map,precision_at_5,0.5683,4656
+retrieval,map,r_precision,0.8582,4656
+retrieval,precision_at_1,precision_at_5,0.7622,4656
+retrieval,precision_at_1,r_precision,0.453,4656
+retrieval,precision_at_5,r_precision,0.5159,4656
+segmentation,dice,f2,0.904,2376
+segmentation,dice,iou,0.9217,2376
+segmentation,dice,mae,0.7727,2376
+segmentation,dice,max_e_measure,0.7601,2376
+segmentation,dice,mean_e_measure,0.8215,2376
+segmentation,dice,nassd,0.5522,2376
+segmentation,dice,nhd95,0.5345,2376
+segmentation,dice,nsd,0.8266,2376
+segmentation,dice,nsd_strict,0.7963,2376
+segmentation,dice,precision,0.7374,2376
+segmentation,dice,recall,0.8182,2376
+segmentation,dice,s_measure,0.8426,2376
+segmentation,dice,specificity,0.4646,2376
+segmentation,dice,weighted_f_measure,0.7988,2376
+segmentation,f2,iou,0.8864,2376
+segmentation,f2,mae,0.7391,2376
+segmentation,f2,max_e_measure,0.7584,2376
+segmentation,f2,mean_e_measure,0.7896,2376
+segmentation,f2,nassd,0.5404,2376
+segmentation,f2,nhd95,0.5362,2376
+segmentation,f2,nsd,0.8098,2376
+segmentation,f2,nsd_strict,0.771,2376
+segmentation,f2,precision,0.6566,2376
+segmentation,f2,recall,0.9125,2376
+segmentation,f2,s_measure,0.8056,2376
+segmentation,f2,specificity,0.4091,2376
+segmentation,f2,weighted_f_measure,0.7803,2376
+segmentation,iou,mae,0.8022,2376
+segmentation,iou,max_e_measure,0.8013,2376
+segmentation,iou,mean_e_measure,0.8106,2376
+segmentation,iou,nassd,0.5328,2376
+segmentation,iou,nhd95,0.5623,2376
+segmentation,iou,nsd,0.8645,2376
+segmentation,iou,nsd_strict,0.8409,2376
+segmentation,iou,precision,0.7365,2376
+segmentation,iou,recall,0.8157,2376
+segmentation,iou,s_measure,0.8754,2376
+segmentation,iou,specificity,0.4722,2376
+segmentation,iou,weighted_f_measure,0.8384,2376
+segmentation,mae,max_e_measure,0.7635,2376
+segmentation,mae,mean_e_measure,0.7879,2376
+segmentation,mae,nassd,0.5,2376
+segmentation,mae,nhd95,0.5513,2376
+segmentation,mae,nsd,0.7677,2376
+segmentation,mae,nsd_strict,0.7508,2376
+segmentation,mae,precision,0.6869,2376
+segmentation,mae,recall,0.6953,2376
+segmentation,mae,s_measure,0.8527,2376
+segmentation,mae,specificity,0.4815,2376
+segmentation,mae,weighted_f_measure,0.8763,2376
+segmentation,max_e_measure,mean_e_measure,0.6692,2376
+segmentation,max_e_measure,nassd,0.4756,2376
+segmentation,max_e_measure,nhd95,0.5825,2376
+segmentation,max_e_measure,nsd,0.7719,2376
+segmentation,max_e_measure,nsd_strict,0.7466,2376
+segmentation,max_e_measure,precision,0.6961,2376
+segmentation,max_e_measure,recall,0.7348,2376
+segmentation,max_e_measure,s_measure,0.8098,2376
+segmentation,max_e_measure,specificity,0.4823,2376
+segmentation,max_e_measure,weighted_f_measure,0.7896,2376
+segmentation,mean_e_measure,nassd,0.5387,2376
+segmentation,mean_e_measure,nhd95,0.4992,2376
+segmentation,mean_e_measure,nsd,0.7391,2376
+segmentation,mean_e_measure,nsd_strict,0.734,2376
+segmentation,mean_e_measure,precision,0.6498,2376
+segmentation,mean_e_measure,recall,0.7222,2376
+segmentation,mean_e_measure,s_measure,0.7904,2376
+segmentation,mean_e_measure,specificity,0.4141,2376
+segmentation,mean_e_measure,weighted_f_measure,0.8005,2376
+segmentation,nassd,nhd95,0.585,2376
+segmentation,nassd,nsd,0.537,2376
+segmentation,nassd,nsd_strict,0.5152,2376
+segmentation,nassd,precision,0.5202,2376
+segmentation,nassd,recall,0.5303,2376
+segmentation,nassd,s_measure,0.5227,2376
+segmentation,nassd,specificity,0.2643,2376
+segmentation,nassd,weighted_f_measure,0.4975,2376
+segmentation,nhd95,nsd,0.585,2376
+segmentation,nhd95,nsd_strict,0.5412,2376
+segmentation,nhd95,precision,0.5766,2376
+segmentation,nhd95,recall,0.5244,2376
+segmentation,nhd95,s_measure,0.5926,2376
+segmentation,nhd95,specificity,0.3561,2376
+segmentation,nhd95,weighted_f_measure,0.5825,2376
+segmentation,nsd,nsd_strict,0.8535,2376
+segmentation,nsd,precision,0.7609,2376
+segmentation,nsd,recall,0.7593,2376
+segmentation,nsd,s_measure,0.8443,2376
+segmentation,nsd,specificity,0.468,2376
+segmentation,nsd,weighted_f_measure,0.8072,2376
+segmentation,nsd_strict,precision,0.7256,2376
+segmentation,nsd_strict,recall,0.7239,2376
+segmentation,nsd_strict,s_measure,0.7988,2376
+segmentation,nsd_strict,specificity,0.4798,2376
+segmentation,nsd_strict,weighted_f_measure,0.7652,2376
+segmentation,precision,recall,0.601,2376
+segmentation,precision,s_measure,0.7517,2376
+segmentation,precision,specificity,0.5556,2376
+segmentation,precision,weighted_f_measure,0.7113,2376
+segmentation,recall,s_measure,0.7551,2376
+segmentation,recall,specificity,0.3401,2376
+segmentation,recall,weighted_f_measure,0.7466,2376
+segmentation,s_measure,specificity,0.4739,2376
+segmentation,s_measure,weighted_f_measure,0.8906,2376
+segmentation,specificity,weighted_f_measure,0.4487,2376
