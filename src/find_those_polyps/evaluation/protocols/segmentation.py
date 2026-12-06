@@ -21,6 +21,7 @@ from find_those_polyps.evaluation.protocols.base import Draw, Protocol, better
 from find_those_polyps.evaluation.protocols.heads import StackedHeads
 from find_those_polyps.logging import get_logger
 from find_those_polyps.metrics import score
+from find_those_polyps.metrics.segmentation import safe_ratio
 from find_those_polyps.tasks.schema import Target, TaskKind, TaskSpec
 
 log = get_logger(__name__)
@@ -201,7 +202,9 @@ def _mean_dice(counts: torch.Tensor) -> float:
         return float("nan")
     scores = []
     for tp, fp, fn, present in counts.cpu().tolist():
-        dice = [_safe(2.0 * a, 2.0 * a + b + c) for a, b, c in zip(tp, fp, fn, strict=True)]
+        dice = [
+            safe_ratio(2.0 * a, 2.0 * a + b + c, 1.0) for a, b, c in zip(tp, fp, fn, strict=True)
+        ]
         chosen = [d for d, keep in zip(dice, present, strict=True) if keep]
         scores.append(float(np.mean(chosen if len(dice) > 1 and chosen else dice)))
     return float(np.mean(scores))
@@ -288,11 +291,6 @@ def _stacked_dice(
         return [float("nan")] * stacked.repeats
     every = torch.stack(counts).cpu()
     return [_mean_dice(every[:, index]) for index in range(stacked.repeats)]
-
-
-def _safe(numerator: float, denominator: float) -> float:
-    """Dice quotient, one when both masks are empty, as in `overlap`."""
-    return numerator / denominator if denominator else 1.0
 
 
 class LinearSegmentation(Protocol):
