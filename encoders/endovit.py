@@ -4,7 +4,9 @@ EndoViT continues the ImageNet-1k MAE ViT-B/16 for 15 epochs on Endo700k, 743,72
 public laparoscopic and robotic surgery datasets, none of them gastrointestinal. The weights are the
 `pytorch_model.bin` of https://huggingface.co/egeozsoy/EndoViT, which its card recommends as the
 feature extractor and tags Apache 2.0. `convert` keeps the encoder of that checkpoint, without the
-MAE decoder and the optimizer state, as plain tensors. Run it once.
+MAE decoder and the optimizer state, as plain tensors. Run it once. The factories read it from
+`weights/` under the data root, which is `data` unless `FIND_THOSE_POLYPS_DATA` names another, as in
+the commands below.
 
 ```bash
 uv run python encoders/endovit.py pytorch_model.bin data/weights/endovit-vitb16.safetensors

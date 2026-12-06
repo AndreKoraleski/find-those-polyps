@@ -5,7 +5,8 @@ text encoder, trained on 18.6 M images of 348 K private gastroscopy and colonosc
 with their reports. The weights are the `endovlm_vitb16.pth` of
 https://huggingface.co/Scatteredrain/EndoVLM, under the DINOv3 License, whose clause 1.b.ii asks
 that published results acknowledge the use of DINO Materials. `convert` keeps the vision encoder of
-that checkpoint as plain tensors. Run it once.
+that checkpoint as plain tensors. Run it once. The factories read it from `weights/` under the data
+root, which is `data` unless `FIND_THOSE_POLYPS_DATA` names another, as in the commands below.
 
 ```bash
 uv run python encoders/endovlm.py endovlm_vitb16.pth data/weights/endovlm-vitb16.safetensors

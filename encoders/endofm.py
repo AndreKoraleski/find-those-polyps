@@ -1,11 +1,12 @@
 """Endo-FM of Wang et al. (2023), a video transformer of endoscopy, run on single frames.
 
-Endo-FM is a TimeSformer ViT-B/16 with divided space and time attention, trained with the video
-self distillation of SVT on 5 M frames of endoscopy video, starting from SVT on Kinetics-400, itself
-from ImageNet-1k DINO. The weights are the `endo_fm.pth` of https://github.com/med-air/Endo-FM,
-whose code is under the Apache License 2.0 and whose weights state no other licence. `convert`
-keeps the backbone of the teacher, without the DINO head and the training state, as plain tensors.
-Run it once.
+Endo-FM is a TimeSformer ViT-B/16 with divided space and time attention, trained with the video self
+distillation of SVT on 5 M frames of endoscopy video, starting from SVT on Kinetics-400, itself from
+ImageNet-1k DINO. The weights are the `endo_fm.pth` of https://github.com/med-air/Endo-FM, whose
+code is under the Apache License 2.0 and whose weights state no other licence. `convert` keeps the
+backbone of the teacher, without the DINO head and the training state, as plain tensors. Run it
+once. The factories read it from `weights/` under the data root, which is `data` unless
+`FIND_THOSE_POLYPS_DATA` names another, as in the commands below.
 
 ```bash
 uv run python encoders/endofm.py endo_fm.pth data/weights/endofm-vitb16.safetensors

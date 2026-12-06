@@ -6,8 +6,10 @@ licence, as Scenic Flax checkpoints beside TensorFlow SavedModels. The target en
 as `teacher_weights`, is the network the SavedModels export, and it is the one converted here.
 
 `convert` maps the Flax checkpoint `jax_checkpoint/checkpoint_0` of a release folder to a timm
-vision transformer, with no position embedding on the class token and the tanh approximation of
-GELU used by Flax. Run it once per network, which needs `msgpack` only for reading the file.
+vision transformer, with no position embedding on the class token and the tanh approximation of GELU
+used by Flax. Run it once per network, which needs `msgpack` only for reading the file. The
+factories read it from `weights/` under the data root, which is `data` unless
+`FIND_THOSE_POLYPS_DATA` names another, as in the commands below.
 
 ```bash
 uv run --with msgpack python encoders/endossl.py vits16/jax_checkpoint/checkpoint_0 \
