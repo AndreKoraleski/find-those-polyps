@@ -8,7 +8,7 @@
     "citation": "Biffi et al., REAL-Colon: A dataset for developing real-world AI applications in colonoscopy, Scientific Data 11, 539 (2024), https://doi.org/10.1038/s41597-024-03359-0, data at https://doi.org/10.25452/figshare.plus.22202866.v2",
     "provenance": "Sixty full colonoscopy recordings, one per patient, from four clinical studies of fifteen videos each, three centres in the United States (001), one in Italy (002), the University Hospital of St. Poelten in Austria (003) and Sano Hospital in Japan (004), recorded with Olympus and Fujifilm endoscopes, studies 001 and 002 between February 2020 and July 2021. The frames are white light video at 25, 29.97 or 60 frames per second, 2,757,723 in all, of which the 48 training and validation videos hold 2,166,076.",
     "family": "real-colon",
-    "frame_pattern": "\\d{3}-\\d{3}_(\\d+)\\.jpg",
+    "frame_pattern": "\\d{3}-\\d{3}_(\\d+)(?:\\.0)?\\.jpg",
     "archives": [
       {
         "unit": "001-001",
@@ -581,5 +581,39 @@
       }
     ],
     "notes": "Every video is one patient, so holding out videos holds out patients. No benchmark dataset comes from these centres. The annotation archives of the release are not read, since pretraining uses no labels."
+  },
+  {
+    "key": "natural-control",
+    "name": "Natural images control: Places365 validation and Imagenette",
+    "modality": "natural images",
+    "licence": "research use (Places365 terms; Imagenette Apache 2.0 over ImageNet images)",
+    "url": "https://places2.csail.mit.edu/download.html",
+    "citation": "Zhou et al., Places: A 10 million Image Database for Scene Recognition, TPAMI 2017; Howard, Imagenette, https://github.com/fastai/imagenette",
+    "provenance": "Generic natural photographs, no medical content: the 36,500 Places365 validation images (365 scene classes) and the 13,394 Imagenette images (10 ImageNet classes). Used only as a control corpus, to continue DINOv2 with the same recipe and number of steps as on REAL-Colon, so that the effect of endoscopy data can be told apart from the effect of training longer.",
+    "family": "natural-control",
+    "frame_pattern": "(?:Places365_val_|ILSVRC2012_val_|n\\d+_)(\\d+)\\.(?:jpg|JPEG)",
+    "archives": [
+      {
+        "unit": "places365-val",
+        "url": "https://data.csail.mit.edu/places/places365/val_large.tar",
+        "filename": "places365-val-large.tar",
+        "checksum": "md5:9b71c4993ad89d2d8bcbdc4aef38042f",
+        "size": 2270320640,
+        "frames": 36500,
+        "fps": 1.0
+      },
+      {
+        "unit": "imagenette2",
+        "url": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2.tgz",
+        "filename": "imagenette2.tgz",
+        "checksum": "md5:fe2fc210e6bb7c5664d602c3cd71e612",
+        "size": 1557161267,
+        "frames": 13394,
+        "fps": 1.0
+      }
+    ],
+    "held_out": [],
+    "overlaps": [],
+    "notes": "Pinned by the team on 2026-12-05 from the files served then (MD5 computed after download; the hosts publish none). Every image is kept (no frame rate). Imagenette images come from ImageNet-1k, which DINOv2's LVD-142M was curated around. The fps of 1.0 is nominal: these are still images, and reading at the default 1 fps keeps every one of them (stride 1)."
   }
 ]

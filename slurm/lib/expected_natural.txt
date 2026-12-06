@@ -1,0 +1,2 @@
+places365-val 36500 md5:9b71c4993ad89d2d8bcbdc4aef38042f 1
+imagenette2 13394 md5:fe2fc210e6bb7c5664d602c3cd71e612 1
