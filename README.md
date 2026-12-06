@@ -17,7 +17,8 @@ uv sync
 ```
 
 This installs the command `find-those-polyps` together with the shortcuts `polyps-evaluate`,
-`polyps-data`, `polyps-split`, `polyps-registry` and `polyps-cost`.
+`polyps-data`, `polyps-split`, `polyps-registry`, `polyps-cost`, `polyps-corpora` and
+`polyps-pretrain`.
 
 ## Quick start
 
