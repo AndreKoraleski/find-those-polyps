@@ -31,3 +31,6 @@ encoders/weights/
 
 # Pretraining runs, their checkpoints and exported backbones
 /runs/
+
+# Logs of cluster jobs
+/slurm-logs/
