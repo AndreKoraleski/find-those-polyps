@@ -15,23 +15,30 @@ statistics draw the same resamples and give the same values, computed with array
 instead of one call per resample.
 """
 
+import math
 import warnings
 from collections.abc import Callable, Iterator, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.stats import rankdata
+from scipy.optimize import linear_sum_assignment
+from scipy.stats import ConstantInputWarning, rankdata, spearmanr
 from sklearn.metrics import (
     accuracy_score,
+    average_precision_score,
     balanced_accuracy_score,
     cohen_kappa_score,
     f1_score,
     matthews_corrcoef,
     roc_auc_score,
 )
+from sklearn.metrics.cluster._expected_mutual_info_fast import (
+    expected_mutual_information,
+)
 
 from find_those_polyps.metrics import score
 from find_those_polyps.metrics.classification import (
+    ECE_BINS,
     lrap,
     macro_ap,
     macro_auroc,
@@ -412,6 +419,9 @@ def _single(
         if n_classes == 2:
             scores = probabilities[:, 1]
             vars(auroc)["batch"] = lambda index: _auroc_batch(labels[index], scores[index])
+        else:
+            ranking = _Ranking(labels, probabilities)
+            vars(auroc)["batch"] = ranking.auroc
         return auroc
     if metric in simple:
         function = simple[metric]
@@ -425,7 +435,110 @@ def _single(
                 _confusions(labels[index], predictions[index], n_classes)
             )
         return statistic
+    counted = _COUNTED.get(metric)
+    if counted is not None and (n_classes == 2 or metric not in _BINARY):
+        return _batched(
+            lambda index: counted(_confusions(labels[index], predictions[index], n_classes))
+        )
+    averaged = _per_sample(metric, labels, probabilities, predictions)
+    if averaged is not None:
+        return _batched(lambda index: averaged[index].mean(axis=-1))
+    if metric == "ece":
+        return _batched(lambda index: _ece_batch(labels[index], probabilities[index]))
+    if metric == "auprc":
+        indicators = np.eye(n_classes)[labels]
+
+        def auprc(index: NDArray[np.intp]) -> float:
+            present = np.unique(labels[index])
+            return float(
+                average_precision_score(
+                    indicators[index][:, present], probabilities[index][:, present], average="macro"
+                )
+            )
+
+        vars(auprc)["batch"] = _Ranking(labels, probabilities).auprc
+        return auprc
+    if metric == "spearman":
+
+        def spearman(index: NDArray[np.intp]) -> float:
+            targets = labels[index]
+            if len(np.unique(targets)) < 2:
+                return float("nan")
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", ConstantInputWarning)
+                return float(spearmanr(targets, predictions[index]).statistic)
+
+        return spearman
     return None
+
+
+def _batched(batch: Callable[[NDArray[np.intp]], NDArray[np.float64]]) -> Statistic:
+    """Statistic of one resample from a function of a block of resamples, which it also carries."""
+
+    def statistic(index: NDArray[np.intp]) -> float:
+        return float(batch(index[None, :])[0])
+
+    vars(statistic)["batch"] = batch
+    return statistic
+
+
+def _per_sample(
+    metric: str,
+    labels: NDArray[np.int64],
+    probabilities: NDArray[np.float64],
+    predictions: NDArray[np.int64],
+) -> NDArray[np.float64] | None:
+    """Value of every sample of a metric that is a mean over samples, or None for the others.
+
+    The log loss clips probabilities to `[eps, 1 - eps]` as `log_loss` does, and the top k
+    accuracy ranks the classes of a sample with the stable sort of `top_k_accuracy_score`.
+    """
+    rows = np.arange(len(labels))
+    if metric == "log_loss":
+        eps = np.finfo(probabilities.dtype).eps
+        return -np.log(np.clip(probabilities[rows, labels], eps, 1 - eps))
+    if metric == "brier":
+        indicators = np.eye(probabilities.shape[1])[labels]
+        return np.asarray(np.sum((probabilities - indicators) ** 2, axis=1), dtype=np.float64)
+    if metric.startswith("top") and metric.endswith("_accuracy"):
+        k = int(metric.removeprefix("top").removesuffix("_accuracy"))
+        ranked = np.argsort(probabilities, axis=1, kind="mergesort")[:, ::-1][:, :k]
+        return np.asarray((ranked == labels[:, None]).any(axis=1), dtype=np.float64)
+    if metric == "mae":
+        return np.abs(predictions - labels).astype(np.float64)
+    if metric == "within_one_accuracy":
+        return (np.abs(predictions - labels) <= 1).astype(np.float64)
+    return None
+
+
+def _ece_batch(
+    targets: NDArray[np.int64], probabilities: NDArray[np.float64]
+) -> NDArray[np.float64]:
+    """Expected calibration error of every resample, as `expected_calibration_error` bins it.
+
+    Args:
+        targets: Class indices of shape `(B, n)`, one resample per row.
+        probabilities: Class probabilities of shape `(B, n, C)`.
+
+    Returns:
+        The error of every resample.
+    """
+    rows, n = targets.shape
+    confidence = probabilities.max(axis=2)
+    correct = (probabilities.argmax(axis=2) == targets).astype(np.float64)
+    edges = np.linspace(0, 1, ECE_BINS + 1)
+    bins = np.clip(np.digitize(confidence, edges[1:-1]), 0, ECE_BINS - 1)
+    cells = (np.arange(rows)[:, None] * ECE_BINS + bins).ravel()
+    size = rows * ECE_BINS
+
+    def total(weights: NDArray[np.float64] | None) -> NDArray[np.float64]:
+        counts = np.bincount(cells, weights=weights, minlength=size)
+        return counts.reshape(rows, ECE_BINS).astype(np.float64)
+
+    count = total(None)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        gap = np.abs(total(correct.ravel()) / count - total(confidence.ravel()) / count)
+    return np.where(count > 0, count / n * gap, 0.0).sum(axis=1)
 
 
 def _confusions(
@@ -518,6 +631,195 @@ _BATCHED: dict[str, Callable[[NDArray[np.float64]], NDArray[np.float64]]] = {
 """Single label metrics with a batched version, as functions of the confusion matrices."""
 
 
+def _kappa_batch(
+    confusion: NDArray[np.float64], weights: NDArray[np.float64]
+) -> NDArray[np.float64]:
+    """Weighted kappa of every confusion matrix, as `cohen_kappa_score` computes it."""
+    sum0 = confusion.sum(axis=1)
+    sum1 = confusion.sum(axis=2)
+    total = sum0.sum(axis=1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        expected = np.einsum("bi,bj->bij", sum0, sum1) / total[:, None, None]
+        numerator = (weights * confusion).reshape(len(confusion), -1).sum(axis=1)
+        denominator = (weights * expected).reshape(len(confusion), -1).sum(axis=1)
+        values = 1 - numerator / denominator
+    return np.where((total == 0) | (denominator == 0), np.nan, values)
+
+
+def _kappa(power: int | None) -> Callable[[NDArray[np.float64]], NDArray[np.float64]]:
+    """Batched kappa, unweighted for `None` and weighted by the distance to `power` otherwise."""
+
+    def batch(confusion: NDArray[np.float64]) -> NDArray[np.float64]:
+        grid = np.arange(confusion.shape[1], dtype=np.float64)
+        if power is None:
+            weights = 1.0 - np.eye(len(grid))
+        else:
+            weights = np.abs(grid[None, :] - grid[:, None]) ** power
+        return _kappa_batch(confusion, weights)
+
+    return batch
+
+
+def _class_scores(
+    confusion: NDArray[np.float64],
+) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
+    """Precision, recall and F1 of every class with zero for an undefined one, and the support."""
+    tp = np.einsum("bii->bi", confusion)
+    predicted = confusion.sum(axis=1)
+    support = confusion.sum(axis=2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        precision = np.where(predicted > 0, tp / predicted, 0.0)
+        recall = np.where(support > 0, tp / support, 0.0)
+        denominator = 2 * tp + (predicted - tp) + (support - tp)
+        f1 = np.where(denominator > 0, 2 * tp / denominator, 0.0)
+    return precision, recall, f1, support
+
+
+def _balanced_accuracy_batch(confusion: NDArray[np.float64]) -> NDArray[np.float64]:
+    """Mean recall over the classes present among the targets of every resample."""
+    _, recall, _, support = _class_scores(confusion)
+    present = support > 0
+    return np.where(present, recall, 0.0).sum(axis=1) / present.sum(axis=1)
+
+
+def _weighted_f1_batch(confusion: NDArray[np.float64]) -> NDArray[np.float64]:
+    """F1 of every class averaged with the weights of the class supports."""
+    _, _, f1, support = _class_scores(confusion)
+    total = support.sum(axis=1)
+    return np.where(total > 0, (f1 * support).sum(axis=1) / np.maximum(total, 1), 0.0)
+
+
+def _binary_ratio(
+    numerator: Callable[[NDArray[np.float64]], NDArray[np.float64]],
+    denominator: Callable[[NDArray[np.float64]], NDArray[np.float64]],
+) -> Callable[[NDArray[np.float64]], NDArray[np.float64]]:
+    """Batched ratio of counts of a binary confusion matrix, NaN when the denominator is zero."""
+
+    def batch(confusion: NDArray[np.float64]) -> NDArray[np.float64]:
+        top, bottom = numerator(confusion), denominator(confusion)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            return np.where(bottom > 0, top / bottom, np.nan)
+
+    return batch
+
+
+def _tp(c: NDArray[np.float64]) -> NDArray[np.float64]:
+    return c[:, 1, 1]
+
+
+def _tn(c: NDArray[np.float64]) -> NDArray[np.float64]:
+    return c[:, 0, 0]
+
+
+def _fp(c: NDArray[np.float64]) -> NDArray[np.float64]:
+    return c[:, 0, 1]
+
+
+def _fn(c: NDArray[np.float64]) -> NDArray[np.float64]:
+    return c[:, 1, 0]
+
+
+_BINARY = ("sensitivity", "specificity", "ppv", "npv", "f1")
+"""Metrics of class 1 as the positive class, defined for binary tasks only."""
+
+_COUNTED: dict[str, Callable[[NDArray[np.float64]], NDArray[np.float64]]] = {
+    "balanced_accuracy": _balanced_accuracy_batch,
+    "macro_f1": lambda c: _class_scores(c)[2].mean(axis=1),
+    "weighted_f1": _weighted_f1_batch,
+    "macro_precision": lambda c: _class_scores(c)[0].mean(axis=1),
+    "macro_recall": lambda c: _class_scores(c)[1].mean(axis=1),
+    "cohen_kappa": _kappa(None),
+    "linear_kappa": _kappa(1),
+    "sensitivity": _binary_ratio(_tp, lambda c: _tp(c) + _fn(c)),
+    "specificity": _binary_ratio(_tn, lambda c: _tn(c) + _fp(c)),
+    "ppv": _binary_ratio(_tp, lambda c: _tp(c) + _fp(c)),
+    "npv": _binary_ratio(_tn, lambda c: _tn(c) + _fn(c)),
+    "f1": _binary_ratio(lambda c: 2 * _tp(c), lambda c: 2 * _tp(c) + _fp(c) + _fn(c)),
+}
+"""Single label metrics computed from the confusion matrices alone, beyond those of `simple`."""
+
+
+class _Ranking:
+    """One versus rest ranking metrics of every class on resamples, from a single sort per class.
+
+    A resample drawn with replacement weighs every sample by the number of times it was drawn, so
+    the scores of every class are sorted once and grouped by tied value, and the curves of a block
+    of resamples follow from weighted sums over those groups. The one versus rest AUROC is the
+    weighted Mann Whitney statistic with ties counted as one half, and the average precision sums
+    the precision at every distinct score weighted by the gain in recall, as `roc_auc_score` and
+    `average_precision_score` compute them up to floating point rounding.
+
+    Args:
+        labels: Class indices of shape `(N,)`.
+        probabilities: Class probabilities of shape `(N, C)`.
+    """
+
+    def __init__(self, labels: NDArray[np.int64], probabilities: NDArray[np.float64]) -> None:
+        self.n, self.n_classes = probabilities.shape
+        self.orders = []
+        self.starts = []
+        self.positive = []
+        for c in range(self.n_classes):
+            order = np.argsort(-probabilities[:, c], kind="mergesort")
+            ranked = probabilities[order, c]
+            self.orders.append(order)
+            self.starts.append(np.flatnonzero(np.r_[True, ranked[1:] != ranked[:-1]]))
+            self.positive.append((labels[order] == c).astype(np.float64))
+
+    def _groups(self, index: NDArray[np.intp], c: int) -> tuple[NDArray[np.float64], ...]:
+        """Weights of the positive and negative samples of every tied group, by descending score."""
+        rows = len(index)
+        cells = (np.arange(rows)[:, None] * self.n + index).ravel()
+        weights = np.bincount(cells, minlength=rows * self.n).reshape(rows, self.n)
+        ordered = weights[:, self.orders[c]].astype(np.float64)
+        positive = np.add.reduceat(ordered * self.positive[c], self.starts[c], axis=1)
+        negative = np.add.reduceat(ordered, self.starts[c], axis=1) - positive
+        return positive, negative
+
+    def auroc(self, index: NDArray[np.intp]) -> NDArray[np.float64]:
+        """Macro one versus rest AUROC of every resample, NaN unless every class occurs.
+
+        Args:
+            index: Resampled sample indices of shape `(B, n)`.
+
+        Returns:
+            The AUROC of every resample.
+        """
+        values = np.zeros(len(index))
+        complete = np.ones(len(index), dtype=bool)
+        for c in range(self.n_classes):
+            positive, negative = self._groups(index, c)
+            below = negative[:, ::-1].cumsum(axis=1)[:, ::-1] - negative
+            pairs = positive.sum(axis=1) * negative.sum(axis=1)
+            complete &= pairs > 0
+            with np.errstate(divide="ignore", invalid="ignore"):
+                values += (positive * (below + negative / 2)).sum(axis=1) / pairs
+        return np.where(complete, values / self.n_classes, np.nan)
+
+    def auprc(self, index: NDArray[np.intp]) -> NDArray[np.float64]:
+        """Macro average precision over the classes that occur in every resample.
+
+        Args:
+            index: Resampled sample indices of shape `(B, n)`.
+
+        Returns:
+            The average precision of every resample.
+        """
+        total = np.zeros(len(index))
+        present = np.zeros(len(index))
+        for c in range(self.n_classes):
+            positive, negative = self._groups(index, c)
+            hits = positive.cumsum(axis=1)
+            called = hits + negative.cumsum(axis=1)
+            count = hits[:, -1]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                precision = np.where(called > 0, hits / called, 0.0)
+                score = (positive * precision).sum(axis=1) / count
+            total += np.where(count > 0, score, 0.0)
+            present += count > 0
+        return total / present
+
+
 def _auroc_batch(targets: NDArray[np.int64], scores: NDArray[np.float64]) -> NDArray[np.float64]:
     """Binary AUROC of every resample from the ranks of its scores.
 
@@ -539,6 +841,127 @@ def _auroc_batch(targets: NDArray[np.int64], scores: NDArray[np.float64]) -> NDA
     with np.errstate(divide="ignore", invalid="ignore"):
         values = (rank_sum - positives * (positives + 1) / 2) / (positives * negatives)
     return np.where((positives == 0) | (negatives == 0), np.nan, values)
+
+
+class _Contingency:
+    """Agreement between clusters and classes on resamples, from their contingency tables.
+
+    The table of every resample of a block comes from one weighted count, and the scores follow
+    the computations of scikit-learn on the classes and clusters present in the resample. The
+    adjusted Rand index and the cluster accuracy are sums of products of counts, exact in double
+    precision, and the mutual informations agree up to floating point rounding.
+
+    Args:
+        labels: Class indices of shape `(N,)`.
+        clusters: Cluster indices of shape `(N,)`.
+    """
+
+    def __init__(self, labels: NDArray[np.int64], clusters: NDArray[np.int64]) -> None:
+        self.size = int(max(labels.max(initial=0), clusters.max(initial=0))) + 1
+        self.cells = labels * self.size + clusters
+
+    def tables(self, index: NDArray[np.intp]) -> NDArray[np.int64]:
+        """Contingency table of every resample, classes along rows and clusters along columns."""
+        rows, area = len(index), self.size * self.size
+        cells = (np.arange(rows)[:, None] * area + self.cells[index]).ravel()
+        counts = np.bincount(cells, minlength=rows * area)
+        return counts.reshape(rows, self.size, self.size).astype(np.int64)
+
+    def ari(self, index: NDArray[np.intp]) -> NDArray[np.float64]:
+        """Adjusted Rand index of every resample, as `adjusted_rand_score` computes it."""
+        table = self.tables(index)
+        n = table.sum(axis=(1, 2))
+        n_c, n_k = table.sum(axis=2), table.sum(axis=1)
+        squares = (table**2).sum(axis=(1, 2))
+        fp = np.einsum("bij,bj->b", table, n_k) - squares
+        fn = np.einsum("bij,bi->b", table, n_c) - squares
+        tp = squares - n
+        tn = n**2 - fp - fn - squares
+        with np.errstate(divide="ignore", invalid="ignore"):
+            values = 2.0 * (tp * tn - fn * fp) / ((tp + fn) * (fn + tn) + (tp + fp) * (fp + tn))
+        return np.where((fn == 0) & (fp == 0), 1.0, values)
+
+    def accuracy(self, index: NDArray[np.intp]) -> NDArray[np.float64]:
+        """Share of samples whose cluster is matched to their class by the best one to one map."""
+        values = []
+        for table in self.tables(index):
+            rows, cols = linear_sum_assignment(table.T, maximize=True)
+            values.append(table.T[rows, cols].sum() / max(table.sum(), 1))
+        return np.array(values, dtype=np.float64)
+
+    def information(self, index: NDArray[np.intp], adjusted: bool) -> NDArray[np.float64]:
+        """Normalized or adjusted mutual information of every resample, arithmetic mean."""
+        values = []
+        for table in self.tables(index):
+            table = table[table.sum(axis=1) > 0][:, table.sum(axis=0) > 0]
+            values.append(_information(table, adjusted))
+        return np.array(values, dtype=np.float64)
+
+
+def _information(table: NDArray[np.int64], adjusted: bool) -> float:
+    """Mutual information score of one contingency table of present classes and clusters."""
+    classes, clusters = table.shape
+    if classes == clusters == 1 or classes == clusters == 0:
+        return 1.0
+    if adjusted and (classes == 1 or clusters == 1):
+        return 0.0
+    rows, cols = np.nonzero(table)
+    values = table[rows, cols]
+    total = int(table.sum())
+    pi, pj = table.sum(axis=1), table.sum(axis=0)
+    if len(pi) == 1 or len(pj) == 1:
+        mi = 0.0
+    else:
+        share = values / total
+        outer = pi.take(rows).astype(np.int64) * pj.take(cols).astype(np.int64)
+        log_outer = -np.log(outer) + math.log(pi.sum()) + math.log(pj.sum())
+        terms = share * (np.log(values) - math.log(total)) + share * log_outer
+        terms = np.where(np.abs(terms) < np.finfo(terms.dtype).eps, 0.0, terms)
+        mi = float(np.clip(terms.sum(), 0.0, None))
+    if not adjusted and mi == 0:
+        return 0.0
+    normalizer = (_entropy(pi) + _entropy(pj)) / 2
+    if not adjusted:
+        return float(mi / normalizer)
+    emi = expected_mutual_information(table, total)
+    eps = np.finfo("float64").eps
+    denominator = normalizer - emi
+    denominator = min(denominator, -eps) if denominator < 0 else max(denominator, eps)
+    numerator = mi - emi
+    numerator = min(numerator, -eps) if numerator < 0 else max(numerator, eps)
+    return float(numerator / denominator)
+
+
+def _entropy(counts: NDArray[np.int64]) -> float:
+    """Entropy of a labelling from the counts of its labels, as scikit-learn computes it."""
+    if len(counts) == 0:
+        return 1.0
+    counts = counts.astype(np.float64)
+    total = counts.sum()
+    return float(-np.sum((counts / total) * (np.log(counts) - math.log(total))))
+
+
+def clustering_statistic(
+    metric: str, labels: NDArray[np.int64], clusters: NDArray[np.int64]
+) -> Statistic:
+    """Resampled agreement `metric` between clusters and classes, as `clustering` names them.
+
+    Args:
+        metric: One of `nmi`, `ami`, `ari` and `cluster_accuracy`.
+        labels: Class indices of shape `(N,)`.
+        clusters: Cluster indices of shape `(N,)`.
+
+    Returns:
+        Statistic of `metric` over the resampled samples, with its batched version.
+    """
+    contingency = _Contingency(labels, clusters)
+    batches: dict[str, Callable[[NDArray[np.intp]], NDArray[np.float64]]] = {
+        "nmi": lambda index: contingency.information(index, adjusted=False),
+        "ami": lambda index: contingency.information(index, adjusted=True),
+        "ari": contingency.ari,
+        "cluster_accuracy": contingency.accuracy,
+    }
+    return _batched(batches[metric])
 
 
 def prediction_statistic(
