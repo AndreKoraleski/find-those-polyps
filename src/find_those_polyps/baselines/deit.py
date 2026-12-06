@@ -97,7 +97,7 @@ class ImageNetViT(TokenEncoder):
 class RandomViT(TokenEncoder):
     """Plain ViT-B/16 with frozen random weights drawn from a fixed seed.
 
-    It is the zero of the ViT-B/16 encoders, whose pretraining it lacks: DeiT III, DINO, MAE,
+    It is the zero of the ViT-B/16 encoders, whose pretraining it lacks, DeiT III, DINO, MAE,
     MoCo v3 and BiomedCLIP on natural or biomedical data, and the endoscopy models continued from
     some of them. The untrained ResNet-50 cannot stand in for it, since convolutions carry an
     inductive bias toward local structure that a transformer lacks. The network is the timm

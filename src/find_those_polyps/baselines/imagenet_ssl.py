@@ -2,7 +2,7 @@
 
 Every network here was trained without labels on the images of ImageNet-1k, the ones the supervised
 references learnt from with labels. The ViT-B/16 share the architecture and the images of the DeiT
-III ViT-B/16 of `ImageNetViT`, so comparing them isolates the supervision: self distillation for the
+III ViT-B/16 of `ImageNetViT`, so comparing them isolates the supervision, self distillation for the
 DINO of Caron et al. (2021), masked image modelling for the MAE of He et al. (2022), contrast
 between views for the MoCo v3 of Chen et al. (2021) and labels for DeiT III. The DINO ResNet-50
 shares the network and the images of the supervised `ImageNetResNet50` and the method of the

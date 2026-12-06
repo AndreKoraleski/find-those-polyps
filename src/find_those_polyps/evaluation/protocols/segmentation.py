@@ -161,7 +161,7 @@ def _dice_counts(
         multilabel: Whether classes may overlap.
 
     Returns:
-        Counts of shape `(R, 4, K)` over the `K` scored classes: true positives, false
+        Counts of shape `(R, 4, K)` over the `K` scored classes, the true positives, false
         positives, false negatives, and whether the class appears in the prediction or the target.
     """
     upsampled = F.interpolate(
