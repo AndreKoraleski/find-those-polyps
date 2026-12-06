@@ -30,6 +30,8 @@ from timm.layers.pos_embed import resample_abs_pos_embed
 from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines import TokenEncoder
+from find_those_polyps.baselines.dinov2 import check_size
+from find_those_polyps.baselines.resnet import sized
 from find_those_polyps.data.paths import default_data_root
 from find_those_polyps.models.transforms import normalize, resize
 from find_those_polyps.models.weights import save_converted
@@ -91,8 +93,7 @@ class EndoViT(TokenEncoder):
             ValueError: If the input side is not a multiple of sixteen.
             FileNotFoundError: If the weights were not converted.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         path = Path(weights) if weights is not None else default_data_root() / "weights" / WEIGHTS
         if not path.is_file():
             raise FileNotFoundError(
@@ -115,7 +116,7 @@ class EndoViT(TokenEncoder):
         backbone.load_state_dict(state)
         super().__init__(
             backbone,
-            name="endovit-vitb16" + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
+            name=sized("endovit-vitb16", image_size),
             description="EndoViT MAE ViT-B/16 continued on Endo700k laparoscopic surgery video.",
             image_size=image_size,
             patch=PATCH,

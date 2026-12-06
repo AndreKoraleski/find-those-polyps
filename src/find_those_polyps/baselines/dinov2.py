@@ -25,17 +25,18 @@ PATCH = 14
 Size = Literal["small", "base", "large", "giant"]
 
 
-def check_size(image_size: int) -> None:
+def check_size(image_size: int, patch: int = PATCH) -> None:
     """Refuse an input side that the patches do not tile.
 
     Args:
         image_size: Side in pixels of the square input.
+        patch: Side in pixels of the patches, fourteen as in DINOv2 by default.
 
     Raises:
-        ValueError: If the side is not a multiple of fourteen.
+        ValueError: If the side is not a multiple of `patch`.
     """
-    if image_size % PATCH:
-        raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+    if image_size % patch:
+        raise ValueError(f"image_size must be a multiple of {patch}, got {image_size}")
 
 
 class TokenEncoder(Encoder):

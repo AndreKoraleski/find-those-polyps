@@ -22,7 +22,7 @@ import timm
 import torch
 from timm.models.vision_transformer import VisionTransformer
 
-from find_those_polyps.baselines.dinov2 import TokenEncoder
+from find_those_polyps.baselines.dinov2 import TokenEncoder, check_size
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, sized
 
 PATCH = 16
@@ -66,8 +66,7 @@ class ImageNetViT(TokenEncoder):
         if size not in self.letters:
             raise ValueError(f"unknown DeiT III size {size!r}")
         patch = self.patches.get(size, PATCH)
-        if image_size % patch:
-            raise ValueError(f"image_size must be a multiple of {patch}, got {image_size}")
+        check_size(image_size, patch)
         weights = f"deit3_{size}_patch{patch}_224.fb_in1k"
         backbone = timm.create_model(weights, pretrained=True, num_classes=0, img_size=image_size)
         if not isinstance(backbone, VisionTransformer):
@@ -111,8 +110,7 @@ class RandomViT(TokenEncoder):
             ValueError: If the input side is not a multiple of the patch.
             TypeError: If timm does not build a vision transformer.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(seed)
             backbone = timm.create_model(

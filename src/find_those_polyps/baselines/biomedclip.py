@@ -25,7 +25,7 @@ from huggingface_hub import hf_hub_download
 from numpy.typing import NDArray
 from timm.models.vision_transformer import VisionTransformer, checkpoint_filter_fn
 
-from find_those_polyps.baselines.dinov2 import TokenEncoder
+from find_those_polyps.baselines.dinov2 import TokenEncoder, check_size
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, sized
 from find_those_polyps.models.transforms import normalize, resize
 
@@ -122,8 +122,7 @@ class BiomedCLIP(TokenEncoder):
         Raises:
             ValueError: If the input side is not a multiple of sixteen.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         path = Path(weights or hf_hub_download(REPO, FILENAME, revision=REVISION))
         super().__init__(
             load_backbone(path, image_size),

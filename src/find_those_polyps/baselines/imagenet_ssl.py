@@ -32,7 +32,7 @@ from timm.layers.pos_embed import resample_abs_pos_embed
 from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines.deit import PATCH
-from find_those_polyps.baselines.dinov2 import TokenEncoder
+from find_those_polyps.baselines.dinov2 import TokenEncoder, check_size
 from find_those_polyps.baselines.gastronet_resnet import load_backbone
 from find_those_polyps.baselines.resnet import DEFAULT_SIZE, ResNet50Encoder, sized
 
@@ -130,8 +130,7 @@ class SelfSupervisedViT(TokenEncoder):
             ValueError: If the input side is not a multiple of sixteen.
             TypeError: If the weights do not build a vision transformer.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         backbone = self.network(image_size)
         if not isinstance(backbone, VisionTransformer):
             raise TypeError(f"{self.weights} is not a vision transformer")

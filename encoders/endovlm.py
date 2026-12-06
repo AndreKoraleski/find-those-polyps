@@ -33,6 +33,8 @@ from timm.layers.norm import LayerNorm
 from timm.models.eva import checkpoint_filter_fn
 
 from find_those_polyps.baselines import TokenEncoder
+from find_those_polyps.baselines.dinov2 import check_size
+from find_those_polyps.baselines.resnet import sized
 from find_those_polyps.data.paths import default_data_root
 from find_those_polyps.models.weights import save_converted
 
@@ -92,8 +94,7 @@ class EndoVLM(TokenEncoder):
             ValueError: If the input side is not a multiple of sixteen.
             FileNotFoundError: If the weights were not converted.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         path = Path(weights) if weights is not None else default_data_root() / "weights" / WEIGHTS
         if not path.is_file():
             raise FileNotFoundError(
@@ -113,7 +114,7 @@ class EndoVLM(TokenEncoder):
             backbone.get_buffer("rope.periods").copy_(state[PERIODS].float())
         super().__init__(
             backbone,  # type: ignore[arg-type]
-            name="endovlm-vitb16" + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
+            name=sized("endovlm-vitb16", image_size),
             description="EndoVLM DINOv3 ViT-B/16 trained with reports of private GI endoscopy.",
             image_size=image_size,
             patch=PATCH,

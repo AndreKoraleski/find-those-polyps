@@ -44,6 +44,8 @@ from timm.layers.pos_embed import resample_abs_pos_embed
 from timm.models.vision_transformer import VisionTransformer
 
 from find_those_polyps.baselines import TokenEncoder
+from find_those_polyps.baselines.dinov2 import check_size
+from find_those_polyps.baselines.resnet import sized
 from find_those_polyps.data.paths import default_data_root
 from find_those_polyps.models.weights import save_converted
 
@@ -215,8 +217,7 @@ class EndoSSL(TokenEncoder):
         """
         if size not in self.letters:
             raise ValueError(f"unknown endossl size {size!r}")
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         path = Path(weights) if weights is not None else default_weights(size)
         if not path.is_file():
             raise FileNotFoundError(
@@ -233,8 +234,7 @@ class EndoSSL(TokenEncoder):
         backbone.load_state_dict(state)
         super().__init__(
             backbone,
-            name=f"endossl-colon-vit{letter}16"
-            + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
+            name=sized(f"endossl-colon-vit{letter}16", image_size),
             description=f"Endossl MSN ViT-{letter.upper()}/16 on private colonoscopy video.",
             image_size=image_size,
             patch=PATCH,

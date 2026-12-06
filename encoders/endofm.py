@@ -41,6 +41,8 @@ from timm.models.vision_transformer import Block, VisionTransformer
 from torch import nn
 
 from find_those_polyps.baselines import TokenEncoder
+from find_those_polyps.baselines.dinov2 import check_size
+from find_those_polyps.baselines.resnet import sized
 from find_those_polyps.data.paths import default_data_root
 from find_those_polyps.models.transforms import normalize, resize
 from find_those_polyps.models.weights import save_converted
@@ -180,8 +182,7 @@ class EndoFM(TokenEncoder):
             ValueError: If the input side is not a multiple of sixteen.
             FileNotFoundError: If the weights were not converted.
         """
-        if image_size % PATCH:
-            raise ValueError(f"image_size must be a multiple of {PATCH}, got {image_size}")
+        check_size(image_size, PATCH)
         path = Path(weights) if weights is not None else default_data_root() / "weights" / WEIGHTS
         if not path.is_file():
             raise FileNotFoundError(
@@ -199,7 +200,7 @@ class EndoFM(TokenEncoder):
         backbone.load_state_dict(state)
         super().__init__(
             backbone,
-            name="endofm-vitb16" + ("" if image_size == TRAINED_SIZE else f"-{image_size}"),
+            name=sized("endofm-vitb16", image_size),
             description="Endo-FM video ViT-B/16 on endoscopy video, run on single frames.",
             image_size=image_size,
             patch=PATCH,
