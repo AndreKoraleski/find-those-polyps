@@ -1,7 +1,7 @@
 """GastroNet ResNet-50 reference encoder, trained on endoscopy images by Boers et al. (2024).
 
 The ResNet-50 was pretrained with DINO, the first version of Caron et al. (2021), on GastroNet-5M,
-about 4.8 million unlabelled images from some 500 thousand procedures of the upper and lower
+about 5.0 million unlabelled images from some 500 thousand procedures of the upper and lower
 digestive tract in eight Dutch hospitals. With the architecture of `ImageNetResNet50`, it is the in
 domain counterpart of that network, so that comparing the two isolates the effect of in domain
 pretraining on a convolutional network, as `GastroNetDINOv2` does for a vision transformer.
