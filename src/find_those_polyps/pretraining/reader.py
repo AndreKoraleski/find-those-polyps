@@ -275,10 +275,12 @@ class CorpusReader:
             The kept frames in archive order.
 
         Raises:
-            ValueError: If the archive read does not match its pinned checksum or size, in which
-                case the frames cached from it are discarded.
+            ValueError: If the archive read does not match its pinned checksum or size, or keeps
+                fewer frames than the card counts at the stride, in which case the frames cached
+                from it are discarded and the unit is not marked complete.
         """
         algorithm, _, expected = archive.checksum.partition(":")
+        kept = 0
         hashing = _Hashing(handle, algorithm)
         with tarfile.open(fileobj=hashing, mode="r|*") as bundle:  # type: ignore[call-overload]
             for info in bundle:
@@ -292,6 +294,7 @@ class CorpusReader:
                 content = extracted.read()
                 if self.cache:
                     self._store(archive, name, content)
+                kept += 1
                 yield Frame(self.card.key, archive.unit, index, name, content)
         if verify:
             hashing.drain()
@@ -300,6 +303,15 @@ class CorpusReader:
                 raise ValueError(
                     f"{archive.filename} does not match its pin, {hashing.count} bytes read"
                 )
+        # A frame pattern that misses members would otherwise mark a unit complete with too few
+        # frames, as the trailing .0 of REAL-Colon unit 001-012 once did.
+        wanted = None if archive.frames is None else -(-archive.frames // stride)
+        if wanted is not None and kept < wanted:
+            self._discard(archive)
+            raise ValueError(
+                f"{archive.filename} keeps {kept} of the {wanted} frames its card counts at a "
+                f"stride of {stride}, so the frame pattern of {self.card.key} misses members"
+            )
         if self.cache:
             self._mark(archive, stride)
 
